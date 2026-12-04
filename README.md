@@ -28,21 +28,20 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
 
 ## Install on the Q2
 
-1. Download the latest q2-boy ZIP from [Releases](https://github.com/SlayTheEarth/q2-boy/releases/latest).
+1. Download the latest q2-boy ZIP from [Releases](https://github.com/lampsonlnguyen/q2-boy/releases/latest).
    Extract it and copy the packaged `.boy` directory to the root of the SD
    card. Enable hidden files if your file manager hides the directory.
 2. Open **Library → Games → Pocket Boy** to create the SD card folders.
-3. Copy your ROMs into the matching system folder under `q2-boy/ROMs`.
+3. Copy your ROMs into the matching system folder under `ROMs`.
    Save RAM, RTC files, and save states go under the same system name in
    `q2-boy/Saves`.
 
 The ZIP's `Source` folder is for rebuilding the app. Only `.boy` goes on
 the SD card when installing the app.
 
-When upgrading, first move the old hidden launcher folder off the card.
+When upgrading, merge the new `.boy` files into the existing installation. Back up the SD card first; do not remove legacy user data before the first launch.
 On first launch q2-boy moves the previous data folder into `q2-boy` if
-that folder does not exist. If both data folders exist, copy any ROMs,
-saves, and settings you want to keep into the new folder.
+that folder does not exist. If both legacy `GBA` and `q2-boy` data folders exist, manually back up and reconcile their files before launch. The shared library import copies from `q2-boy/ROMs`.
 
 Pocket Boy moves legacy files from the flat `ROMs` folder into their
 system folders when it starts. Matching cover art follows the ROM.
@@ -86,6 +85,10 @@ separate confirmation. The checkbox starts unchecked. Save RAM, RTC data,
 and save states are kept unless you check it. A ROM open in the emulator
 must be closed before you can delete it.
 
+## Shared ROM library
+
+On the Q2, games and matching artwork live in `/mnt/mmc/ROMs/{gb,gbc,gba,nes,snes}`. Get Games downloads to the same folders. Saves and settings remain in `q2-boy/`. On first launch, existing files from `q2-boy/ROMs` are imported without replacing existing files; originals remain as a backup. Keep that backup until migration is verified.
+
 ## ROM library and artwork
 
 Pocket Boy opens on **Recently Played**, with up to ten games in launch order,
@@ -111,7 +114,7 @@ the library. The first touch, button press, or wheel turn wakes the screen.
 Add a `.png`, `.jpg`, or `.jpeg` beside the ROM using the same base name,
 including spaces and punctuation. For example, place
 `Pokemon - Emerald Version.jpg` beside `Pokemon - Emerald Version.gba` in
-`q2-boy/ROMs/gba`. If several matching images are present, Pocket Boy tries PNG
+`ROMs/gba`. If several matching images are present, Pocket Boy tries PNG
 first, then JPG and JPEG. PNG supports up to 1024 pixels per side and JPEG
 up to 2048, with an 8 MiB file limit. Covers keep their proportions. Games
 without readable artwork get a cartridge icon.

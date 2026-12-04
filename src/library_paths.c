@@ -37,7 +37,7 @@ static bool make_dir(const char *path) {
 }
 
 bool library_prepare(LibraryPaths *paths, const char *data_dir) {
-    if (!join_path(paths->roms, data_dir, "ROMs") || !join_path(paths->saves, data_dir, "Saves") ||
+    if (!join_path(paths->roms, !strcmp(data_dir, "/mnt/mmc/q2-boy") ? "/mnt/mmc" : data_dir, "ROMs") || !join_path(paths->saves, data_dir, "Saves") ||
         !make_dir(data_dir) || !make_dir(paths->roms) || !make_dir(paths->saves)) return false;
     for (int i = 0; i < SYSTEM_COUNT; ++i) {
         if (!join_path(paths->system_roms[i], paths->roms, system_dirs[i]) ||
@@ -192,10 +192,48 @@ static void migrate_saves(const LibraryPaths *paths) {
     closedir(dir);
 }
 
+/* Import the old per-app library once. Keep originals and never replace
+ * a destination. A completion marker prevents deleted games reappearing. */
+static void import_old_library(const LibraryPaths *paths) {
+    if (strcmp(paths->roms, "/mnt/mmc/ROMs")) return;
+    const char *old = "/mnt/mmc/q2-boy/ROMs";
+    const char *marker = "/mnt/mmc/q2-boy/.shared-roms-imported";
+    if (!path_absent(marker)) return;
+    bool complete = true;
+    for (int i = -1; i < SYSTEM_COUNT; ++i) {
+        char source_dir[PATH_CAP];
+        if (i < 0) snprintf(source_dir, sizeof source_dir, "%s", old);
+        else if (!join_path(source_dir, old, system_dirs[i])) { complete = false; continue; }
+        DIR *dir = opendir(source_dir);
+        if (!dir) { if (errno != ENOENT) complete = false; continue; }
+        struct dirent64 *entry;
+        while ((entry = readdir64(dir))) {
+            const char *name = entry->d_name;
+            const char *ext = strrchr(name, '.');
+            if (name[0] == '.' || !ext) continue;
+            if (rom_system(name) == SYSTEM_COUNT && strcasecmp(ext, ".png") &&
+                strcasecmp(ext, ".jpg") && strcasecmp(ext, ".jpeg")) continue;
+            const char *dest_dir = i < 0 ? paths->roms : paths->system_roms[i];
+            char source[PATH_CAP], dest[PATH_CAP];
+            if (!join_path(source, source_dir, name) || !join_path(dest, dest_dir, name)) {
+                complete = false; continue;
+            }
+            if (!regular_file(source)) continue;
+            if (path_absent(dest) && !copy_into_place(source, dest_dir, name)) complete = false;
+        }
+        closedir(dir);
+    }
+    if (complete) {
+        int fd = open(marker, O_WRONLY | O_CREAT | O_EXCL, 0644);
+        if (fd >= 0) { fsync(fd); close(fd); }
+    }
+}
+
 void library_migrate(const LibraryPaths *paths) {
     int lock = open(paths->roms, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     if (lock < 0) return;
     if (!flock(lock, LOCK_EX | LOCK_NB)) {
+        import_old_library(paths);
         migrate_roms(paths);
         migrate_covers(paths);
         migrate_saves(paths);
