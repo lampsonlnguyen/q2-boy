@@ -107,7 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           tag=$(tr -d '\r\n' < VERSION)
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             test "$GITHUB_REF_NAME" = "$tag"
           fi
@@ -119,4 +119,6 @@ jobs:
             git fetch origin "refs/tags/$tag"
             test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA"
           fi
-          gh release create "$tag" dist/q2-boy.zip dist/q2-boy-source.tar.gz --target "$GITHUB_SHA" --title "Pocket Boy $tag" --generate-notes --latest
+          flags=(--latest)
+          if [[ "$tag" == *-beta.* ]]; then flags=(--prerelease); fi
+          gh release create "$tag" dist/q2-boy.zip dist/q2-boy-source.tar.gz --target "$GITHUB_SHA" --title "Pocket Boy $tag" --generate-notes "${flags[@]}"
