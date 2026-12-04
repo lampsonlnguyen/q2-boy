@@ -28,7 +28,7 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
 
 ## Install on the Q2
 
-1. Download the latest q2-boy ZIP from [Releases](https://github.com/SlayTheEarth/q2-boy/releases/latest).
+1. Download the latest q2-boy ZIP from [Releases](https://github.com/lampsonlnguyen/q2-boy/releases/latest).
    Extract it and copy the packaged `.boy` directory to the root of the SD
    card. Enable hidden files if your file manager hides the directory.
 2. Open **Library → Games → Pocket Boy** to create the SD card folders.
@@ -39,10 +39,9 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
 The ZIP's `Source` folder is for rebuilding the app. Only `.boy` goes on
 the SD card when installing the app.
 
-When upgrading, first move the old hidden launcher folder off the card.
+When upgrading, merge the new `.boy` files into the existing installation. Back up the SD card first; do not remove legacy user data before the first launch.
 On first launch q2-boy moves the previous data folder into `q2-boy` if
-that folder does not exist. If both data folders exist, copy any ROMs,
-saves, and settings you want to keep into the new folder.
+that folder does not exist. If both legacy `GBA` and `q2-boy` data folders exist, manually back up and reconcile their files before launch. The shared library import copies from `q2-boy/ROMs`.
 
 Pocket Boy moves legacy files from the flat `ROMs` folder into their
 system folders when it starts. Matching cover art follows the ROM.
