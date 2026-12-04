@@ -35,7 +35,7 @@ mkdir -p dist
 cp -a package/Copy-to-SD/. dist/
 GPSP="$PWD/deps/gpsp" sh src/build.sh dist/.boy/q2-boy
 
-git clone https://github.com/libretro/gambatte.git deps/gambatte
+git clone https://github.com/libretro/gambatte-libretro.git deps/gambatte
 git -C deps/gambatte checkout 77f2567d718b8973d02caa2daa8dce4953faf811
 git -C deps/gambatte apply "$PWD/patches/gambatte-q2.patch"
 export CXX_HEADERS=/absolute/path/to/extracted/headers
