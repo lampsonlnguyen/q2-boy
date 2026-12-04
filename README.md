@@ -39,7 +39,9 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
 The ZIP's `Source` folder is for rebuilding the app. Only `.boy` goes on
 the SD card when installing the app.
 
-When upgrading, first move the old hidden launcher folder off the card.
+Standalone installs use `.boy`; EmuHub installs can place the executable and its companion cores and helper files under `.emuhub/emus/boy`. Both launch locations use the same absolute data root, `/mnt/mmc/q2-boy` (`q2-boy` at the SD card root), independent of the executable location. Keep this data directory when updating or removing the emulator to preserve ROMs, artwork, saves, favorites and settings.
+
+When upgrading a standalone install, first move the old hidden launcher folder off the card.
 On first launch q2-boy moves the previous data folder into `q2-boy` if
 that folder does not exist. If both data folders exist, copy any ROMs,
 saves, and settings you want to keep into the new folder.
