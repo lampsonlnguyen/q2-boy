@@ -4,7 +4,7 @@ set -eu
 : "${SYSROOT:?Set SYSROOT to the Q2 sysroot}"
 : "${CXX_HEADERS:?Set CXX_HEADERS to the MIPS Debian libstdc++ 10 header package root}"
 CC_Q2=${CC_Q2:-clang}
-LD_Q2=${LD_Q2:-ld.lld}
+LD_Q2=$(command -v "${LD_Q2:-ld.lld}")
 out=${1:-gambatte_libretro.so}
 target="--target=mipsel-linux-gnu --sysroot=$SYSROOT -isystem $SYSROOT/usr/include/mipsel-linux-gnu -march=mips32r2 -mabi=32 -mfp64 -mnan=2008 -mabs=2008"
 headers="-nostdinc++ -isystem $CXX_HEADERS/usr/include/c++/10 -isystem $CXX_HEADERS/usr/include/mipsel-linux-gnu/c++/10"

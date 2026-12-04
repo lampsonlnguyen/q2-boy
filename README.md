@@ -36,8 +36,7 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
    Save RAM, RTC files, and save states go under the same system name in
    `q2-boy/Saves`.
 
-The ZIP's `Source` folder is for rebuilding the app. Only `.boy` goes on
-the SD card when installing the app.
+The automated release provides `q2-boy.zip` (installable `.boy` folder) and a separate `q2-boy-source.tar.gz` for rebuilding. Only `.boy` goes on the SD card when installing the app. Successful development builds are also available from [GitHub Actions](https://github.com/lampsonlnguyen/q2-boy/actions/workflows/build.yml).
 
 When upgrading, merge the new `.boy` files into the existing installation. Back up the SD card first; do not remove legacy user data before the first launch.
 On first launch q2-boy moves the previous data folder into `q2-boy` if

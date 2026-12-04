@@ -1,0 +1,124 @@
+name: Build and release Pocket Boy
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: q2-boy-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: src/itch-helper/go.sum
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm make gcc git curl unzip zip xz-utils squashfs-tools qemu-user python3 ca-certificates
+      - name: Host library and downloader tests
+        run: |
+          cc -D_GNU_SOURCE -std=gnu11 -Wall -Wextra -Werror tests/library-delete.c src/library_paths.c -o /tmp/library-delete
+          (cd "$(mktemp -d)" && /tmp/library-delete)
+          (cd src/itch-helper && go test -mod=vendor ./...)
+      - name: Build pinned firmware sysroot
+        run: |
+          set -euo pipefail
+          mkdir -p fw
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lampsonlnguyen/q2-diamond-crush/f7ce262e1680af897fc19edb28a6d20ebcacdedd/fw/Q2%20Firmware%20V1.36.zip' -o 'fw/Q2 Firmware V1.36.zip'
+          test "$(git hash-object 'fw/Q2 Firmware V1.36.zip')" = 688e713e7f7d12440a4649fa4d178e88e7f08c8e
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/DiamondBond/q2-rockbox/b23a3b1441211c8dff9b068f7892abf20f81c443/tools/shanlingq2/mksysroot.sh' -o /tmp/mksysroot.sh
+          sed -i 's/Q2 Firmware V1.32/Q2 Firmware V1.36/g' /tmp/mksysroot.sh
+          sha=$(sha256sum 'fw/Q2 Firmware V1.36.zip' | cut -d' ' -f1)
+          sed -i "s/154c17822d09be001be35c03d2d3488424dee195221790bd70864480d55b0f00/$sha/g" /tmp/mksysroot.sh
+          sh /tmp/mksysroot.sh 'fw/Q2 Firmware V1.36.zip' "$RUNNER_TEMP/sysroot"
+          unzip -p 'fw/Q2 Firmware V1.36.zip' 'Q2 Firmware V1.36/update.tar' | tar -xO recovery-update/rootfs.squashfs > "$RUNNER_TEMP/rootfs.squashfs"
+          unsquashfs -q -n -d "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/rootfs.squashfs" lib usr/lib >/dev/null
+          lib=$(find "$RUNNER_TEMP/rootfs/lib" "$RUNNER_TEMP/rootfs/usr/lib" -name libstdc++.so.6 -print -quit)
+          test -n "$lib"
+          cp -L "$lib" "$RUNNER_TEMP/sysroot/lib/libstdc++.so.6"
+          curl -fsSL --retry 3 'https://archive.debian.org/debian/pool/main/g/gcc-10/libstdc++-10-dev_10.2.1-6_mipsel.deb' -o "$RUNNER_TEMP/cxx.deb"
+          dpkg-deb -x "$RUNNER_TEMP/cxx.deb" "$RUNNER_TEMP/cxx"
+      - name: Build and package all four cores
+        run: |
+          SYSROOT="$RUNNER_TEMP/sysroot" CXX_HEADERS="$RUNNER_TEMP/cxx" bash tools/ci-build.sh
+      - name: Host audio and view protocol test
+        run: |
+          cc -D_GNU_SOURCE -DQ2_RUNTIME_DIR='"."' -std=gnu11 -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -Ideps/gpsp/libretro/libretro-common/include tests/audio-view.c src/library_paths.c -o /tmp/audio-view
+          (cd "$(mktemp -d)" && /tmp/audio-view)
+      - name: Test every console under QEMU
+        run: |
+          set -euo pipefail
+          mkdir -p build/fixtures build/smoke-data
+          clang --target=arm-none-eabi -mcpu=arm7tdmi -c tests/smoke.s -o build/smoke.o
+          ld.lld -Ttext=0x08000000 -e _start build/smoke.o -o build/smoke.elf
+          llvm-objcopy -O binary build/smoke.elf build/fixtures/test.gba
+          python3 tests/make-gb-fixtures.py build/fixtures
+          python3 tests/make-home-fixtures.py build/fixtures
+          timeout 300s qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --smoke "$PWD/build/fixtures/test.gba" "$PWD/build/smoke-data" "$PWD/build/fixtures/core-qa.gb" "$PWD/build/fixtures/core-qa.gbc" "$PWD/build/fixtures/core-qa.nes" "$PWD/build/fixtures/core-qa.sfc" "$PWD/build/fixtures/core-qa.smc" 2>&1 | tee build/smoke.log
+          test "$(grep -c '^PASS:' build/smoke.log)" -eq 6
+      - name: Verify card archive
+        run: |
+          python3 - <<'PY'
+          import zipfile, struct, stat
+          with zipfile.ZipFile('dist/q2-boy.zip') as z:
+              assert z.testzip() is None
+              assert all(n.startswith('.boy/') for n in z.namelist())
+              assert b'game=1' in z.read('.boy/q2app')
+              for name in ('q2-boy', 'q2-boy-itch', 'gambatte_libretro.so', 'fceumm_libretro.so', 'snes9x2005_libretro.so'):
+                  p = '.boy/' + name
+                  h = z.read(p)
+                  assert h[:6] == b'\x7fELF\x01\x01' and h[18:20] == b'\x08\x00', p
+                  assert struct.unpack_from('<I', h, 36)[0] & 0x400, p
+                  if name.startswith('q2-'):
+                      assert z.getinfo(p).external_attr >> 16 & stat.S_IXUSR, p
+              assert z.getinfo('.boy/itch-ca.pem').file_size > 0
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: q2-boy
+          path: |
+            dist/q2-boy.zip
+            dist/q2-boy-source.tar.gz
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: q2-boy
+          path: dist
+      - name: Publish tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(tr -d '\r\n' < VERSION)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            test "$GITHUB_REF_NAME" = "$tag"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release exists; bump VERSION to publish a new release."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            git fetch origin "refs/tags/$tag"
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA"
+          fi
+          flags=(--latest)
+          if [[ "$tag" == *-beta.* ]]; then flags=(--prerelease); fi
+          gh release create "$tag" dist/q2-boy.zip dist/q2-boy-source.tar.gz --target "$GITHUB_SHA" --title "Pocket Boy $tag" --generate-notes "${flags[@]}"
