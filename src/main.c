@@ -2034,7 +2034,7 @@ static void draw_shelf(const RomShelf *page, float position, int offset_y, uint6
         caption(111 + offset_y, recent ? "No recently played games" : "No favorites yet", WHITE, 24, 0);
         const char *hint = rom_count ? (recent ? "Swipe down to browse your games."
                                               : "Tap a game's heart to add it here.")
-                                    : "Copy ROMs to q2-boy/ROMs.";
+                                    : "Copy ROMs to ROMs/<system>.";
         text_at((WIDTH - text_width(hint, advance)) / 2, 154 + offset_y, hint, GRAY, WIDTH);
         caption(282 + offset_y, shelf_names[page - shelves], GRAY, 20, 0);
         return;
