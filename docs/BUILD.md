@@ -1,5 +1,12 @@
 # Building and Q2-Pod integration
 
+## Automated builds and releases
+
+[GitHub Actions](https://github.com/lampsonlnguyen/q2-boy/actions/workflows/build.yml) runs on main, pull requests, version tags and manual dispatches. It uses pinned Q2 V1.36 firmware and core revisions, builds gpSP, Gambatte, FCEUmm, Snes9x 2005 and the itch.io helper, runs host and MIPS QEMU tests, and verifies the install ZIP. Successful builds upload `q2-boy.zip` and `q2-boy-source.tar.gz`. The ZIP contains `.boy/` at its root; extract that folder to the SD card root. The source archive is not installed on the device.
+
+On main, a new `VERSION` (for example `v0.5.1`) publishes a full GitHub release only after all checks pass. A matching version tag or a manual run on main can also publish a missing release; existing releases are never overwritten. Physical Q2 validation is separate.
+
+
 Use LLVM Clang and LLD, a Shanling Q2 sysroot containing the firmware's
 MIPS glibc and ALSA libraries, and matching MIPS Linux/ALSA headers.
 The loader is `/lib/ld-linux-mipsn8.so.1`. Debian Buster's MIPS glibc 2.28
