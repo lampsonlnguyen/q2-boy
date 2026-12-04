@@ -13,7 +13,7 @@ fetch_core() {
     git -C "deps/$name" apply "$PWD/patches/$name-q2.patch"
 }
 fetch_core gpsp https://github.com/libretro/gpsp.git 5819380c2ffb0900219d700a382ee68c464ebb99
-fetch_core gambatte https://github.com/libretro/gambatte.git 77f2567d718b8973d02caa2daa8dce4953faf811
+fetch_core gambatte https://github.com/libretro/gambatte-libretro.git 77f2567d718b8973d02caa2daa8dce4953faf811
 fetch_core fceumm https://github.com/libretro/libretro-fceumm.git 77468e568d9fe9c48d684ca911f1a3fe7259fdf7
 fetch_core snes9x2005 https://github.com/libretro/snes9x2005.git a79dfe9047e7fec58808aefe48ad2bf499c7af11
 export GPSP="$PWD/deps/gpsp" GAMBATTE="$PWD/deps/gambatte" FCEUMM="$PWD/deps/fceumm" SNES9X2005="$PWD/deps/snes9x2005"
