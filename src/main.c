@@ -176,7 +176,7 @@ static uint64_t wheel_time, notice_end, next_save;
 static unsigned physical_keys, touch_keys, pressed_this_frame;
 static unsigned pad_raw, pad_blocked, pad_keys, pad_pressed;
 static char notice[95];
-static const char *data_dir = "/mnt/mmc/q2-boy";
+static const char *data_dir = "/mnt/mmc/.emuhub/q2-boy";
 static LibraryPaths data_paths;
 static char game_base[PATH_CAP], legacy_game_base[PATH_CAP], config_file[PATH_CAP];
 static char active_rom[PATH_CAP];
@@ -2034,7 +2034,7 @@ static void draw_shelf(const RomShelf *page, float position, int offset_y, uint6
         caption(111 + offset_y, recent ? "No recently played games" : "No favorites yet", WHITE, 24, 0);
         const char *hint = rom_count ? (recent ? "Swipe down to browse your games."
                                               : "Tap a game's heart to add it here.")
-                                    : "Copy ROMs to ROMs/<system>.";
+                                    : "Copy ROMs to .emuhub/ROMs/<system>.";
         text_at((WIDTH - text_width(hint, advance)) / 2, 154 + offset_y, hint, GRAY, WIDTH);
         caption(282 + offset_y, shelf_names[page - shelves], GRAY, 20, 0);
         return;
@@ -3655,7 +3655,8 @@ int main(int argc, char **argv) {
     else {
         /* Move existing data only when the new data directory does not exist. */
         struct stat legacy, current;
-        const char *legacy_dir = "/mnt/mmc/GBA";
+        const char *legacy_dir = "/mnt/mmc/.emuhub/GBA";
+        if (mkdir("/mnt/mmc/.emuhub", 0755) && errno != EEXIST) return 1;
         if (stat(data_dir, &current) && errno == ENOENT &&
             !stat(legacy_dir, &legacy) && S_ISDIR(legacy.st_mode) &&
             rename(legacy_dir, data_dir)) {
