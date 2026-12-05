@@ -26,7 +26,7 @@ import struct
 import zlib
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 VIEW_W, VIEW_H = 375, 320
@@ -42,6 +42,7 @@ SYSTEMS = {
         blank=[(240, 186, 312, 204),    # the slot housing's embossed lettering
                (377, 165, 422, 173)],   # the top's badge
         scale=1.05, foot=302,
+        cart='snes-us',                 # drawn: the US Game Pak, not the render's cartridge
     ),
 }
 
@@ -55,6 +56,55 @@ def fill_rows(img, mask):
             for c in range(3):
                 out[y, xs, c] = np.interp(xs, good, img[y, good, c])
     return out
+
+
+def draw_snes_us(w, h):
+    """The US SNES Game Pak, drawn (no maker's marks) in the render's grey and outline: a squarish
+    shell with a flat top, six grip ridges down each side, the label set into its upper middle, a
+    wide recessed panel at the foot and a screw hole by each lower corner. Returns RGBA (w x h,
+    float) and the label's box. Drawn 4x and scaled down for smooth edges."""
+    k = 4
+    W, H = w * k, h * k
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    grey, light, dark, ink = (150, 149, 156), (176, 175, 182), (118, 117, 124), (96, 95, 102)
+    r = int(W * 0.03)
+    d.rounded_rectangle([0, 0, W - 1, H - 1], radius=r, fill=ink)              # outline
+    o = max(2, k * 1)
+    d.rounded_rectangle([o, o, W - 1 - o, H - 1 - o], radius=r, fill=grey)
+    d.rectangle([o + r, o, W - 1 - o - r, o + 2 * k], fill=light)              # light along the top
+    side = int(W * 0.15)
+    # the side strips' seams, and six ridges on each
+    for x in (side, W - 1 - side):
+        d.rectangle([x - k // 2, o, x + k // 2, H - 1 - o], fill=dark)
+    ridges = 6
+    top, bottom = int(H * 0.06), int(H * 0.80)
+    step = (bottom - top) / ridges
+    for i in range(ridges):
+        y = int(top + i * step)
+        for x0, x1 in ((o + k, side - k), (W - side + k, W - 1 - o - k)):
+            d.rectangle([x0, y, x1, y + int(step * 0.55)], fill=(160, 159, 166))
+            d.rectangle([x0, y, x1, y + k], fill=light)                       # each ridge's lit edge
+            d.rectangle([x0, y + int(step * 0.55), x1, y + int(step * 0.55) + k], fill=dark)
+    # the label's recess
+    lx0, lx1, ly0, ly1 = int(W * 0.17), int(W * 0.83), int(H * 0.035), int(H * 0.43)
+    d.rectangle([lx0 - 2 * k, ly0 - k, lx1 + 2 * k, ly1 + 2 * k], fill=dark)
+    d.rectangle([lx0 - k, ly0, lx1 + k, ly1 + k], fill=(40, 40, 46))
+    # the recessed panel at the foot: a bevel lit from above, then its floor
+    px0, px1, py0 = int(W * 0.26), int(W * 0.74), int(H * 0.56)
+    d.rectangle([px0 - k, py0 - k, px1 + k, H - 1 - o], fill=ink)
+    d.rectangle([px0, py0, px1, H - 1 - o], fill=(138, 137, 144))
+    d.rectangle([px0, py0, px1, py0 + 2 * k], fill=dark)
+    d.rectangle([px0 + 6 * k, py0 + int(H * 0.12), px1 - 6 * k, H - 1 - o], fill=(144, 143, 150))
+    # screw holes by the lower corners
+    for cx in (int(W * 0.085), int(W * 0.915)):
+        cy, rr = int(H * 0.88), int(W * 0.018)
+        d.ellipse([cx - rr - k, cy - rr - k, cx + rr + k, cy + rr + k], fill=dark)
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(70, 62, 58))
+    small = im.resize((w, h), Image.LANCZOS)
+    arr = np.asarray(small).astype(np.float32)
+    label = (int(round(lx0 / k)), int(round(ly0 / k)), int(round((lx1 - lx0) / k)), int(round((ly1 - ly0) / k)))
+    return arr, label
 
 
 def main():
@@ -144,6 +194,10 @@ def main():
     cw, ch = round(cart.shape[1] * s), round(cart.shape[0] * s)
     cart_out = scaled(cart, (cw, ch))
     lab_v = tuple(round(v * s) for v in label)
+    if cfg.get('cart') == 'snes-us':
+        # As wide as the render's, as tall as the real one is for its width (about 1.24:1).
+        ch = round(cw / 1.24)
+        cart_out, lab_v = draw_snes_us(cw, ch)
     seat = (round(vx(cx0)), round(vy(cfg['seat_top'])))
     slot = round(vy(cfg['slot_y']))
     hover = max(0, slot - ch - 6)
