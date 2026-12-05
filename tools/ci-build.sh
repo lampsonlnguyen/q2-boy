@@ -31,6 +31,7 @@ cp /etc/ssl/certs/ca-certificates.crt dist/.boy/itch-ca.pem
 mkdir -p dist/.boy/licenses
 cp COPYING dist/.boy/licenses/Pocket-Boy-COPYING
 cp src/FONT-LICENSE dist/.boy/licenses/FONT-LICENSE
+cp fonts/OFL-Exo2.txt dist/.boy/licenses/Exo2-OFL.txt
 cp "$(go env GOROOT)/LICENSE" dist/.boy/licenses/Go-LICENSE
 cp src/itch-helper/NextUI-Itchio-Pak-LICENSE dist/.boy/licenses/
 cp src/itch-helper/vendor/github.com/skip2/go-qrcode/LICENSE dist/.boy/licenses/go-qrcode-LICENSE

@@ -200,10 +200,7 @@ static void make_label(uint32_t *label, int lw, int lh, const uint32_t *px, unsi
         int band = lh * 3 / 10 < 26 ? lh * 3 / 10 : 26;
         for (int y = 0; y < lh; ++y)
             fill(scratch, 0, y, lw, 1, mix(0x2f4470, 0x16203a, y * 256 / lh), 256);
-        fill(scratch, 0, band, lw, 2, 0xe6b422, 256);
-        const char *tag = "GAME";
         if (host.text) {
-            host.text(scratch, (lw - host.text_width(tag, 16)) / 2, band / 2 - 8, tag, 0xffe6b422, 16);
             char line[128];
             snprintf(line, sizeof line, "%s", title);
             /* one line, or two broken at a space, each cut to fit */
@@ -222,8 +219,18 @@ static void make_label(uint32_t *label, int lw, int lh, const uint32_t *px, unsi
             }
             for (char *t = line; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
             for (char *t = second; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
-            host.text(scratch, (lw - host.text_width(line, 16)) / 2, band + 5, line, 0xfff0f0f3, 16);
-            if (*second) host.text(scratch, (lw - host.text_width(second, 16)) / 2, band + 23, second, 0xfff0f0f3, 16);
+            /* The "GAME" band goes when a short label needs both lines for the name. */
+            int lines = *second ? 2 : 1, block = lines * 17 + (lines - 1) * 2;
+            if (band + 2 + block + 4 > lh) band = 0;
+            if (band) {
+                fill(scratch, 0, band, lw, 2, 0xe6b422, 256);
+                const char *tag = "GAME";
+                host.text(scratch, (lw - host.text_width(tag, 16)) / 2, band / 2 - 8, tag, 0xffe6b422, 16);
+            }
+            int top = band ? band + 2 : 0;
+            int y = top + (lh - top - block) / 2 - 2;
+            host.text(scratch, (lw - host.text_width(line, 16)) / 2, y, line, 0xfff0f0f3, 16);
+            if (*second) host.text(scratch, (lw - host.text_width(second, 16)) / 2, y + 19, second, 0xfff0f0f3, 16);
         }
         for (int y = 0; y < lh; ++y) memcpy(label + y * lw, scratch + y * WIDTH, lw * 4);
         free(scratch);
@@ -251,6 +258,8 @@ static uint32_t *make_cart(const Scene *s, const uint32_t *label) {
     return cart;
 }
 
+#define COVER_FIT_W 140
+#define COVER_FIT_H 116
 void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned w, unsigned h, bool has_art,
                 const char *name, uint32_t *out, unsigned *ow, unsigned *oh) {
     *ow = *oh = 0;
@@ -264,8 +273,10 @@ void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned w, un
     uint32_t *cart = make_cart(s, label);
     free(label);
     if (!cart) return;
-    int dw = COVER_SIZE, dh = (int)lroundf(s->ch * (float)COVER_SIZE / s->cw);
-    if (dh > COVER_SIZE) dh = COVER_SIZE;
+    /* A landscape cartridge kept to the box a portrait cover's art fills, so its foot clears
+     * the game's name under Cover Flow. */
+    float fit = fminf(COVER_FIT_W / (float)s->cw, COVER_FIT_H / (float)s->ch);
+    int dw = (int)lroundf(s->cw * fit), dh = (int)lroundf(s->ch * fit);
     for (int y = 0; y < dh; ++y)
         for (int x = 0; x < dw; ++x)
             out[y * dw + x] = sample(cart, s->cw, s->ch, (x + 0.5f) * s->cw / dw, (y + 0.5f) * s->ch / dh);

@@ -34,10 +34,10 @@
 #define DISPLAY_IDLE_NS 30000000000ull
 #define KEY(id) (1u << RETRO_DEVICE_ID_JOYPAD_##id)
 #define RGB(value) (0xff000000u | (value))
-#define ACCENT RGB(0x87e4c7)
+#define ACCENT RGB(0xf3c300)   /* titles: as q2-n64's (the N64 controller's C buttons) */
 #define WHITE RGB(0xf7faf9)
-#define GRAY RGB(0xa6b9bb)
-#define DARK RGB(0x0c161a)
+#define GRAY RGB(0x9a9ba3)
+#define DARK RGB(0x1b1c20)   /* the charcoal of q2-n64's screens */
 
 enum Screen {
     BROWSER, GAME, MENU, STATES, SETTINGS, EDIT, CONFIRM, AUDIO, PHYSICAL, TOUCH, ASSIGN,
@@ -401,12 +401,6 @@ static void rect(int x, int y, int w, int h, uint32_t fill) {
     for (int row = top; row < bottom; ++row)
         for (int col = left; col < right; ++col) canvas[row * WIDTH + col] = fill;
 }
-static void draw_ellipsis(int x, int y) {
-    for (int offset = -7; offset <= 7; offset += 7) {
-        rect(x + offset - 3, y - 3, 6, 6, RGB(0x101010));
-        rect(x + offset - 2, y - 2, 4, 4, GRAY);
-    }
-}
 static inline uint32_t blend_video(uint32_t a, uint32_t b, unsigned weight);
 static void draw_mask(int x, int y, int width, int height, const void *mask_bytes,
                       uint32_t ink, int left, int right) {
@@ -435,7 +429,7 @@ static void text_at(int x, int y, const char *value, uint32_t ink, int limit) {
 static void put_button(int which, const char *label) {
     const Button *b = &buttons[which];
     bool chosen = screen == EDIT && edit_button == which;
-    uint32_t tint = chosen || (touch_button == which && b->keys) ? RGB(0x296b5b) : DARK;
+    uint32_t tint = chosen || (touch_button == which && b->keys) ? RGB(0x1f47b8) : DARK;
     int w = b->size, h = button_height(which, b), radius = button_radius(which, b);
     unsigned alpha = b->opacity * 256 / 100;
     for (int y = 0; y < h; ++y) {
@@ -634,10 +628,11 @@ static void draw_game(void) {
         text_at(138, 10, badge, ACCENT, 244);
     }
 }
+static void frame_bar(const char *title, const char *sub, const uint32_t stripes[4], bool show_stripes);
+static void menu_bar(const char *title, const char *sub);
 static void header(const char *title, const char *sub) {
     rect(0, 0, WIDTH, HEIGHT, DARK);
-    text_at(17, 10, title, ACCENT, WIDTH - 16);
-    text_at(17, 31, sub, GRAY, WIDTH - 16);
+    menu_bar(title, sub);
 }
 static int file_path(char *path, size_t capacity, const char *base, const char *ext) {
     int n = snprintf(path, capacity, "%s%s", base, ext);
@@ -2076,6 +2071,100 @@ static bool heart_hit(int x, int y, int left, int top) {
     return x >= left && x < left + HEART_TARGET && y >= top && y < top + HEART_TARGET;
 }
 
+/* ---- the frame, as q2-n64's (after Carbon-66's PSX Emu) ----------------------------------------
+ * A grey title bar (the shelf's name, the count, the "..." menu, four stripes in that console's own
+ * colours), the charcoal screen, and a dark bar of hints at the foot (a control's mark, then what
+ * it does). The bar is BROWSER_HEADER_BOTTOM tall, so every touch area stays where it was. */
+#define BAR_GREY RGB(0x8f9096)
+#define BAR_INK RGB(0x1c1d22)
+#define BAR_INK_SOFT RGB(0x3d3e45)
+#define BAR_LINE RGB(0x5c5d63)
+#define FOOT_TOP 286
+#define FOOT_BG RGB(0x141518)
+#define SELECTED RGB(0x1f47b8)   /* the chosen row: q2-n64's (the N64's A button) */
+/* Each shelf's four colours, taken from its console: Game Boy's A/B magenta, its print's navy, its
+ * screen's green and its grey; the Color's berry, grape, kiwi and teal shells; the Advance's indigo,
+ * lavender, silver and its glass; the NES's grey, light grey, red and black; the US Super NES's
+ * purple and lavender buttons, its grey and its dark trim. */
+static const uint32_t shelf_stripes[SHELF_COUNT][4] = {
+    {RGB(0xa4245c), RGB(0x2b2f6e), RGB(0x8bac0f), RGB(0x9ea0a8)},
+    {RGB(0xc8194b), RGB(0x6b3fa0), RGB(0x8cc63e), RGB(0x1a9ba6)},
+    {RGB(0x4b3f9e), RGB(0x8a83c8), RGB(0xc8c8d0), RGB(0x2b2b3b)},
+    {RGB(0xb9b9bd), RGB(0x7d7d82), RGB(0xd0021b), RGB(0x1a1a1a)},
+    {RGB(0x5a4e9a), RGB(0xb7b1d8), RGB(0x8e8b93), RGB(0x3c3a52)},
+    {RGB(0xff4848), RGB(0xf3c300), RGB(0x129a43), RGB(0x1f47b8)},
+    {RGB(0xe02424), RGB(0xf3c300), RGB(0x129a43), RGB(0x1f47b8)},
+};
+static void stripes_at(int y, int h, const uint32_t c[4]) {
+    for (int i = 0; i < 4; ++i) rect(296 + i * 13, y, 13, h, c[i]);
+}
+static void frame_body(int top, int bottom) {
+    for (int y = top; y < bottom; ++y) {
+        unsigned w = (unsigned)(y - top) * 256 / (unsigned)(bottom - top);
+        unsigned rb = (0x2d2e34 & 0xff00ff) * (256 - w) + (0x17181b & 0xff00ff) * w;
+        unsigned g = (0x2d2e34 & 0x00ff00) * (256 - w) + (0x17181b & 0x00ff00) * w;
+        rect(0, y, WIDTH, 1, RGB(((rb >> 8) & 0xff00ff) | ((g >> 8) & 0x00ff00)));
+    }
+}
+/* text in the 24 px face at x, cut at limit */
+static void title_at(int x, int y, const char *s, uint32_t ink, int limit) {
+    for (; *s; ++s) {
+        int glyph = glyph_index((unsigned char)*s);
+        if (x + advance_24[glyph] > limit) break;
+        draw_mask(x, y, 26, 28, &glyphs_24[glyph], ink, 0, limit);
+        x += advance_24[glyph];
+    }
+}
+/* The title bar: a title in the large face, or a title and a line under it (sub) as the other
+ * screens' headers have; the stripes unless something else is drawn there. */
+static void frame_bar(const char *title, const char *sub, const uint32_t c[4], bool show_stripes) {
+    rect(0, 0, WIDTH, BROWSER_HEADER_BOTTOM, BAR_GREY);
+    rect(0, BROWSER_HEADER_BOTTOM, WIDTH, 2, BAR_LINE);
+    if (show_stripes) stripes_at(0, BROWSER_HEADER_BOTTOM, c ? c : shelf_stripes[RECENT]);
+    const int right = show_stripes ? 200 : WIDTH - 16;
+    if (sub) {
+        text_at(30, 9, title, BAR_INK, right);
+        text_at(30, 29, sub, BAR_INK_SOFT, right);
+    } else title_at(30, 14, title, BAR_INK, right);
+}
+/* Menus keep their rows from y 51, so their bar is the browser's, shorter. */
+#define MENU_BAR_BOTTOM 46
+static void menu_bar(const char *title, const char *sub) {
+    rect(0, 0, WIDTH, MENU_BAR_BOTTOM, BAR_GREY);
+    rect(0, MENU_BAR_BOTTOM, WIDTH, 2, BAR_LINE);
+    stripes_at(0, MENU_BAR_BOTTOM, shelf_stripes[RECENT]);
+    if (sub) {
+        text_at(24, 5, title, BAR_INK, 288);
+        text_at(24, 25, sub, BAR_INK_SOFT, 288);
+    } else title_at(24, 10, title, BAR_INK, 288);
+}
+enum { MARK_CENTRE, MARK_WHEEL, MARK_PLAY };
+static int hint_at(int x, int mark, const char *what) {
+    const int y = FOOT_TOP + (HEIGHT - FOOT_TOP) / 2 - 3;
+    const uint32_t ink = RGB(0xe6e6ea);
+    if (mark == MARK_CENTRE)
+        for (int dy = -6; dy <= 6; ++dy) {
+            int half = (int)sqrtf(36.0f - dy * dy);
+            rect(x + 8 - half, y + dy, 2 * half + 1, 1, ink);
+        }
+    if (mark == MARK_WHEEL)
+        for (int dy = -7; dy <= 7; ++dy) {
+            int half = (int)sqrtf(49.0f - dy * dy), inner = abs(dy) < 4 ? (int)sqrtf(16.0f - dy * dy) : -1;
+            if (inner < 0) rect(x + 8 - half, y + dy, 2 * half + 1, 1, ink);
+            else {
+                rect(x + 8 - half, y + dy, half - inner, 1, ink);
+                rect(x + 9 + inner, y + dy, half - inner, 1, ink);
+            }
+        }
+    if (mark == MARK_PLAY)
+        for (int i = 0; i < 13; ++i) rect(x + 3 + i, y - 6 + i / 2, 1, 13 - (i / 2) * 2, ink);
+    text_at(x + 21, y - 9, what, ink, WIDTH);
+    return x + 21 + text_width(what, advance) + 12;
+}
+static void frame_foot(void) {
+    rect(0, FOOT_TOP, WIDTH, HEIGHT - FOOT_TOP, FOOT_BG);
+}
+
 static void draw_shelf(const RomShelf *page, float position, int offset_y, uint64_t now) {
     if (!shelf_has_games(page)) {
         bool recent = page == &shelves[RECENT];
@@ -2084,7 +2173,6 @@ static void draw_shelf(const RomShelf *page, float position, int offset_y, uint6
                                               : "Tap a game's heart to add it here.")
                                     : "Copy ROMs to .emuhub/ROMs/<system>.";
         text_at((WIDTH - text_width(hint, advance)) / 2, 154 + offset_y, hint, GRAY, WIDTH);
-        caption(282 + offset_y, shelf_names[page - shelves], GRAY, 20, 0);
         return;
     }
     int mid = (int)(position + 0.5f);
@@ -2106,8 +2194,7 @@ static void draw_shelf(const RomShelf *page, float position, int offset_y, uint6
     if (page == shelf)
         last_marquee_offset = marquee_offset(text_width(title, advance_24) -
                                               (WIDTH - CAPTION_EDGE * 2), now);
-    caption(254 + offset_y, title, RGB(0xffffff), 24, now);
-    caption(282 + offset_y, shelf_names[page - shelves], RGB(0xaaaaaa), 20, now);
+    caption(251 + offset_y, title, RGB(0xffffff), 24, now);
 }
 
 static void browser_button(int x, int y, int width, const char *label, bool enabled) {
@@ -2140,20 +2227,18 @@ static void draw_system_indicator(void) {
 }
 
 static void draw_browser(void) {
-    rect(0, 0, WIDTH, HEIGHT, SHELF_INK);
+    frame_body(0, HEIGHT);
+    const int index = (int)(shelf - shelves);
     if (browser_list()) {
         int start = list_first();
         for (int i = start; i < shelf->end && i < start + ROWS; ++i) {
             int y = LIST_TOP + (i - start) * LIST_ROW;
-            rect(28, y, WIDTH - 56, 39, i == shelf->selected ? RGB(0x393939) : RGB(0x181818));
+            rect(28, y, WIDTH - 56, 39, i == shelf->selected ? SELECTED : RGB(0x24252b));
             char title[256];
             selected_title(shelf, i, title);
             text_at(40, y + 11, title, WHITE, LIST_HEART_X - 5);
             draw_heart(shelf_rom(shelf, i), LIST_HEART_X, y + 3);
         }
-        browser_button(37, FLOW_FOOT_Y, 89, "Previous", start > shelf->first);
-        browser_button(133, FLOW_FOOT_Y, 89, "Next", start + ROWS < shelf->end);
-        text_at(232, FLOW_FOOT_Y + 10, system_short[shelf - shelves], GRAY, WIDTH - 30);
     } else {
         uint64_t now = clock_ns();
         int offset = previous_shelf ? system_slide_offset : 0;
@@ -2162,10 +2247,35 @@ static void draw_browser(void) {
                        offset - system_slide_direction * SHELF_TRAVEL, 0);
         draw_shelf(shelf, flow_position, offset, now);
     }
-    rect(0, 0, WIDTH, BROWSER_HEADER_BOTTOM, SHELF_INK);
+    /* The foot: hints under Cover Flow; the list's pages (their touch areas are as before). */
+    frame_foot();
+    if (browser_list()) {
+        int start = list_first();
+        const struct { int x; const char *label; bool on; } pages[] = {
+            {37, "Previous", start > shelf->first}, {133, "Next", start + ROWS < shelf->end}};
+        for (int i = 0; i < 2; ++i) {
+            rect(pages[i].x, FOOT_TOP + 4, 89, 26, pages[i].on ? RGB(0x2c2d33) : RGB(0x1b1c20));
+            text_at(pages[i].x + (89 - text_width(pages[i].label, advance)) / 2, FOOT_TOP + 8, pages[i].label,
+                    pages[i].on ? WHITE : RGB(0x6a6b72), pages[i].x + 89);
+        }
+    } else {
+        int x = hint_at(40, MARK_CENTRE, "Play");
+        x = hint_at(x, MARK_WHEEL, "Browse");
+        if (index < SYSTEM_COUNT) hint_at(x, MARK_PLAY, "System");
+    }
+    stripes_at(FOOT_TOP, HEIGHT - FOOT_TOP, shelf_stripes[index]);
+    /* The title bar: the shelf, its count and the "..." menu, or the menu's buttons. */
+    static const char *const shelf_titles[SHELF_COUNT] = {"Game Boy", "Game Boy Color", "GB Advance", "NES",
+                                                          "Super NES", "Favorites", "Recent"};
+    frame_bar(browser_actions_open ? "" : shelf_titles[index], NULL, shelf_stripes[index], !browser_actions_open);
     draw_system_indicator();
     if (!browser_actions_open) {
-        draw_ellipsis(MORE_DOTS_X, BROWSER_BUTTON_Y + 19);
+        if (shelf_has_games(shelf)) {
+            char count[24];
+            snprintf(count, sizeof count, "%d / %d", shelf->selected - shelf->first + 1, shelf->end - shelf->first);
+            text_at(258 - text_width(count, advance), 19, count, BAR_INK, 260);
+        }
+        for (int i = 0; i < 3; ++i) rect(266 + i * 7, 26, 4, 4, BAR_INK);   /* "...": its touch area is the bar's right part */
         return;
     }
     char sort[26];
@@ -2266,7 +2376,7 @@ static void draw_ui(void) {
         break;
     case ITCH_SEARCH:
         header("Search games", "Title or creator");
-        rect(15, 51, 345, 31, RGB(0x16282b));
+        rect(15, 51, 345, 31, RGB(0x2a2b31));
         text_at(23, 58, *itch_query_draft ? itch_query_draft : "Enter a title or creator",
                 *itch_query_draft ? WHITE : GRAY, WIDTH - 22);
         break;
@@ -2368,7 +2478,7 @@ static void draw_ui(void) {
         const MenuItem *m = &items[i];
         bool focused = m->enabled && i == menu_focus;
         if (!*m->label) continue;
-        uint32_t fill = focused ? RGB(0x245448) : RGB(0x16282b);
+        uint32_t fill = focused ? SELECTED : RGB(0x2a2b31);
         rect(m->x, m->y, m->w, m->h, fill);
         if (focused) rect(m->x, m->y, 4, m->h, ACCENT);
         int text_end = m->x + m->w - 6;

@@ -205,5 +205,6 @@ under GPL-2.0-or-later, with the combined gpSP build distributed under GPL
 version 2. The separately loaded Gambatte and FCEUmm cores are GPL-2.0-only.
 The separately loaded Snes9x 2005 core is distributed for non-commercial use
 under its own license. See the core notices in the Source folder.
-The optional Q2-Pod changes are GPL-3.0-only. The font has its
-own [license and attribution](src/FONT-LICENSE).
+The optional Q2-Pod changes are GPL-3.0-only. The interface font is Exo 2,
+under the [SIL Open Font License 1.1](fonts/OFL-Exo2.txt); the earlier
+Liberation glyphs keep their [license and attribution](src/FONT-LICENSE).
