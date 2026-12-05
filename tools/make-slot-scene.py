@@ -44,6 +44,15 @@ SYSTEMS = {
         scale=1.05, foot=302,
         cart='snes-us',                 # drawn: the US Game Pak, not the render's cartridge
     ),
+    'nes': dict(                        # the Famicom, red and cream, its own cartridge kept
+        lifted=0,
+        seat_top=121, slot_y=207,       # from frame 20 (no camera move)
+        light=(225, 281, 236, 291),
+        blank=[(258, 248, 380, 262)],   # the wordmark on the front's red strip
+        label=(265, 64, 374, 137),      # the render's sample label: title strip and picture
+        scale=1.05, foot=302,
+        neutral=14,                     # the cream top is as light as the backdrop
+    ),
 }
 
 
@@ -130,7 +139,10 @@ def main():
     # outlines stop it, so a surface inside them as light as the backdrop (the console's grey under
     # the glow behind it) stays solid. Its brightness there, smoothed, is what a shadow darkens.
     lum = src.mean(2)
-    lab_b, _ = ndimage.label(lum >= cfg.get('backdrop', 195))
+    bright = lum >= cfg.get('backdrop', 195)
+    if 'neutral' in cfg:                # a console as light as the backdrop, but tinted (cream)
+        bright &= (src.max(2) - src.min(2)) < cfg['neutral']
+    lab_b, _ = ndimage.label(bright)
     edge = np.unique(np.concatenate([lab_b[0], lab_b[-1], lab_b[:, 0], lab_b[:, -1]]))
     backdrop = np.isin(lab_b, edge[edge > 0])
     solid = ndimage.binary_fill_holes(~backdrop)
@@ -155,7 +167,11 @@ def main():
     dark[int(dark.shape[0] * 0.75):] = False
     cols = np.where(dark.mean(0) > 0.35)[0]
     rows = np.where(dark.mean(1) > 0.35)[0]
-    label = (int(cols.min()), int(rows.min()), int(cols.max() - cols.min() + 1), int(rows.max() - rows.min() + 1))
+    label = (int(cols.min()), int(rows.min()), int(cols.max() - cols.min() + 1), int(rows.max() - rows.min() + 1)) \
+        if len(cols) and len(rows) else (0, 0, 1, 1)
+    if 'label' in cfg:                  # a cartridge in a saturated colour: its label given
+        x0, y0, x1, y1 = cfg['label']
+        label = (x0 - int(cx0), y0 - int(cy0), x1 - x0, y1 - y0)
 
     # The console over a clear backdrop, its shadow a darkening.
     console_e = ndimage.binary_erosion(console_m, iterations=1)

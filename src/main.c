@@ -2090,7 +2090,7 @@ static const uint32_t shelf_stripes[SHELF_COUNT][4] = {
     {RGB(0xa4245c), RGB(0x2b2f6e), RGB(0x8bac0f), RGB(0x9ea0a8)},
     {RGB(0xc8194b), RGB(0x6b3fa0), RGB(0x8cc63e), RGB(0x1a9ba6)},
     {RGB(0x4b3f9e), RGB(0x8a83c8), RGB(0xc8c8d0), RGB(0x2b2b3b)},
-    {RGB(0xb9b9bd), RGB(0x7d7d82), RGB(0xd0021b), RGB(0x1a1a1a)},
+    {RGB(0xe9dfc4), RGB(0xb3262c), RGB(0x6e1418), RGB(0xc9a24a)},   /* the Famicom: cream, red, maroon, gold */
     {RGB(0x5a4e9a), RGB(0xb7b1d8), RGB(0x8e8b93), RGB(0x3c3a52)},
     {RGB(0xff4848), RGB(0xf3c300), RGB(0x129a43), RGB(0x1f47b8)},
     {RGB(0xe02424), RGB(0xf3c300), RGB(0x129a43), RGB(0x1f47b8)},
