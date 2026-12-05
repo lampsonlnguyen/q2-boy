@@ -18,7 +18,8 @@ File layout (little-endian), as q2-n64's Q2S2:
   "Q2S2", u16 width, u16 height, u32 size, zlib(plate RGBA8888),
   u16 cart_w, u16 cart_h, u32 size, zlib(cart RGBA8888),
   u16 label x, y, w, h (in the cart), i16 seated x, y, u16 slot_y, u16 hover_y,
-  u16 light x, y, w, h, u32 extras (flags), then by flag: 1, u16 screen x, y, w, h.
+  u16 light x, y, w, h, u32 extras (flags), then by flag: 1, u16 screen x, y, w, h;
+  2, u32 size, zlib(a second plate RGBA8888: the console open for the cartridge, a door up).
 """
 import argparse
 import os
@@ -44,7 +45,8 @@ SYSTEMS = {
         scale=1.05, foot=302,
         cart='snes-us',                 # drawn: the US Game Pak, not the render's cartridge
     ),
-    'nes': dict(                        # the Famicom, red and cream, its own cartridge kept
+    'fc': dict(                         # the Famicom, red and cream, its own cartridge kept: for
+                                        # NES games from Japan (see slot.c)
         lifted=0,
         seat_top=121, slot_y=207,       # from frame 20 (no camera move)
         light=(225, 281, 236, 291),
@@ -66,6 +68,19 @@ SYSTEMS = {
         backdrop=226,                   # the grey shoulder buttons are nearly the backdrop's grey
         erode=2,                        # its edge is dithered with the backdrop's light
         scale=1.05, foot=312,           # lower, to clear the name above the cartridge
+    ),
+    'nes': dict(                        # the front-loading NES: its door opens, the cartridge goes in
+        lifted=0,
+        door=14,                        # the frame with the door open and the bay empty
+        door_blank=[(210, 175, 308, 197)],   # the wordmark, on the lifted door
+        seat_x=224,                     # into the bay (210-375), not under where it hung
+        seat_top=232, slot_y=232,       # all the way: behind the bay's lip; then the door shuts
+        hover_top=40,                   # waiting clear of the console's top, not over the door
+        light=(198, 272, 210, 284),
+        blank=[(210, 209, 306, 233)],   # the wordmark on the door
+        label=(304, 43, 371, 132),
+        backdrop=222,                   # its top is 209-220, the backdrop 225 and up
+        scale=1.05, foot=302,
     ),
     # The Game Boys stand tall: drawn at the render's size, their cartridges left a little proud
     # of the top as a real one is (the renders sink them all the way).
@@ -152,20 +167,16 @@ def draw_snes_us(w, h):
     return arr, label
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('system', choices=sorted(SYSTEMS))
-    ap.add_argument('input')
-    ap.add_argument('output')
-    ap.add_argument('--preview')
-    a = ap.parse_args()
-    cfg = SYSTEMS[a.system]
-    im = Image.open(a.input)
-    im.seek(cfg['lifted'])
+def cut(path, frame, cfg, blanks):
+    """One frame of the clip, its marks blanked, cut apart: its pixels, the console's and the
+    cartridge's masks, and the console as a plate (RGBA over a clear backdrop, its shadow a
+    darkening)."""
+    im = Image.open(path)
+    im.seek(frame)
     src = np.asarray(im.convert('RGB')).astype(np.float32)
     H, W, _ = src.shape
 
-    for x0, y0, x1, y1 in cfg['blank']:
+    for x0, y0, x1, y1 in blanks:
         box = src[y0:y1, x0:x1]
         m = np.zeros(box.shape[:2], bool)
         m[1:-1, 2:-2] = True
@@ -197,6 +208,33 @@ def main():
             xs.min() > 0 and xs.max() < W - 1 and ys.min() > 0
     cart_m = lab == next(k for k in order[1:] if over(k))
 
+    # The console over a clear backdrop, its shadow a darkening.
+    console_e = ndimage.binary_erosion(console_m, iterations=cfg.get('erode', 1))
+    shadow = np.clip((bg - lum) / np.maximum(bg, 1), 0, 1) * 1.4
+    shadow = ndimage.gaussian_filter(np.where(console_m | cart_m, 0, shadow), 2)
+    shadow[shadow < 0.04] = 0
+    shadow = np.minimum(shadow, 0.7)
+    plate = np.zeros((H, W, 4), np.float32)
+    plate[console_e, :3] = src[console_e]
+    plate[console_e, 3] = 255
+    rest = ~console_e
+    plate[rest, 3] = shadow[rest] * 255
+
+    return src, console_m, cart_m, plate
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('system', choices=sorted(SYSTEMS))
+    ap.add_argument('input')
+    ap.add_argument('output')
+    ap.add_argument('--preview')
+    a = ap.parse_args()
+    cfg = SYSTEMS[a.system]
+    im = Image.open(a.input)
+    src, console_m, cart_m, plate = cut(a.input, cfg['lifted'], cfg, cfg['blank'])
+    H, W, _ = src.shape
+
     # The cartridge: its box, alpha from its mask (soft edge).
     ys, xs = np.where(cart_m)
     cx0, cx1, cy0, cy1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
@@ -216,18 +254,6 @@ def main():
         x0, y0, x1, y1 = cfg['label']
         label = (x0 - int(cx0), y0 - int(cy0), x1 - x0, y1 - y0)
 
-    # The console over a clear backdrop, its shadow a darkening.
-    console_e = ndimage.binary_erosion(console_m, iterations=cfg.get('erode', 1))
-    shadow = np.clip((bg - lum) / np.maximum(bg, 1), 0, 1) * 1.4
-    shadow = ndimage.gaussian_filter(np.where(console_m | cart_m, 0, shadow), 2)
-    shadow[shadow < 0.04] = 0
-    shadow = np.minimum(shadow, 0.7)
-    plate = np.zeros((H, W, 4), np.float32)
-    plate[console_e, :3] = src[console_e]
-    plate[console_e, 3] = 255
-    rest = ~console_e
-    plate[rest, 3] = shadow[rest] * 255
-
     s = cfg['scale']
     ox = VIEW_W / 2 - (W / 2) * s
     oy = cfg['foot'] - console_m.nonzero()[0].max() * s
@@ -241,15 +267,23 @@ def main():
         rgb = np.stack(pre, -1) / np.maximum(al[..., None] / 255, 1e-3)
         return np.dstack([np.clip(rgb, 0, 255), al])
 
-    big = scaled(plate, (round(W * s), round(H * s)))
-    plate_out = np.zeros((VIEW_H, VIEW_W, 4), np.float32)
-    px, py = round(ox), round(oy)
-    for y in range(VIEW_H):
-        sy = y - py
-        if 0 <= sy < big.shape[0]:
-            x_lo, x_hi = max(0, px), min(VIEW_W, px + big.shape[1])
-            plate_out[y, x_lo:x_hi] = big[sy, x_lo - px:x_hi - px]
+    def place(plate):                   # a frame's plate, scaled into the Q2's view
+        big = scaled(plate, (round(W * s), round(H * s)))
+        out = np.zeros((VIEW_H, VIEW_W, 4), np.float32)
+        px, py = round(ox), round(oy)
+        for y in range(VIEW_H):
+            sy = y - py
+            if 0 <= sy < big.shape[0]:
+                x_lo, x_hi = max(0, px), min(VIEW_W, px + big.shape[1])
+                out[y, x_lo:x_hi] = big[sy, x_lo - px:x_hi - px]
+        return out
 
+    plate_out = place(plate)
+
+    door_out = None
+    if 'door' in cfg:
+        _, _, _, door = cut(a.input, cfg['door'], cfg, cfg.get('door_blank', []))
+        door_out = place(door)
     cw, ch = round(cart.shape[1] * s), round(cart.shape[0] * s)
     cart_out = scaled(cart, (cw, ch))
     lab_v = tuple(round(v * s) for v in label)
@@ -257,9 +291,9 @@ def main():
         # As wide as the render's, as tall as the real one is for its width (about 1.24:1).
         ch = round(cw / 1.24)
         cart_out, lab_v = draw_snes_us(cw, ch)
-    seat = (round(vx(cx0)), round(vy(cfg['seat_top'])))
+    seat = (round(vx(cfg.get('seat_x', cx0))), round(vy(cfg['seat_top'])))
     slot = round(vy(cfg['slot_y']))
-    hover = max(0, slot - ch - 6)
+    hover = max(0, slot - ch - 6) if 'hover_top' not in cfg else round(vy(cfg['hover_top']))
     lx0, ly0, lx1, ly1 = cfg['light']
     light = (round(vx(lx0)), round(vy(ly0)), round((lx1 - lx0) * s), round((ly1 - ly0) * s))
 
@@ -273,18 +307,22 @@ def main():
         f.write(struct.pack('<HHHH', *lab_v))
         f.write(struct.pack('<hhHH', seat[0], seat[1], slot, hover))
         f.write(struct.pack('<HHHH', *light))
+        extras = (1 if 'screen' in cfg else 0) | (2 if 'door' in cfg else 0)
+        f.write(struct.pack('<I', extras))
         if 'screen' in cfg:
             x0, y0, x1, y1 = cfg['screen']
-            f.write(struct.pack('<I', 1))
             f.write(struct.pack('<HHHH', round(vx(x0)), round(vy(y0)), round((x1 - x0) * s), round((y1 - y0) * s)))
-        else:
-            f.write(struct.pack('<I', 0))
+        if 'door' in cfg:
+            z = zlib.compress(np.rint(door_out).astype(np.uint8).tobytes(), 9)
+            f.write(struct.pack('<I', len(z)) + z)
     print(f'{a.output}: {os.path.getsize(a.output)} bytes; cart {cw}x{ch}, label {lab_v}, seated {seat}, '
           f'slot {slot}, hover {hover}, light {light}')
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)
         Image.fromarray(np.rint(plate_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'plate.png'))
         Image.fromarray(np.rint(cart_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'cart.png'))
+        if door_out is not None:
+            Image.fromarray(np.rint(door_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'door.png'))
 
 
 if __name__ == '__main__':

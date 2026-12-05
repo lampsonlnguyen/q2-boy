@@ -3,13 +3,16 @@
 #include "slot.h"
 #include "platform.h"
 
+#include <ctype.h>
 #include <dlfcn.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-static const char *const names[SYSTEM_COUNT] = {"gb", "gbc", "gba", "nes", "snes"};
+/* One scene per system, and the Famicom's (fc) for NES games from Japan. */
+enum { SCENE_FC = SYSTEM_COUNT, SCENE_COUNT };
+static const char *const names[SCENE_COUNT] = {"gb", "gbc", "gba", "nes", "snes", "fc"};
 
 typedef struct {
     bool ok;
@@ -17,9 +20,10 @@ typedef struct {
     int cw, ch, lx, ly, lw, lh;
     int seat_x, seat_y, slot_y, hover_y, led_x, led_y, led_w, led_h;
     int scr_x, scr_y, scr_w, scr_h;   /* a handheld's screen, lit with the game once it's in; or 0 */
+    uint32_t *door;                   /* the console opened for the cartridge (the NES's door up), or NULL */
 } Scene;
 
-static Scene scenes[SYSTEM_COUNT];
+static Scene scenes[SCENE_COUNT];
 static SlotHost host;
 
 static inline int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -98,12 +102,14 @@ static bool load_scene(Scene *s, const char *path) {
         /* Extras, by flag: 1, the screen's box. */
         uint32_t extras = u32(&r);
         if (extras & 1) s->scr_x = u16(&r), s->scr_y = u16(&r), s->scr_w = u16(&r), s->scr_h = u16(&r);
+        if ((extras & 2) && !(s->door = unpack(&r, WIDTH, HEIGHT))) ok = false;
         ok = r.at <= r.n && s->lw && s->lh && s->lx + s->lw <= s->cw && s->ly + s->lh <= s->ch;
     }
     free(d);
     if (!ok) {
         free(s->plate);
         free(s->cart);
+        free(s->door);
         memset(s, 0, sizeof *s);
         return false;
     }
@@ -115,7 +121,7 @@ static bool load_scene(Scene *s, const char *path) {
 void slot_open(const char *app_dir, const char *data_dir, const SlotHost *h) {
     host = *h;
     if (getenv("Q2BOY_PLAINCOVERS")) return;
-    for (int sys = 0; sys < SYSTEM_COUNT; ++sys) {
+    for (int sys = 0; sys < SCENE_COUNT; ++sys) {
         const char *dirs[] = {data_dir, app_dir};
         for (int i = 0; i < 2 && !scenes[sys].ok; ++i) {
             char path[1024];
@@ -126,7 +132,28 @@ void slot_open(const char *app_dir, const char *data_dir, const SlotHost *h) {
     }
 }
 
-bool slot_ready(enum CartridgeSystem system) { return system < SYSTEM_COUNT && scenes[system].ok; }
+/* A Japanese release by its file name's region tag: "(Japan)", "(J)", "(JP)", "[J]"... */
+static bool from_japan(const char *name) {
+    static const char *const tags[] = {"(japan", "(j)", "(jp)", "(jpn)", "[j]", "(j,", ", j)", "famicom"};
+    char low[256];
+    size_t n = 0;
+    for (; name[n] && n < sizeof low - 1; ++n) low[n] = (char)tolower((unsigned char)name[n]);
+    low[n] = 0;
+    for (size_t i = 0; i < sizeof tags / sizeof *tags; ++i)
+        if (strstr(low, tags[i])) return true;
+    return false;
+}
+
+/* The scene a game goes into: the Famicom for a Japanese NES game when there is one (and for
+ * any NES game when the NES has none), else its system's. */
+static const Scene *scene_for(enum CartridgeSystem system, const char *name) {
+    if (system >= SYSTEM_COUNT) return NULL;
+    if (system == SYSTEM_NES && scenes[SCENE_FC].ok && (!scenes[SYSTEM_NES].ok || (name && from_japan(name))))
+        return &scenes[SCENE_FC];
+    return scenes[system].ok ? &scenes[system] : NULL;
+}
+
+bool slot_ready(enum CartridgeSystem system) { return scene_for(system, NULL) || (system == SYSTEM_NES && scenes[SCENE_FC].ok); }
 
 /* ---- pictures ------------------------------------------------------------------------------- */
 /* A picture sampled bilinearly at (u, v) in its own pixels; alpha in the top byte. */
@@ -200,9 +227,9 @@ static void make_label(uint32_t *label, int lw, int lh, const uint32_t *px, unsi
     } else {
         uint32_t *scratch = calloc((size_t)WIDTH * HEIGHT, 4);
         if (!scratch) return;
-        /* A small label (a Game Boy's) is drawn at twice its size and scaled down, so a name fits
+        /* A small label (a Game Boy's, a GBA's) is drawn at twice its size and scaled down, so a name fits
          * in smaller type than the font's smallest. */
-        const int k = lw < 96 ? 2 : 1, vw = lw * k, vh = lh * k;
+        const int k = lw < 96 && lh < 70 ? 2 : 1, vw = lw * k, vh = lh * k;
         int band = vh * 3 / 10 < 26 ? vh * 3 / 10 : 26;
         for (int y = 0; y < vh; ++y)
             fill(scratch, 0, y, vw, 1, mix(0x2f4470, 0x16203a, y * 256 / vh), 256);
@@ -279,8 +306,8 @@ static uint32_t *make_cart(const Scene *s, const uint32_t *label) {
 void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned w, unsigned h, bool has_art,
                 const char *name, uint32_t *out, unsigned *ow, unsigned *oh) {
     *ow = *oh = 0;
-    if (!slot_ready(system)) return;
-    const Scene *s = &scenes[system];
+    const Scene *s = scene_for(system, name);
+    if (!s) return;
     char title[256];
     stem_of(name, title, sizeof title);
     uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
@@ -366,8 +393,8 @@ static float lerpf(float a, float b, float t) { return a + (b - a) * t; }
 
 void slot_play(enum CartridgeSystem system, const char *directory, const char *fallback, const char *name,
                bool from_cover) {
-    if (!slot_ready(system)) return;
-    const Scene *s = &scenes[system];
+    const Scene *s = scene_for(system, name);
+    if (!s) return;
     uint32_t *canvas = platform_canvas();
     char title[256];
     stem_of(name, title, sizeof title);
@@ -377,11 +404,15 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     bool has_art = cover_image(directory, fallback, name, system, &art, &aw, &ah);
     uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
     uint32_t *before = malloc((size_t)WIDTH * HEIGHT * 4), *stage = malloc((size_t)WIDTH * HEIGHT * 4);
-    if (!label || !before || !stage) { free(label); free(before); free(stage); return; }
+    uint32_t *opened = s->door ? malloc((size_t)WIDTH * HEIGHT * 4) : NULL;
+    if (!label || !before || !stage || (s->door && !opened)) {
+        free(label); free(before); free(stage); free(opened);
+        return;
+    }
     make_label(label, s->lw, s->lh, art, aw, ah, has_art, title);
     uint32_t *cart = make_cart(s, label);
     free(label);
-    if (!cart) { free(before); free(stage); return; }
+    if (!cart) { free(before); free(stage); free(opened); return; }
     /* A handheld's screen shows the game once the cartridge is in. */
     uint32_t *screen = s->scr_w && s->scr_h ? malloc((size_t)s->scr_w * s->scr_h * 4) : NULL;
     if (screen) make_label(screen, s->scr_w, s->scr_h, art, aw, ah, has_art, title);
@@ -390,9 +421,11 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     /* The console over the theme's backdrop, put together once. */
     Theme theme = read_theme();
     backdrop(stage, &theme);
+    if (opened) memcpy(opened, stage, (size_t)WIDTH * HEIGHT * 4);
     for (int i = 0; i < WIDTH * HEIGHT; ++i) {
         unsigned a = s->plate[i] >> 24;
         if (a) stage[i] = 0xff000000u | mix(stage[i], s->plate[i], a + (a >> 7));
+        if (opened && (a = s->door[i] >> 24)) opened[i] = 0xff000000u | mix(opened[i], s->door[i], a + (a >> 7));
     }
 
     /* Where the cartridge starts: Cover Flow's middle one, at its size, or above the screen. */
@@ -424,8 +457,21 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
         }
         unsigned light = ms < seat_ms ? 0 : (ms - seat_ms) * 256 / 140 > 256 ? 256 : (ms - seat_ms) * 256 / 140;
         unsigned fade = (unsigned)(morph * 256);
+        /* A console with a door: it opens over the breath, stays open for the drop and shuts
+         * behind the cartridge once it's in. Mixed in before's room, which is free by then. */
+        const uint32_t *scene = stage;
+        if (opened && ms >= morph_ms) {
+            unsigned open = ms < drop_ms ? (ms - morph_ms) * 256 / (drop_ms - morph_ms)
+                          : ms < seat_ms + 80 ? 256
+                          : ms < seat_ms + 260 ? 256 - (ms - seat_ms - 80) * 256 / 180 : 0;
+            if (open >= 256) scene = opened;
+            else if (open) {
+                for (int i = 0; i < WIDTH * HEIGHT; ++i) before[i] = 0xff000000u | mix(stage[i], opened[i], open);
+                scene = before;
+            }
+        }
         for (int y = 0; y < HEIGHT; ++y) {
-            const uint32_t *pl = stage + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
+            const uint32_t *pl = scene + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
             const uint32_t *old = before + y * WIDTH;
             uint32_t *row = canvas + y * WIDTH;
             for (int x = 0; x < WIDTH; ++x) row[x] = fade >= 256 ? pl[x] : 0xff000000u | mix(old[x], pl[x], fade);
@@ -447,7 +493,7 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
         /* The console in front of it: below the slot line, the scene again. */
         if (ms >= drop_ms)
             for (int y = clampi(s->slot_y + shake, 0, HEIGHT); y < HEIGHT; ++y) {
-                const uint32_t *pl = stage + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
+                const uint32_t *pl = scene + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
                 for (int x = clampi((int)cx - 1, 0, WIDTH); x < clampi((int)ceilf(cx + s->cw) + 1, 0, WIDTH); ++x)
                     canvas[y * WIDTH + x] = pl[x];
             }
@@ -487,4 +533,5 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     free(cart);
     free(before);
     free(stage);
+    free(opened);
 }
