@@ -45,6 +45,17 @@ SYSTEMS = {
         scale=1.05, foot=302,
         cart='snes-us',                 # drawn: the US Game Pak, not the render's cartridge
     ),
+    'sfc': dict(                        # the Super Famicom: for SNES games from Japan (see slot.c)
+        lifted=6,                       # its cartridge clear of the console's back edge
+        seat_top=111, slot_y=191,       # from frame 24 (no camera move)
+        light=(231, 281, 242, 291),
+        blank=[(226, 232, 320, 254),    # the wordmark
+               (374, 158, 416, 177),    # the coloured badge
+               (300, 104, 342, 113)],   # the cartridge's embossed groove
+        label=(280, 35, 360, 91),
+        backdrop=222,                   # its greys are 185-206, the backdrop 235 and up
+        scale=1.05, foot=302,
+    ),
     'fc': dict(                         # the Famicom, red and cream, its own cartridge kept: for
                                         # NES games from Japan (see slot.c)
         lifted=0,

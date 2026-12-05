@@ -2,8 +2,9 @@
 // Cartridges and the cartridge insert, after q2-n64's (and slot., slot-cfw.fyi): Cover Flow shows
 // each game as its console's cartridge with its cover as the label, and picking one drops it
 // into the console before the game starts. A console's scene is art/slot-<system>.q2s (made by
-// tools/make-slot-scene.py from a render of it); a system without one keeps plain covers. NES
-// games from Japan (a "(Japan)", "(J)" tag in the file name) go into the Famicom, slot-fc.q2s.
+// tools/make-slot-scene.py from a render of it); a system without one keeps plain covers. NES and
+// SNES games from Japan (a "(Japan)", "(J)" tag in the file name) go into the Famicom
+// (slot-fc.q2s) and the Super Famicom (slot-sfc.q2s).
 #ifndef Q2_BOY_SLOT_H
 #define Q2_BOY_SLOT_H
 

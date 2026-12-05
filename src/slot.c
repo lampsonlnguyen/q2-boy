@@ -10,9 +10,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* One scene per system, and the Famicom's (fc) for NES games from Japan. */
-enum { SCENE_FC = SYSTEM_COUNT, SCENE_COUNT };
-static const char *const names[SCENE_COUNT] = {"gb", "gbc", "gba", "nes", "snes", "fc"};
+/* One scene per system, and the Famicom's (fc) and Super Famicom's (sfc) for NES and SNES games
+ * from Japan. */
+enum { SCENE_FC = SYSTEM_COUNT, SCENE_SFC, SCENE_COUNT };
+static const char *const names[SCENE_COUNT] = {"gb", "gbc", "gba", "nes", "snes", "fc", "sfc"};
 
 typedef struct {
     bool ok;
@@ -144,16 +145,17 @@ static bool from_japan(const char *name) {
     return false;
 }
 
-/* The scene a game goes into: the Famicom for a Japanese NES game when there is one (and for
- * any NES game when the NES has none), else its system's. */
+/* The scene a game goes into: the Famicom (Super Famicom) for a Japanese NES (SNES) game when
+ * there is one, and for any of them when the NES (SNES) has none; else its system's. */
 static const Scene *scene_for(enum CartridgeSystem system, const char *name) {
     if (system >= SYSTEM_COUNT) return NULL;
-    if (system == SYSTEM_NES && scenes[SCENE_FC].ok && (!scenes[SYSTEM_NES].ok || (name && from_japan(name))))
-        return &scenes[SCENE_FC];
+    int japan = system == SYSTEM_NES ? SCENE_FC : system == SYSTEM_SNES ? SCENE_SFC : -1;
+    if (japan >= 0 && scenes[japan].ok && (!scenes[system].ok || (name && from_japan(name))))
+        return &scenes[japan];
     return scenes[system].ok ? &scenes[system] : NULL;
 }
 
-bool slot_ready(enum CartridgeSystem system) { return scene_for(system, NULL) || (system == SYSTEM_NES && scenes[SCENE_FC].ok); }
+bool slot_ready(enum CartridgeSystem system) { return scene_for(system, NULL) != NULL; }
 
 /* ---- pictures ------------------------------------------------------------------------------- */
 /* A picture sampled bilinearly at (u, v) in its own pixels; alpha in the top byte. */
