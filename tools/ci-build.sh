@@ -22,6 +22,8 @@ make -C "$GPSP" -j4 platform=mips32 STATIC_LINKING=1 TARGET=gpsp.a CC="$Q2_CC" C
 mkdir -p dist
 cp -a package/Copy-to-SD/. dist/
 sh src/build.sh dist/.boy/q2-boy
+# Each console's cartridge-insert scene (tools/make-slot-scene.py), beside the player.
+cp art/slot-*.q2s dist/.boy/
 sh src/build-gambatte.sh dist/.boy/gambatte_libretro.so
 sh src/build-home-cores.sh dist/.boy
 sh src/build-itch.sh dist/.boy/q2-boy-itch

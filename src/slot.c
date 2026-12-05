@@ -1,0 +1,454 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Cartridges and the cartridge insert (slot.h), ported from q2-n64's Q2Frontend.cpp.
+#include "slot.h"
+#include "platform.h"
+
+#include <dlfcn.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static const char *const names[SYSTEM_COUNT] = {"gb", "gbc", "gba", "nes", "snes"};
+
+typedef struct {
+    bool ok;
+    uint32_t *plate, *cart;
+    int cw, ch, lx, ly, lw, lh;
+    int seat_x, seat_y, slot_y, hover_y, led_x, led_y, led_w, led_h;
+} Scene;
+
+static Scene scenes[SYSTEM_COUNT];
+static SlotHost host;
+
+static inline int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
+static inline float clampf(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+static inline uint32_t mix(uint32_t a, uint32_t b, unsigned w) { /* w 0..256: b's weight */
+    if (w >= 256) return b & 0xffffff;
+    uint32_t rb = ((a & 0xff00ff) * (256 - w) + (b & 0xff00ff) * w) >> 8;
+    uint32_t g = ((a & 0x00ff00) * (256 - w) + (b & 0x00ff00) * w) >> 8;
+    return (rb & 0xff00ff) | (g & 0x00ff00);
+}
+
+/* ---- the scene files (zlib, opened at run time: the player links no zlib) -------------------- */
+typedef int (*Uncompress)(unsigned char *, unsigned long *, const unsigned char *, unsigned long);
+static Uncompress uncompress_fn(void) {
+    static bool tried;
+    static Uncompress fn;
+    if (!tried) {
+        tried = true;
+        void *lib = dlopen("libz.so.1", RTLD_NOW | RTLD_LOCAL);
+        if (lib) fn = (Uncompress)dlsym(lib, "uncompress");
+        if (!fn) fprintf(stderr, "slot: no zlib (libz.so.1): plain covers\n");
+    }
+    return fn;
+}
+
+typedef struct { const unsigned char *d; size_t n, at; } Reader;
+static unsigned u16(Reader *r) {
+    unsigned v = r->at + 2 <= r->n ? r->d[r->at] | r->d[r->at + 1] << 8 : 0;
+    r->at += 2;
+    return v;
+}
+static unsigned u32(Reader *r) { unsigned lo = u16(r); return lo | u16(r) << 16; }
+static uint32_t *unpack(Reader *r, unsigned w, unsigned h) {
+    unsigned size = u32(r);
+    Uncompress fn = uncompress_fn();
+    if (!fn || r->at + size > r->n || !w || !h) return NULL;
+    unsigned long len = (unsigned long)w * h * 4;
+    unsigned char *raw = malloc(len);
+    uint32_t *out = malloc((size_t)w * h * 4);
+    unsigned long got = len;
+    if (!raw || !out || fn(raw, &got, r->d + r->at, size) != 0 || got != len) {
+        free(raw);
+        free(out);
+        return NULL;
+    }
+    r->at += size;
+    for (size_t i = 0; i < (size_t)w * h; ++i) {
+        const unsigned char *p = raw + i * 4;
+        out[i] = (uint32_t)p[3] << 24 | p[0] << 16 | p[1] << 8 | p[2];
+    }
+    free(raw);
+    return out;
+}
+
+static bool load_scene(Scene *s, const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return false;
+    fseek(f, 0, SEEK_END);
+    long n = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    unsigned char *d = n > 8 && n < 16 * 1024 * 1024 ? malloc(n) : NULL;
+    bool ok = d && fread(d, 1, n, f) == (size_t)n;
+    fclose(f);
+    Reader r = {d, (size_t)n, 4};
+    ok = ok && !memcmp(d, "Q2S2", 4) && u16(&r) == WIDTH && u16(&r) == HEIGHT &&
+         (s->plate = unpack(&r, WIDTH, HEIGHT));
+    if (ok) {
+        s->cw = u16(&r), s->ch = u16(&r);
+        ok = (s->cart = unpack(&r, s->cw, s->ch)) != NULL;
+    }
+    if (ok) {
+        s->lx = u16(&r), s->ly = u16(&r), s->lw = u16(&r), s->lh = u16(&r);
+        s->seat_x = (int16_t)u16(&r), s->seat_y = (int16_t)u16(&r), s->slot_y = u16(&r), s->hover_y = u16(&r);
+        s->led_x = u16(&r), s->led_y = u16(&r), s->led_w = u16(&r), s->led_h = u16(&r);
+        u32(&r);
+        ok = r.at <= r.n && s->lw && s->lh && s->lx + s->lw <= s->cw && s->ly + s->lh <= s->ch;
+    }
+    free(d);
+    if (!ok) {
+        free(s->plate);
+        free(s->cart);
+        memset(s, 0, sizeof *s);
+        return false;
+    }
+    s->ok = true;
+    fprintf(stderr, "slot: %s\n", path);
+    return true;
+}
+
+void slot_open(const char *app_dir, const char *data_dir, const SlotHost *h) {
+    host = *h;
+    if (getenv("Q2BOY_PLAINCOVERS")) return;
+    for (int sys = 0; sys < SYSTEM_COUNT; ++sys) {
+        const char *dirs[] = {data_dir, app_dir};
+        for (int i = 0; i < 2 && !scenes[sys].ok; ++i) {
+            char path[1024];
+            if (!dirs[i] || snprintf(path, sizeof path, "%s/slot-%s.q2s", dirs[i], names[sys]) >= (int)sizeof path)
+                continue;
+            load_scene(&scenes[sys], path);
+        }
+    }
+}
+
+bool slot_ready(enum CartridgeSystem system) { return system < SYSTEM_COUNT && scenes[system].ok; }
+
+/* ---- pictures ------------------------------------------------------------------------------- */
+/* A picture sampled bilinearly at (u, v) in its own pixels; alpha in the top byte. */
+static uint32_t sample(const uint32_t *px, int w, int h, float u, float v) {
+    u = clampf(u - 0.5f, 0, w - 1.001f);
+    v = clampf(v - 0.5f, 0, h - 1.001f);
+    int x = (int)u, y = (int)v, x1 = x + 1 < w ? x + 1 : w - 1, y1 = y + 1 < h ? y + 1 : h - 1;
+    unsigned fx = (unsigned)((u - x) * 256), fy = (unsigned)((v - y) * 256);
+#define LERP(a, b, f) ((((((a) >> 8 & 0xff00ff) * (256 - (f)) + ((b) >> 8 & 0xff00ff) * (f)) >> 8) & 0xff00ff) << 8 | \
+                       (((((a) & 0xff00ff) * (256 - (f)) + ((b) & 0xff00ff) * (f)) >> 8) & 0xff00ff))
+    uint32_t top = LERP(px[y * w + x], px[y * w + x1], fx), bot = LERP(px[y1 * w + x], px[y1 * w + x1], fx);
+    return LERP(top, bot, fy);
+#undef LERP
+}
+
+/* px drawn into the canvas over (x, y, dw, dh), faded by alpha (0..256). */
+static void blit(uint32_t *canvas, const uint32_t *px, int w, int h, float x, float y, float dw, float dh,
+                 unsigned alpha) {
+    if (dw < 1 || dh < 1 || !alpha) return;
+    int x0 = clampi((int)floorf(x), 0, WIDTH), x1 = clampi((int)ceilf(x + dw), 0, WIDTH);
+    int y0 = clampi((int)floorf(y), 0, HEIGHT), y1 = clampi((int)ceilf(y + dh), 0, HEIGHT);
+    bool exact = fabsf(dw - w) < 0.01f && fabsf(dh - h) < 0.01f;
+    for (int yy = y0; yy < y1; ++yy) {
+        float v = (yy + 0.5f - y) * h / dh;
+        if (v < 0 || v >= h) continue;
+        uint32_t *row = canvas + yy * WIDTH;
+        for (int xx = x0; xx < x1; ++xx) {
+            float u = (xx + 0.5f - x) * w / dw;
+            if (u < 0 || u >= w) continue;
+            uint32_t c = exact ? px[(int)v * w + (int)u] : sample(px, w, h, u, v);
+            unsigned a = (((c >> 24) + (c >> 31)) * alpha) >> 8;
+            if (a) row[xx] = 0xff000000u | mix(row[xx], c, a);
+        }
+    }
+}
+
+static void fill(uint32_t *canvas, int x, int y, int w, int h, uint32_t c, unsigned alpha) {
+    for (int yy = clampi(y, 0, HEIGHT); yy < clampi(y + h, 0, HEIGHT); ++yy)
+        for (int xx = clampi(x, 0, WIDTH); xx < clampi(x + w, 0, WIDTH); ++xx)
+            canvas[yy * WIDTH + xx] = 0xff000000u | mix(canvas[yy * WIDTH + xx], c, alpha);
+}
+static void fill_round(uint32_t *canvas, int x, int y, int w, int h, int r, uint32_t c, unsigned alpha) {
+    if (r > w / 2) r = w / 2;
+    if (r > h / 2) r = h / 2;
+    for (int yy = 0; yy < h; ++yy) {
+        int dy = yy < r ? r - yy : yy >= h - r ? yy - (h - r - 1) : 0;
+        int inset = dy ? r - (int)sqrtf((float)(r * r - dy * dy)) : 0;
+        fill(canvas, x + inset, y + yy, w - 2 * inset, 1, c, alpha);
+    }
+}
+
+/* ---- labels and cartridges ------------------------------------------------------------------ */
+static void stem_of(const char *name, char *out, size_t n) {
+    snprintf(out, n, "%s", name);
+    char *dot = strrchr(out, '.');
+    if (dot && dot != out) *dot = 0;
+}
+
+/* The label: the cover filling it (cropped towards the top, where box art carries its title),
+ * or for a game without one a dark label with its name. */
+static void make_label(uint32_t *label, int lw, int lh, const uint32_t *px, unsigned w, unsigned h, bool art,
+                       const char *title) {
+    if (art && w && h) {
+        float scale = fmaxf((float)lw / w, (float)lh / h);
+        float ox = (w - lw / scale) * 0.5f, oy = (h - lh / scale) * 0.2f;
+        for (int y = 0; y < lh; ++y)
+            for (int x = 0; x < lw; ++x) {
+                uint32_t c = sample(px, (int)w, (int)h, ox + (x + 0.5f) / scale, oy + (y + 0.5f) / scale);
+                label[y * lw + x] = 0xff000000u | mix(0xffffff, c, (c >> 24) + (c >> 31));
+            }
+    } else {
+        uint32_t *scratch = calloc((size_t)WIDTH * HEIGHT, 4);
+        if (!scratch) return;
+        int band = lh * 3 / 10 < 26 ? lh * 3 / 10 : 26;
+        for (int y = 0; y < lh; ++y)
+            fill(scratch, 0, y, lw, 1, mix(0x2f4470, 0x16203a, y * 256 / lh), 256);
+        fill(scratch, 0, band, lw, 2, 0xe6b422, 256);
+        const char *tag = "GAME";
+        if (host.text) {
+            host.text(scratch, (lw - host.text_width(tag, 16)) / 2, band / 2 - 8, tag, 0xffe6b422, 16);
+            char line[128];
+            snprintf(line, sizeof line, "%s", title);
+            /* one line, or two broken at a space, each cut to fit */
+            char second[128] = "";
+            if (host.text_width(line, 16) > lw - 8) {
+                char *sp = NULL;
+                for (char *p = line; *p; ++p) {
+                    char keep = *p;
+                    *p = 0;
+                    bool fits = host.text_width(line, 16) <= lw - 8;
+                    *p = keep;
+                    if (!fits) break;
+                    if (*p == ' ') sp = p;
+                }
+                if (sp) { snprintf(second, sizeof second, "%s", sp + 1); *sp = 0; }
+            }
+            for (char *t = line; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
+            for (char *t = second; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
+            host.text(scratch, (lw - host.text_width(line, 16)) / 2, band + 5, line, 0xfff0f0f3, 16);
+            if (*second) host.text(scratch, (lw - host.text_width(second, 16)) / 2, band + 23, second, 0xfff0f0f3, 16);
+        }
+        for (int y = 0; y < lh; ++y) memcpy(label + y * lw, scratch + y * WIDTH, lw * 4);
+        free(scratch);
+        for (int i = 0; i < lw * lh; ++i) label[i] |= 0xff000000u;
+    }
+    int gloss = lh * 3 / 10;
+    for (int y = 0; y < gloss; ++y)
+        for (int x = 0; x < lw; ++x)
+            label[y * lw + x] = 0xff000000u | mix(label[y * lw + x], 0xffffff, 22 - y * 22 / gloss);
+}
+
+/* The scene's cartridge with a label pasted in: round top corners, shaded as lit from above. */
+static uint32_t *make_cart(const Scene *s, const uint32_t *label) {
+    uint32_t *cart = malloc((size_t)s->cw * s->ch * 4);
+    if (!cart) return NULL;
+    memcpy(cart, s->cart, (size_t)s->cw * s->ch * 4);
+    for (int y = 0; y < s->lh; ++y)
+        for (int x = 0; x < s->lw; ++x) {
+            const int r = 3, cx = x < r ? r - x : x >= s->lw - r ? x - (s->lw - 1 - r) : 0, cy = y < r ? r - y : 0;
+            if (cx && cy && cx * cx + cy * cy > r * r) continue;
+            uint32_t *p = &cart[(s->ly + y) * s->cw + s->lx + x];
+            if ((*p >> 24) < 200) continue;
+            *p = 0xff000000u | mix(label[y * s->lw + x], 0x000000, 20 + y * 30 / s->lh);
+        }
+    return cart;
+}
+
+void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned w, unsigned h, bool has_art,
+                const char *name, uint32_t *out, unsigned *ow, unsigned *oh) {
+    *ow = *oh = 0;
+    if (!slot_ready(system)) return;
+    const Scene *s = &scenes[system];
+    char title[256];
+    stem_of(name, title, sizeof title);
+    uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
+    if (!label) return;
+    make_label(label, s->lw, s->lh, art, w, h, has_art, title);
+    uint32_t *cart = make_cart(s, label);
+    free(label);
+    if (!cart) return;
+    int dw = COVER_SIZE, dh = (int)lroundf(s->ch * (float)COVER_SIZE / s->cw);
+    if (dh > COVER_SIZE) dh = COVER_SIZE;
+    for (int y = 0; y < dh; ++y)
+        for (int x = 0; x < dw; ++x)
+            out[y * dw + x] = sample(cart, s->cw, s->ch, (x + 0.5f) * s->cw / dw, (y + 0.5f) * s->ch / dh);
+    free(cart);
+    *ow = (unsigned)dw;
+    *oh = (unsigned)dh;
+}
+
+/* ---- the insert ----------------------------------------------------------------------------- */
+/* The Q2 Pod theme, as it hands a card game its pop-up's look (Q2_POPUP, q2-pod patch/games.c
+ * popup_env): "<style> <box> <frame> <title> <text> <pick> <pick_text>". The box is its
+ * background (Light Mode's paper), pick its accent. Without it, dark. */
+typedef struct { uint32_t box, title, text, pick; bool light; } Theme;
+static Theme read_theme(void) {
+    Theme t = {0x1b1c20, 0xf0f0f3, 0x9a9ca6, 0x8a8f99, false};
+    const char *env = getenv("Q2_POPUP");
+    char style[16];
+    unsigned c[6];
+    if (env && sscanf(env, "%15s %x %x %x %x %x %x", style, &c[0], &c[1], &c[2], &c[3], &c[4], &c[5]) == 7) {
+        t.box = c[0] & 0xffffff, t.title = c[2] & 0xffffff, t.text = c[3] & 0xffffff, t.pick = c[4] & 0xffffff;
+        unsigned lum = ((t.box >> 16 & 255) * 3 + (t.box >> 8 & 255) * 6 + (t.box & 255)) / 10;
+        t.light = lum > 128;
+    }
+    return t;
+}
+
+/* The backdrop: the theme's background, a touch lighter at the top, and a pool of its accent's
+ * light behind the console. */
+static void backdrop(uint32_t *out, const Theme *t) {
+    uint32_t top = mix(t->box, t->light ? 0x000000 : 0xffffff, t->light ? 10 : 12);
+    uint32_t glow = t->light ? mix(t->box, t->pick, 60) : mix(mix(t->box, 0xffffff, 60), t->pick, 120);
+    float strength = t->light ? 0.45f : 0.6f;
+    for (int y = 0; y < HEIGHT; ++y) {
+        uint32_t base = mix(top, t->box, y * 256 / HEIGHT);
+        for (int x = 0; x < WIDTH; ++x) {
+            float dx = (x - WIDTH / 2) / 215.0f, dy = (y - 212) / 150.0f, r2 = dx * dx + dy * dy;
+            float k = r2 >= 1 ? 0 : (1 - r2) * (1 - r2) * strength;
+            out[y * WIDTH + x] = 0xff000000u | mix(base, glow, (unsigned)(k * 256));
+        }
+    }
+}
+
+/* The clunk of a cartridge going home, at 22,050 Hz: a falling low thump, the connector's click
+ * and, a moment later, the slot closing on it. */
+static int16_t *clunk(unsigned *frames) {
+    const unsigned rate = 22050, n = rate * 22 / 100;
+    int16_t *out = malloc(n * 4);
+    if (!out) return NULL;
+    uint32_t noise = 0x1234567u;
+    float hp = 0, prev = 0, phase = 0;
+    for (unsigned i = 0; i < n; ++i) {
+        float t = (float)i / rate;
+        phase += 2.0f * 3.14159265f * (150.0f - 80.0f * fminf(1.0f, t / 0.06f)) / rate;
+        float s = 0.55f * sinf(phase) * expf(-t / 0.045f);
+        noise = noise * 1664525u + 1013904223u;
+        float white = (float)(int32_t)noise / 2147483648.0f;
+        hp = 0.6f * (hp + white - prev);
+        prev = white;
+        s += 0.5f * hp * expf(-t / 0.005f);
+        if (t > 0.038f)
+            s += 0.28f * hp * expf(-(t - 0.038f) / 0.004f) + 0.12f * sinf(phase * 1.7f) * expf(-(t - 0.038f) / 0.03f);
+        int16_t v = (int16_t)clampf(s * 30000.0f, -32767.0f, 32767.0f);
+        out[2 * i] = out[2 * i + 1] = v;
+    }
+    *frames = n;
+    return out;
+}
+
+static float ease_out(float t) { t = 1 - t; return 1 - t * t * t; }
+static float lerpf(float a, float b, float t) { return a + (b - a) * t; }
+
+void slot_play(enum CartridgeSystem system, const char *directory, const char *fallback, const char *name,
+               bool from_cover) {
+    if (!slot_ready(system)) return;
+    const Scene *s = &scenes[system];
+    uint32_t *canvas = platform_canvas();
+    char title[256];
+    stem_of(name, title, sizeof title);
+
+    const uint32_t *art;
+    unsigned aw, ah;
+    bool has_art = cover_image(directory, fallback, name, system, &art, &aw, &ah);
+    uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
+    uint32_t *before = malloc((size_t)WIDTH * HEIGHT * 4), *stage = malloc((size_t)WIDTH * HEIGHT * 4);
+    if (!label || !before || !stage) { free(label); free(before); free(stage); return; }
+    make_label(label, s->lw, s->lh, art, aw, ah, has_art, title);
+    uint32_t *cart = make_cart(s, label);
+    free(label);
+    if (!cart) { free(before); free(stage); return; }
+    memcpy(before, canvas, (size_t)WIDTH * HEIGHT * 4);
+
+    /* The console over the theme's backdrop, put together once. */
+    Theme theme = read_theme();
+    backdrop(stage, &theme);
+    for (int i = 0; i < WIDTH * HEIGHT; ++i) {
+        unsigned a = s->plate[i] >> 24;
+        if (a) stage[i] = 0xff000000u | mix(stage[i], s->plate[i], a + (a >> 7));
+    }
+
+    /* Where the cartridge starts: Cover Flow's middle one, at its size, or above the screen. */
+    int cov_x = s->seat_x, cov_y = -s->ch, cov_w = s->cw, cov_h = s->ch;
+    if (from_cover) cover_centre_rect(directory, fallback, name, system, &cov_x, &cov_y, &cov_w, &cov_h);
+    float s0 = from_cover ? (float)cov_w / s->cw : 1.0f;
+    float start_x = (float)cov_x, start_y = (float)cov_y;
+    float seat_x = (float)s->seat_x, seat_y = (float)s->seat_y, hover_y = (float)s->hover_y;
+
+    unsigned clunk_n = 0, clunk_sent = 0;
+    int16_t *sound = clunk(&clunk_n);
+    bool clunked = false;
+    uint32_t back = stage[WIDTH * 30 + WIDTH / 2];
+
+    /* The timeline, in ms: Cover Flow fades into the console as the cartridge rises (0-340), a
+     * breath (340-460), the drop (460-720), the clunk and the light (720), the name (720-1000). */
+    const unsigned morph_ms = 340, drop_ms = 460, seat_ms = 720, end_ms = 1250;
+    uint64_t t0 = clock_ns();
+    for (;;) {
+        if (quitting) break;
+        bool skip = host.pump && host.pump();
+        unsigned ms = (unsigned)((clock_ns() - t0) / 1000000);
+        if (skip || ms > end_ms) ms = end_ms;
+        float morph = ease_out(fminf(1.0f, ms / (float)morph_ms));
+        int shake = 0;
+        if (ms >= seat_ms && ms < seat_ms + 200) {
+            float u = (ms - seat_ms) / 200.0f;
+            shake = (int)lroundf(3.0f * (1 - u) * (1 - u) * cosf(u * 3.0f * 3.14159265f));
+        }
+        unsigned light = ms < seat_ms ? 0 : (ms - seat_ms) * 256 / 140 > 256 ? 256 : (ms - seat_ms) * 256 / 140;
+        unsigned fade = (unsigned)(morph * 256);
+        for (int y = 0; y < HEIGHT; ++y) {
+            const uint32_t *pl = stage + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
+            const uint32_t *old = before + y * WIDTH;
+            uint32_t *row = canvas + y * WIDTH;
+            for (int x = 0; x < WIDTH; ++x) row[x] = fade >= 256 ? pl[x] : 0xff000000u | mix(old[x], pl[x], fade);
+        }
+        float cx, cy, scale;
+        if (ms < morph_ms) {
+            scale = lerpf(s0, 1.0f, morph);
+            cx = lerpf(start_x, seat_x, morph);
+            cy = lerpf(start_y, hover_y, morph);
+        } else {
+            scale = 1.0f;
+            cx = seat_x;
+            if (ms < drop_ms) cy = hover_y - 5.0f * sinf((ms - morph_ms) / (float)(drop_ms - morph_ms) * 3.14159265f);
+            else if (ms < seat_ms) { float u = (ms - drop_ms) / (float)(seat_ms - drop_ms); cy = lerpf(hover_y, seat_y, u * u); }
+            else cy = seat_y;
+        }
+        if (ms >= seat_ms) cy += shake;
+        blit(canvas, cart, s->cw, s->ch, cx, cy, s->cw * scale, s->ch * scale, 256);
+        /* The console in front of it: below the slot line, the scene again. */
+        if (ms >= drop_ms)
+            for (int y = clampi(s->slot_y + shake, 0, HEIGHT); y < HEIGHT; ++y) {
+                const uint32_t *pl = stage + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
+                for (int x = clampi((int)cx - 1, 0, WIDTH); x < clampi((int)ceilf(cx + s->cw) + 1, 0, WIDTH); ++x)
+                    canvas[y * WIDTH + x] = pl[x];
+            }
+        if (light) {   /* the power light: red, glowing on the console round it */
+            int lcx = s->led_x + s->led_w / 2, lcy = s->led_y + s->led_h / 2 + shake, r = s->led_w;
+            fill_round(canvas, lcx - r, lcy - r, 2 * r, 2 * r, r, 0xff3020, light * 30 / 256);
+            fill_round(canvas, lcx - r / 2, lcy - r / 2, r, r, r / 2, 0xff2a1a, light * 220 / 256);
+            fill_round(canvas, lcx - r / 4, lcy - r / 4 - 1, r / 2, r / 2, r / 4, 0xffb0a0, light * 120 / 256);
+        }
+        if (ms >= seat_ms && host.text) {
+            unsigned a = (ms - seat_ms) * 256 / 280 > 256 ? 256 : (ms - seat_ms) * 256 / 280;
+            char line[256];
+            snprintf(line, sizeof line, "%s", title);
+            while (*line && host.text_width(line, 24) > WIDTH - 40) line[strlen(line) - 1] = 0;
+            host.text(canvas, (WIDTH - host.text_width(line, 24)) / 2, 18, line, 0xff000000u | mix(back, theme.title, a), 24);
+            host.text(canvas, (WIDTH - host.text_width("Loading...", 16)) / 2, 48, "Loading...",
+                      0xff000000u | mix(back, theme.text, a), 16);
+        }
+        platform_present(0);
+        if (ms >= seat_ms && !clunked && sound) { clunked = true; platform_audio_set_rate(22050); }
+        if (clunked && clunk_sent < clunk_n && (clock_ns() - t0) / 1000000 < seat_ms + 400) {
+            unsigned n = clunk_n - clunk_sent > 2048 ? 2048 : clunk_n - clunk_sent;
+            platform_audio_write(sound + clunk_sent * 2, n, 0);
+            clunk_sent += n;
+            platform_audio_service();
+        }
+        if (ms >= end_ms) break;
+        platform_wait(clock_ns() + 15000000ull);
+    }
+    free(sound);
+    free(cart);
+    free(before);
+    free(stage);
+}

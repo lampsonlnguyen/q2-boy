@@ -22,4 +22,18 @@ bool cover_hit(const char *directory, const char *fallback, const char *name, en
 bool cover_badge_position(const char *directory, const char *fallback, const char *name,
                           enum CartridgeSystem system, float distance, int size, int *x, int *y);
 
+/* What Cover Flow shows for a game: given its artwork as read (has_art false: none, the pixels a
+ * plain cartridge), fill out (COVER_SIZE square at most) and its size; a size of 0 shows the
+ * artwork as it is. Setting it clears the covers held. slot.c shows each game as its cartridge. */
+typedef void (*CoverDresser)(enum CartridgeSystem system, const uint32_t *art, unsigned width,
+                             unsigned height, bool has_art, const char *name, uint32_t *out,
+                             unsigned *out_width, unsigned *out_height);
+void cover_set_dresser(CoverDresser fn);
+/* The artwork as read, undressed; false when the game has none (pixels a plain cartridge). */
+bool cover_image(const char *directory, const char *fallback, const char *name, enum CartridgeSystem system,
+                 const uint32_t **pixels, unsigned *width, unsigned *height);
+/* Where Cover Flow draws the selected cover (distance 0), as shown, in the 375x320 view. */
+void cover_centre_rect(const char *directory, const char *fallback, const char *name,
+                       enum CartridgeSystem system, int *x, int *y, int *width, int *height);
+
 #endif

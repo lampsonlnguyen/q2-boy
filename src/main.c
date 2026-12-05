@@ -5,6 +5,7 @@
 #include "libretro.h"
 #include <dlfcn.h>
 #include "font.h"
+#include "slot.h"
 #include <dirent.h>
 #include <errno.h>
 #include <math.h>
@@ -1716,6 +1717,9 @@ static bool load_rom(const char *path) {
     fprintf(stderr, "ROM loaded: %s (%.3f fps)\n", name, fps);
     return true;
 }
+static Event slot_last_pad;   /* the controller's last report while the insert played */
+static bool slot_have_pad;
+static void read_event(Event e);
 static void launch_selected(void) {
     char path[PATH_CAP];
     if (!shelf_has_games(shelf)) return;
@@ -1723,6 +1727,19 @@ static void launch_selected(void) {
     const Rom *rom = shelf_rom(shelf, shelf->selected);
     if (!join_path(path, rom_directory(rom), rom->name)) return;
     if (running && !strcmp(active_rom, path)) { set_screen(GAME); return; }
+    if (slot_ready(rom->system)) {
+        /* The cartridge drops into its console, then the game loads. Input during it only skips
+         * it: afterwards the keys start over, as after a resync, and the controller's state is
+         * its last report. */
+        slot_have_pad = false;
+        canvas = platform_canvas();
+        slot_play(rom->system, rom_directory(rom), rom->legacy ? NULL : data_paths.roms, rom->name, !browser_list());
+        physical_keys = touch_keys = pressed_this_frame = held_buttons = gameplay_buttons = 0;
+        touching_flow = false;
+        browser_hold_at = 0;
+        if (slot_have_pad) read_event(slot_last_pad);
+        if (quitting) return;
+    }
 
     char previous[PATH_CAP];
     int previous_slot = slot, previous_fast = fast;
@@ -2006,6 +2023,37 @@ static void caption(int y, const char *label, uint32_t ink, int size, uint64_t n
         draw_mask(x, y, 26, h, mask, ink, CAPTION_EDGE, WIDTH - CAPTION_EDGE);
         x += widths[glyph];
     }
+}
+
+/* slot.c's host: text in Pocket Boy's font into any WIDTH x HEIGHT picture, and input while the
+ * cartridge insert plays (any press skips it; the controller's last report is kept for after). */
+static int slot_text_width(const char *s, int size) {
+    return text_width(s, size >= 24 ? advance_24 : size >= 20 ? advance_20 : advance);
+}
+static void slot_text(uint32_t *target, int x, int y, const char *s, uint32_t ink, int size) {
+    uint32_t *saved = canvas;
+    canvas = target;
+    if (size < 20) text_at(x, y, s, ink, WIDTH);
+    else
+        for (; *s; ++s) {
+            int glyph = glyph_index((unsigned char)*s);
+            draw_mask(x, y, 26, size >= 24 ? 28 : 24, size >= 24 ? (const void *)&glyphs_24[glyph] : &glyphs_20[glyph],
+                      ink, 0, WIDTH);
+            x += (size >= 24 ? advance_24 : advance_20)[glyph];
+        }
+    canvas = saved;
+}
+static bool slot_pump(void) {
+    Event e;
+    bool skip = false;
+    while (platform_event(&e)) {
+        if (e.kind == 'p') {
+            slot_last_pad = e, slot_have_pad = true;
+            if (e.x & (PAD_A | PAD_B | PAD_X | PAD_Y | PAD_MENU | PAD_VIEW)) skip = true;
+        } else if ((e.kind == 'k' || e.kind == 't') && e.action == 'd') skip = true;
+        else if (e.kind == 'w') skip = true;
+    }
+    return skip;
 }
 
 static void selected_title(const RomShelf *page, int index, char title[256]) {
@@ -3715,6 +3763,11 @@ int main(int argc, char **argv) {
     load_favorites();
     library_migrate(&data_paths);
     cover_cache_open(data_dir);
+    {
+        static const SlotHost slot_host = {slot_text, slot_text_width, slot_pump};
+        slot_open(app_dir, data_dir, &slot_host);
+        cover_set_dresser(slot_dress);
+    }
     scan_roms();
     last_activity = clock_ns();
     uint64_t next_frame = 0;
