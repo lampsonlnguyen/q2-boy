@@ -16,6 +16,7 @@ typedef struct {
     uint32_t *plate, *cart;
     int cw, ch, lx, ly, lw, lh;
     int seat_x, seat_y, slot_y, hover_y, led_x, led_y, led_w, led_h;
+    int scr_x, scr_y, scr_w, scr_h;   /* a handheld's screen, lit with the game once it's in; or 0 */
 } Scene;
 
 static Scene scenes[SYSTEM_COUNT];
@@ -94,7 +95,9 @@ static bool load_scene(Scene *s, const char *path) {
         s->lx = u16(&r), s->ly = u16(&r), s->lw = u16(&r), s->lh = u16(&r);
         s->seat_x = (int16_t)u16(&r), s->seat_y = (int16_t)u16(&r), s->slot_y = u16(&r), s->hover_y = u16(&r);
         s->led_x = u16(&r), s->led_y = u16(&r), s->led_w = u16(&r), s->led_h = u16(&r);
-        u32(&r);
+        /* Extras, by flag: 1, the screen's box. */
+        uint32_t extras = u32(&r);
+        if (extras & 1) s->scr_x = u16(&r), s->scr_y = u16(&r), s->scr_w = u16(&r), s->scr_h = u16(&r);
         ok = r.at <= r.n && s->lw && s->lh && s->lx + s->lw <= s->cw && s->ly + s->lh <= s->ch;
     }
     free(d);
@@ -366,6 +369,9 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     uint32_t *cart = make_cart(s, label);
     free(label);
     if (!cart) { free(before); free(stage); return; }
+    /* A handheld's screen shows the game once the cartridge is in. */
+    uint32_t *screen = s->scr_w && s->scr_h ? malloc((size_t)s->scr_w * s->scr_h * 4) : NULL;
+    if (screen) make_label(screen, s->scr_w, s->scr_h, art, aw, ah, has_art, title);
     memcpy(before, canvas, (size_t)WIDTH * HEIGHT * 4);
 
     /* The console over the theme's backdrop, put together once. */
@@ -432,6 +438,11 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
                 for (int x = clampi((int)cx - 1, 0, WIDTH); x < clampi((int)ceilf(cx + s->cw) + 1, 0, WIDTH); ++x)
                     canvas[y * WIDTH + x] = pl[x];
             }
+        if (screen && ms >= seat_ms + 80) {
+            unsigned on = (ms - seat_ms - 80) * 256 / 420 > 256 ? 256 : (ms - seat_ms - 80) * 256 / 420;
+            blit(canvas, screen, s->scr_w, s->scr_h, (float)s->scr_x, (float)(s->scr_y + shake),
+                 (float)s->scr_w, (float)s->scr_h, on);
+        }
         if (light) {   /* the power light: red, glowing on the console round it */
             int lcx = s->led_x + s->led_w / 2, lcy = s->led_y + s->led_h / 2 + shake, r = s->led_w;
             fill_round(canvas, lcx - r, lcy - r, 2 * r, 2 * r, r, 0xff3020, light * 30 / 256);
@@ -459,6 +470,7 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
         platform_wait(clock_ns() + 15000000ull);
     }
     free(sound);
+    free(screen);
     free(cart);
     free(before);
     free(stage);

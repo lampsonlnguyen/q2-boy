@@ -18,7 +18,7 @@ File layout (little-endian), as q2-n64's Q2S2:
   "Q2S2", u16 width, u16 height, u32 size, zlib(plate RGBA8888),
   u16 cart_w, u16 cart_h, u32 size, zlib(cart RGBA8888),
   u16 label x, y, w, h (in the cart), i16 seated x, y, u16 slot_y, u16 hover_y,
-  u16 light x, y, w, h, u32 reserved.
+  u16 light x, y, w, h, u32 extras (flags), then by flag: 1, u16 screen x, y, w, h.
 """
 import argparse
 import os
@@ -52,6 +52,20 @@ SYSTEMS = {
         label=(265, 64, 374, 137),      # the render's sample label: title strip and picture
         scale=1.05, foot=302,
         neutral=14,                     # the cream top is as light as the backdrop
+    ),
+    'gba': dict(                        # the indigo Game Boy Advance; the cartridge goes in at the back
+        lifted=0,
+        seat_top=91, slot_y=129,        # from frame 20 (the camera zooms 2% by then; scaled back)
+        light=(411, 159, 420, 168),
+        blank=[(302, 138, 337, 145),    # the badge above the screen
+               (421, 159, 451, 170),    # the power light's lettering
+               (270, 271, 370, 287),    # the wordmark under the screen
+               (288, 44, 357, 51)],     # the cartridge's embossed top
+        label=(283, 55, 357, 105),      # the label's recess
+        screen=(259, 167, 382, 261),    # lit with the game once it's in
+        backdrop=226,                   # the grey shoulder buttons are nearly the backdrop's grey
+        erode=2,                        # its edge is dithered with the backdrop's light
+        scale=1.05, foot=312,           # lower, to clear the name above the cartridge
     ),
 }
 
@@ -151,8 +165,15 @@ def main():
     lab, n = ndimage.label(solid)
     sizes = ndimage.sum(solid, lab, range(1, n + 1))
     order = np.argsort(sizes)[::-1] + 1
-    pieces = sorted(order[:2], key=lambda k: np.where(lab == k)[0].mean())   # the cartridge above
-    cart_m, console_m = lab == pieces[0], lab == pieces[1]
+    # The console is the largest piece; the cartridge the largest above it, over its middle (a
+    # dim corner of the backdrop can be cut off as a piece of its own).
+    console_m = lab == order[0]
+    cys, cxs = np.where(console_m)
+    def over(k):
+        ys, xs = np.where(lab == k)
+        return ys.mean() < cys.min() + 20 and cxs.min() < xs.mean() < cxs.max() and \
+            xs.min() > 0 and xs.max() < W - 1 and ys.min() > 0
+    cart_m = lab == next(k for k in order[1:] if over(k))
 
     # The cartridge: its box, alpha from its mask (soft edge).
     ys, xs = np.where(cart_m)
@@ -174,7 +195,7 @@ def main():
         label = (x0 - int(cx0), y0 - int(cy0), x1 - x0, y1 - y0)
 
     # The console over a clear backdrop, its shadow a darkening.
-    console_e = ndimage.binary_erosion(console_m, iterations=1)
+    console_e = ndimage.binary_erosion(console_m, iterations=cfg.get('erode', 1))
     shadow = np.clip((bg - lum) / np.maximum(bg, 1), 0, 1) * 1.4
     shadow = ndimage.gaussian_filter(np.where(console_m | cart_m, 0, shadow), 2)
     shadow[shadow < 0.04] = 0
@@ -230,7 +251,12 @@ def main():
         f.write(struct.pack('<HHHH', *lab_v))
         f.write(struct.pack('<hhHH', seat[0], seat[1], slot, hover))
         f.write(struct.pack('<HHHH', *light))
-        f.write(struct.pack('<I', 0))
+        if 'screen' in cfg:
+            x0, y0, x1, y1 = cfg['screen']
+            f.write(struct.pack('<I', 1))
+            f.write(struct.pack('<HHHH', round(vx(x0)), round(vy(y0)), round((x1 - x0) * s), round((y1 - y0) * s)))
+        else:
+            f.write(struct.pack('<I', 0))
     print(f'{a.output}: {os.path.getsize(a.output)} bytes; cart {cw}x{ch}, label {lab_v}, seated {seat}, '
           f'slot {slot}, hover {hover}, light {light}')
     if a.preview:
