@@ -22,6 +22,8 @@ typedef struct {
     int seat_x, seat_y, slot_y, hover_y, led_x, led_y, led_w, led_h;
     int scr_x, scr_y, scr_w, scr_h;   /* a handheld's screen, lit with the game once it's in; or 0 */
     uint32_t *door;                   /* the console opened for the cartridge (the NES's door up), or NULL */
+    uint32_t *rear;                   /* the cartridge's back (cw x ch): it turns round before going in */
+    int bay_x0, bay_y0, bay_x1, bay_y1;   /* a front loader's bay: it goes in lying down; or 0 */
 } Scene;
 
 static Scene scenes[SCENE_COUNT];
@@ -104,6 +106,8 @@ static bool load_scene(Scene *s, const char *path) {
         uint32_t extras = u32(&r);
         if (extras & 1) s->scr_x = u16(&r), s->scr_y = u16(&r), s->scr_w = u16(&r), s->scr_h = u16(&r);
         if ((extras & 2) && !(s->door = unpack(&r, WIDTH, HEIGHT))) ok = false;
+        if (ok && (extras & 4) && !(s->rear = unpack(&r, s->cw, s->ch))) ok = false;
+        if (ok && (extras & 8)) s->bay_x0 = u16(&r), s->bay_y0 = u16(&r), s->bay_x1 = u16(&r), s->bay_y1 = u16(&r);
         ok = r.at <= r.n && s->lw && s->lh && s->lx + s->lw <= s->cw && s->ly + s->lh <= s->ch;
     }
     free(d);
@@ -111,6 +115,7 @@ static bool load_scene(Scene *s, const char *path) {
         free(s->plate);
         free(s->cart);
         free(s->door);
+        free(s->rear);
         memset(s, 0, sizeof *s);
         return false;
     }
@@ -442,9 +447,17 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     bool clunked = false;
     uint32_t back = stage[WIDTH * 30 + WIDTH / 2];
 
-    /* The timeline, in ms: Cover Flow fades into the console as the cartridge rises (0-340), a
-     * breath (340-460), the drop (460-720), the clunk and the light (720), the name (720-1000). */
-    const unsigned morph_ms = 340, drop_ms = 460, seat_ms = 720, end_ms = 1250;
+    /* The timeline, in ms. Cover Flow fades into the console as the cartridge rises (0-340).
+     * Then, where the scene has its back, the cartridge turns round (380 ms); else a breath.
+     * Then it goes in: dropped into the slot (260 ms), or, for a front loader, laid down in front
+     * of the bay (320 ms) and slid into it (280 ms). The clunk, the light and the name follow,
+     * and a door shuts. */
+    const bool lie = s->bay_y1 > s->bay_y0;
+    const unsigned morph_ms = 340, turn_ms = s->rear ? 380 : 120, drop_ms = morph_ms + turn_ms;
+    const unsigned lay_ms = lie ? drop_ms + 320 : drop_ms;
+    const unsigned seat_ms = lay_ms + (lie ? 280 : 260), end_ms = seat_ms + 530;
+    const float lie_h = s->ch * 0.3f;   /* lying down: seen from the front, foreshortened */
+    const float lie_y = lie ? s->bay_y1 - lie_h * 0.35f : 0;
     uint64_t t0 = clock_ns();
     for (;;) {
         if (quitting) break;
@@ -459,13 +472,14 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
         }
         unsigned light = ms < seat_ms ? 0 : (ms - seat_ms) * 256 / 140 > 256 ? 256 : (ms - seat_ms) * 256 / 140;
         unsigned fade = (unsigned)(morph * 256);
-        /* A console with a door: it opens over the breath, stays open for the drop and shuts
-         * behind the cartridge once it's in. Mixed in before's room, which is free by then. */
+        /* A console with a door: it opens while the cartridge turns, stays open while it goes in
+         * and shuts on it. Mixed in before's room, which is free by then. */
         const uint32_t *scene = stage;
+        unsigned open = 0;
         if (opened && ms >= morph_ms) {
-            unsigned open = ms < drop_ms ? (ms - morph_ms) * 256 / (drop_ms - morph_ms)
-                          : ms < seat_ms + 80 ? 256
-                          : ms < seat_ms + 260 ? 256 - (ms - seat_ms - 80) * 256 / 180 : 0;
+            open = ms < drop_ms ? (ms - morph_ms) * 256 / (drop_ms - morph_ms)
+                 : ms < seat_ms + 80 ? 256
+                 : ms < seat_ms + 260 ? 256 - (ms - seat_ms - 80) * 256 / 180 : 0;
             if (open >= 256) scene = opened;
             else if (open) {
                 for (int i = 0; i < WIDTH * HEIGHT; ++i) before[i] = 0xff000000u | mix(stage[i], opened[i], open);
@@ -478,27 +492,68 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
             uint32_t *row = canvas + y * WIDTH;
             for (int x = 0; x < WIDTH; ++x) row[x] = fade >= 256 ? pl[x] : 0xff000000u | mix(old[x], pl[x], fade);
         }
-        float cx, cy, scale;
+        /* The cartridge's box this frame, which face shows, and how much of it. */
+        float cx, cy, w = s->cw, h = s->ch;
+        const uint32_t *face = cart;
+        unsigned alpha = 256;
+        float edge = 0;   /* lying down: its near end, seen as a dark edge under it */
+        int hide_above = -1, hide_below = HEIGHT;   /* rows the console covers it in */
         if (ms < morph_ms) {
-            scale = lerpf(s0, 1.0f, morph);
+            float scale = lerpf(s0, 1.0f, morph);
             cx = lerpf(start_x, seat_x, morph);
             cy = lerpf(start_y, hover_y, morph);
-        } else {
-            scale = 1.0f;
+            w *= scale, h *= scale;
+        } else if (ms < drop_ms) {
             cx = seat_x;
-            if (ms < drop_ms) cy = hover_y - 5.0f * sinf((ms - morph_ms) / (float)(drop_ms - morph_ms) * 3.14159265f);
-            else if (ms < seat_ms) { float u = (ms - drop_ms) / (float)(seat_ms - drop_ms); cy = lerpf(hover_y, seat_y, u * u); }
-            else cy = seat_y;
+            cy = hover_y - 5.0f * sinf((ms - morph_ms) / (float)turn_ms * 3.14159265f);
+            if (s->rear) {   /* turning round on its upright axis: narrowing to its edge, then its back */
+                float u = (ms - morph_ms) / (float)turn_ms;
+                float c = cosf(3.14159265f * (u * u * (3 - 2 * u)));
+                float nw = fmaxf(3.0f, s->cw * fabsf(c));
+                cx = seat_x + (s->cw - nw) / 2;
+                w = nw;
+                if (c < 0) face = s->rear;
+            }
+        } else if (!lie) {   /* dropped into the slot, behind the console's top */
+            cx = seat_x;
+            float u = ms < seat_ms ? (ms - drop_ms) / (float)(seat_ms - drop_ms) : 1;
+            cy = lerpf(hover_y, seat_y, u * u);
+            if (s->rear) face = s->rear;
+            hide_below = s->slot_y;
+        } else {             /* a front loader: laid down in front of the bay, then slid into it */
+            cx = seat_x;
+            if (s->rear) face = s->rear;
+            if (ms < lay_ms) {
+                float u = ease_out((ms - drop_ms) / (float)(lay_ms - drop_ms));
+                float bottom = lerpf(hover_y + s->ch, lie_y + lie_h, u);
+                h = lie_h + (s->ch - lie_h) * cosf(u * 1.5707963f);
+                edge = 4 * u;
+                cy = bottom - h - edge;
+            } else {
+                float v = ms < seat_ms ? (ms - lay_ms) / (float)(seat_ms - lay_ms) : 1;
+                v = v * v;
+                float k = 1 - 0.06f * v;   /* farther in, a little smaller */
+                h = lie_h * k, w = s->cw * k;
+                cx = seat_x + (s->cw - w) / 2;
+                edge = 4 * k;
+                cy = lie_y - v * (lie_h + 6) - edge;
+                hide_above = s->bay_y0;   /* past the bay's top edge: inside, under the door */
+                if (ms >= seat_ms) alpha = open;   /* the door shuts on it */
+            }
         }
         if (ms >= seat_ms) cy += shake;
-        blit(canvas, cart, s->cw, s->ch, cx, cy, s->cw * scale, s->ch * scale, 256);
-        /* The console in front of it: below the slot line, the scene again. */
-        if (ms >= drop_ms)
-            for (int y = clampi(s->slot_y + shake, 0, HEIGHT); y < HEIGHT; ++y) {
-                const uint32_t *pl = scene + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
-                for (int x = clampi((int)cx - 1, 0, WIDTH); x < clampi((int)ceilf(cx + s->cw) + 1, 0, WIDTH); ++x)
-                    canvas[y * WIDTH + x] = pl[x];
-            }
+        blit(canvas, face, s->cw, s->ch, cx, cy, w, h, alpha);
+        if (edge >= 1)
+            fill(canvas, (int)lroundf(cx + 2), (int)lroundf(cy + h), (int)lroundf(w - 4), (int)lroundf(edge),
+                 0x3a3a40, alpha * 230 / 256);
+        /* Where the console covers it: the scene again over those rows of its columns. */
+        for (int y = 0; y < HEIGHT; ++y) {
+            if (y >= hide_above + shake && y < hide_below + shake) continue;
+            if ((float)y + 1 < cy || (float)y > cy + h + edge + 1) continue;
+            const uint32_t *pl = scene + clampi(y - shake, 0, HEIGHT - 1) * WIDTH;
+            for (int x = clampi((int)cx - 1, 0, WIDTH); x < clampi((int)ceilf(cx + w) + 1, 0, WIDTH); ++x)
+                canvas[y * WIDTH + x] = pl[x];
+        }
         if (screen && ms >= seat_ms + 80) {
             unsigned on = (ms - seat_ms - 80) * 256 / 420 > 256 ? 256 : (ms - seat_ms - 80) * 256 / 420;
             blit(canvas, screen, s->scr_w, s->scr_h, (float)s->scr_x, (float)(s->scr_y + shake),

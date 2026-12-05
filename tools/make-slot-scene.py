@@ -19,7 +19,9 @@ File layout (little-endian), as q2-n64's Q2S2:
   u16 cart_w, u16 cart_h, u32 size, zlib(cart RGBA8888),
   u16 label x, y, w, h (in the cart), i16 seated x, y, u16 slot_y, u16 hover_y,
   u16 light x, y, w, h, u32 extras (flags), then by flag: 1, u16 screen x, y, w, h;
-  2, u32 size, zlib(a second plate RGBA8888: the console open for the cartridge, a door up).
+  2, u32 size, zlib(a second plate RGBA8888: the console open for the cartridge, a door up);
+  4, u32 size, zlib(the cartridge's back, cart_w x cart_h RGBA8888: it turns round to go in);
+  8, u16 bay x0, y0, x1, y1 (a front loader's opening: the cartridge goes in lying down).
 """
 import argparse
 import os
@@ -68,7 +70,8 @@ SYSTEMS = {
     ),
     'gba': dict(                        # the indigo Game Boy Advance; the cartridge goes in at the back
         lifted=0,
-        seat_top=91, slot_y=129,        # from frame 20 (the camera zooms 2% by then; scaled back)
+        seat_top=129, slot_y=129,       # all the way in, its top flush with the GBA's
+        back=16,                        # the frame showing its back: it turns round first
         light=(411, 159, 420, 168),
         blank=[(302, 138, 337, 145),    # the badge above the screen
                (421, 159, 451, 170),    # the power light's lettering
@@ -87,17 +90,20 @@ SYSTEMS = {
         seat_x=224,                     # into the bay (210-375), not under where it hung
         seat_top=232, slot_y=232,       # all the way: behind the bay's lip; then the door shuts
         hover_top=40,                   # waiting clear of the console's top, not over the door
+        back='plain',                   # it turns round, is laid down in front of the bay, slides in
+        bay=(210, 205, 375, 232),       # the opening under the lifted door
         light=(198, 272, 210, 284),
         blank=[(210, 209, 306, 233)],   # the wordmark on the door
         label=(304, 43, 371, 132),
         backdrop=222,                   # its top is 209-220, the backdrop 225 and up
         scale=1.05, foot=302,
     ),
-    # The Game Boys stand tall: drawn at the render's size, their cartridges left a little proud
-    # of the top as a real one is (the renders sink them all the way).
+    # The Game Boys stand tall: drawn at the render's size. Their cartridges turn round and go all
+    # the way in, as in the renders.
     'gb': dict(                         # the grey DMG
         lifted=0,
-        seat_top=99, slot_y=113,
+        seat_top=113, slot_y=113,       # all the way in, its top flush with the Game Boy's
+        back=16,
         light=(262, 158, 272, 168),
         blank=[(278, 135, 357, 142)],   # the lettering over the screen
         label=(283, 44, 341, 90),
@@ -108,7 +114,8 @@ SYSTEMS = {
     ),
     'gbc': dict(                        # the teal Game Boy Color
         lifted=0,
-        seat_top=98, slot_y=112,
+        seat_top=112, slot_y=112,
+        back=16,
         light=(259, 155, 270, 166),
         blank=[(277, 206, 355, 221)],   # the wordmark under the screen
         label=(283, 44, 341, 90),
@@ -302,6 +309,28 @@ def main():
         # As wide as the render's, as tall as the real one is for its width (about 1.24:1).
         ch = round(cw / 1.24)
         cart_out, lab_v = draw_snes_us(cw, ch)
+    # The cartridge's back: from the frame showing it, or (plain) its front with the label taken
+    # off and turned round.
+    back_out = None
+    if cfg.get('back') == 'plain':
+        back_out = cart_out.copy()
+        lx, ly, lw, lh = lab_v
+        body = np.median(back_out[back_out[..., 3] > 200][:, :3], 0)
+        rows = slice(max(0, ly - 2), ly + lh + 2)
+        cols = slice(max(0, lx - 2), lx + lw + 2)
+        keep = back_out[rows, cols, 3:].copy()
+        back_out[rows, cols, :3] = body
+        back_out[rows, cols, 3:] = keep
+        back_out = back_out[:, ::-1].copy()
+    elif 'back' in cfg:
+        bsrc, bcon, bcart, _ = cut(a.input, cfg['back'], cfg, [])
+        ys, xs = np.where(bcart)
+        bx0, bx1, by0, by1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        rear = np.zeros((by1 - by0, bx1 - bx0, 4), np.float32)
+        rear[..., :3] = bsrc[by0:by1, bx0:bx1]
+        soft = ndimage.gaussian_filter(bcart[by0:by1, bx0:bx1].astype(np.float32), 0.6)
+        rear[..., 3] = np.clip(soft * 2 - 0.5, 0, 1) * 255
+        back_out = scaled(rear, (cw, ch))
     seat = (round(vx(cfg.get('seat_x', cx0))), round(vy(cfg['seat_top'])))
     slot = round(vy(cfg['slot_y']))
     hover = max(0, slot - ch - 6) if 'hover_top' not in cfg else round(vy(cfg['hover_top']))
@@ -318,7 +347,8 @@ def main():
         f.write(struct.pack('<HHHH', *lab_v))
         f.write(struct.pack('<hhHH', seat[0], seat[1], slot, hover))
         f.write(struct.pack('<HHHH', *light))
-        extras = (1 if 'screen' in cfg else 0) | (2 if 'door' in cfg else 0)
+        extras = (1 if 'screen' in cfg else 0) | (2 if 'door' in cfg else 0) | \
+            (4 if back_out is not None else 0) | (8 if 'bay' in cfg else 0)
         f.write(struct.pack('<I', extras))
         if 'screen' in cfg:
             x0, y0, x1, y1 = cfg['screen']
@@ -326,12 +356,20 @@ def main():
         if 'door' in cfg:
             z = zlib.compress(np.rint(door_out).astype(np.uint8).tobytes(), 9)
             f.write(struct.pack('<I', len(z)) + z)
+        if back_out is not None:
+            z = zlib.compress(np.rint(back_out).astype(np.uint8).tobytes(), 9)
+            f.write(struct.pack('<I', len(z)) + z)
+        if 'bay' in cfg:
+            x0, y0, x1, y1 = cfg['bay']
+            f.write(struct.pack('<HHHH', round(vx(x0)), round(vy(y0)), round(vx(x1)), round(vy(y1))))
     print(f'{a.output}: {os.path.getsize(a.output)} bytes; cart {cw}x{ch}, label {lab_v}, seated {seat}, '
           f'slot {slot}, hover {hover}, light {light}')
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)
         Image.fromarray(np.rint(plate_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'plate.png'))
         Image.fromarray(np.rint(cart_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'cart.png'))
+        if back_out is not None:
+            Image.fromarray(np.rint(back_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'back.png'))
         if door_out is not None:
             Image.fromarray(np.rint(door_out).astype(np.uint8), 'RGBA').save(os.path.join(a.preview, 'door.png'))
 
