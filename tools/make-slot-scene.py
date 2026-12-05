@@ -67,6 +67,28 @@ SYSTEMS = {
         erode=2,                        # its edge is dithered with the backdrop's light
         scale=1.05, foot=312,           # lower, to clear the name above the cartridge
     ),
+    # The Game Boys stand tall: drawn at the render's size, their cartridges left a little proud
+    # of the top as a real one is (the renders sink them all the way).
+    'gb': dict(                         # the grey DMG
+        lifted=0,
+        seat_top=99, slot_y=113,
+        light=(262, 158, 272, 168),
+        blank=[(278, 135, 357, 142)],   # the lettering over the screen
+        label=(283, 44, 341, 90),
+        screen=(281, 145, 351, 205),
+        backdrop=226,                   # its grey is nearly the backdrop's
+        erode=2,
+        scale=1.0, foot=312,
+    ),
+    'gbc': dict(                        # the teal Game Boy Color
+        lifted=0,
+        seat_top=98, slot_y=112,
+        light=(259, 155, 270, 166),
+        blank=[(277, 206, 355, 221)],   # the wordmark under the screen
+        label=(283, 44, 341, 90),
+        screen=(282, 144, 350, 202),
+        scale=1.0, foot=312,
+    ),
 }
 
 

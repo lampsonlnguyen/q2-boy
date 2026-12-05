@@ -2265,7 +2265,7 @@ static void draw_browser(void) {
     }
     stripes_at(FOOT_TOP, HEIGHT - FOOT_TOP, shelf_stripes[index]);
     /* The title bar: the shelf, its count and the "..." menu, or the menu's buttons. */
-    static const char *const shelf_titles[SHELF_COUNT] = {"Game Boy", "Game Boy Color", "GB Advance", "NES",
+    static const char *const shelf_titles[SHELF_COUNT] = {"Game Boy", "GB Color", "GB Advance", "NES",
                                                           "Super NES", "Favorites", "Recent"};
     frame_bar(browser_actions_open ? "" : shelf_titles[index], NULL, shelf_stripes[index], !browser_actions_open);
     draw_system_indicator();

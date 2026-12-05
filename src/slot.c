@@ -200,42 +200,55 @@ static void make_label(uint32_t *label, int lw, int lh, const uint32_t *px, unsi
     } else {
         uint32_t *scratch = calloc((size_t)WIDTH * HEIGHT, 4);
         if (!scratch) return;
-        int band = lh * 3 / 10 < 26 ? lh * 3 / 10 : 26;
-        for (int y = 0; y < lh; ++y)
-            fill(scratch, 0, y, lw, 1, mix(0x2f4470, 0x16203a, y * 256 / lh), 256);
+        /* A small label (a Game Boy's) is drawn at twice its size and scaled down, so a name fits
+         * in smaller type than the font's smallest. */
+        const int k = lw < 96 ? 2 : 1, vw = lw * k, vh = lh * k;
+        int band = vh * 3 / 10 < 26 ? vh * 3 / 10 : 26;
+        for (int y = 0; y < vh; ++y)
+            fill(scratch, 0, y, vw, 1, mix(0x2f4470, 0x16203a, y * 256 / vh), 256);
         if (host.text) {
             char line[128];
             snprintf(line, sizeof line, "%s", title);
             /* one line, or two broken at a space, each cut to fit */
             char second[128] = "";
-            if (host.text_width(line, 16) > lw - 8) {
+            if (host.text_width(line, 16) > vw - 8) {
                 char *sp = NULL;
                 for (char *p = line; *p; ++p) {
                     char keep = *p;
                     *p = 0;
-                    bool fits = host.text_width(line, 16) <= lw - 8;
+                    bool fits = host.text_width(line, 16) <= vw - 8;
                     *p = keep;
                     if (!fits) break;
                     if (*p == ' ') sp = p;
                 }
                 if (sp) { snprintf(second, sizeof second, "%s", sp + 1); *sp = 0; }
             }
-            for (char *t = line; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
-            for (char *t = second; host.text_width(t, 16) > lw - 8 && *t;) t[strlen(t) - 1] = 0;
+            for (char *t = line; host.text_width(t, 16) > vw - 8 && *t;) t[strlen(t) - 1] = 0;
+            for (char *t = second; host.text_width(t, 16) > vw - 8 && *t;) t[strlen(t) - 1] = 0;
             /* The "GAME" band goes when a short label needs both lines for the name. */
             int lines = *second ? 2 : 1, block = lines * 17 + (lines - 1) * 2;
-            if (band + 2 + block + 4 > lh) band = 0;
+            if (band + 2 + block + 4 > vh) band = 0;
             if (band) {
-                fill(scratch, 0, band, lw, 2, 0xe6b422, 256);
+                fill(scratch, 0, band, vw, 2, 0xe6b422, 256);
                 const char *tag = "GAME";
-                host.text(scratch, (lw - host.text_width(tag, 16)) / 2, band / 2 - 8, tag, 0xffe6b422, 16);
+                host.text(scratch, (vw - host.text_width(tag, 16)) / 2, band / 2 - 8, tag, 0xffe6b422, 16);
             }
             int top = band ? band + 2 : 0;
-            int y = top + (lh - top - block) / 2 - 2;
-            host.text(scratch, (lw - host.text_width(line, 16)) / 2, y, line, 0xfff0f0f3, 16);
-            if (*second) host.text(scratch, (lw - host.text_width(second, 16)) / 2, y + 19, second, 0xfff0f0f3, 16);
+            int y = top + (vh - top - block) / 2 - 2;
+            host.text(scratch, (vw - host.text_width(line, 16)) / 2, y, line, 0xfff0f0f3, 16);
+            if (*second) host.text(scratch, (vw - host.text_width(second, 16)) / 2, y + 19, second, 0xfff0f0f3, 16);
         }
-        for (int y = 0; y < lh; ++y) memcpy(label + y * lw, scratch + y * WIDTH, lw * 4);
+        /* Back to the label's size, k x k pixels to one. */
+        for (int y = 0; y < lh; ++y)
+            for (int x = 0; x < lw; ++x) {
+                unsigned r = 0, g = 0, b = 0;
+                for (int j = 0; j < k; ++j)
+                    for (int i = 0; i < k; ++i) {
+                        uint32_t c = scratch[(y * k + j) * WIDTH + x * k + i];
+                        r += c >> 16 & 255, g += c >> 8 & 255, b += c & 255;
+                    }
+                label[y * lw + x] = (r / (k * k)) << 16 | (g / (k * k)) << 8 | b / (k * k);
+            }
         free(scratch);
         for (int i = 0; i < lw * lh; ++i) label[i] |= 0xff000000u;
     }
