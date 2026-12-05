@@ -1,5 +1,7 @@
 # q2-boy
 
+**Storage update:** On-device ROMs now live in `.emuhub/ROMs/{gb,gbc,gba,nes,snes}` and persistent data in `.emuhub/q2-boy/`, even when launched standalone. Run the updated EmuHub first to migrate the earlier root-level ROMs and data folders; retain backups and resolve conflicting files manually. No additional stable release is implied by this source change.
+
 <img src="assets/mascot.png" width="220" alt="Pixel-art q2-boy mascot holding a click-wheel player">
 
 A native emulator frontend for the Shanling Q2 running Q2-Pod. It appears
@@ -32,17 +34,17 @@ Library, then re-enter Games and launch Pocket Boy again to enable game audio.
    Extract it and copy the packaged `.boy` directory to the root of the SD
    card. Enable hidden files if your file manager hides the directory.
 2. Open **Library → Games → Pocket Boy** to create the SD card folders.
-3. Copy your ROMs into the matching system folder under `ROMs`.
+3. Copy your ROMs into the matching system folder under `.emuhub/ROMs`.
    Save RAM, RTC files, and save states go under the same system name in
-   `q2-boy/Saves`.
+   `.emuhub/q2-boy/Saves`.
 
 The automated release provides `q2-boy.zip` (installable `.boy` folder) and a separate `q2-boy-source.tar.gz` for rebuilding. Only `.boy` goes on the SD card when installing the app. Successful development builds are also available from [GitHub Actions](https://github.com/lampsonlnguyen/q2-boy/actions/workflows/build.yml).
 
 When upgrading, merge the new `.boy` files into the existing installation. Back up the SD card first; do not remove legacy user data before the first launch.
-On first launch q2-boy moves the previous data folder into `q2-boy` if
-that folder does not exist. If both legacy `GBA` and `q2-boy` data folders exist, manually back up and reconcile their files before launch. The shared library import copies from `q2-boy/ROMs`.
+On first launch q2-boy moves the previous data folder into `.emuhub/q2-boy` if
+that folder does not exist. If both legacy `GBA` and `.emuhub/q2-boy` data folders exist, manually back up and reconcile their files before launch. The shared library import copies from `.emuhub/q2-boy/ROMs`.
 
-Pocket Boy moves legacy files from the flat `ROMs` folder into their
+Pocket Boy moves legacy files from the flat `.emuhub/ROMs` folder into their
 system folders when it starts. Matching cover art follows the ROM.
 Shared covers are copied to each system and the original is kept.
 Legacy save files are copied to the system folders with their original
@@ -86,7 +88,7 @@ must be closed before you can delete it.
 
 ## Shared ROM library
 
-On the Q2, games and matching artwork live in `/mnt/mmc/ROMs/{gb,gbc,gba,nes,snes}`. Get Games downloads to the same folders. Saves and settings remain in `q2-boy/`. On first launch, existing files from `q2-boy/ROMs` are imported without replacing existing files; originals remain as a backup. Keep that backup until migration is verified.
+On the Q2, games and matching artwork live in `/mnt/mmc/.emuhub/ROMs/{gb,gbc,gba,nes,snes}`. Get Games downloads to the same folders. Saves and settings remain in `.emuhub/q2-boy/`. On first launch, existing files from `.emuhub/q2-boy/ROMs` are imported without replacing existing files; originals remain as a backup. Keep that backup until migration is verified.
 
 ## ROM library and artwork
 
@@ -113,7 +115,7 @@ the library. The first touch, button press, or wheel turn wakes the screen.
 Add a `.png`, `.jpg`, or `.jpeg` beside the ROM using the same base name,
 including spaces and punctuation. For example, place
 `Pokemon - Emerald Version.jpg` beside `Pokemon - Emerald Version.gba` in
-`ROMs/gba`. If several matching images are present, Pocket Boy tries PNG
+`.emuhub/ROMs/gba`. If several matching images are present, Pocket Boy tries PNG
 first, then JPG and JPEG. PNG supports up to 1024 pixels per side and JPEG
 up to 2048, with an 8 MiB file limit. Covers keep their proportions. Games
 without readable artwork get a cartridge icon.
