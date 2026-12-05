@@ -37,7 +37,7 @@ static bool make_dir(const char *path) {
 }
 
 bool library_prepare(LibraryPaths *paths, const char *data_dir) {
-    if (!join_path(paths->roms, !strcmp(data_dir, "/mnt/mmc/q2-boy") ? "/mnt/mmc" : data_dir, "ROMs") || !join_path(paths->saves, data_dir, "Saves") ||
+    if (!join_path(paths->roms, !strcmp(data_dir, "/mnt/mmc/.emuhub/q2-boy") ? "/mnt/mmc/.emuhub" : data_dir, "ROMs") || !join_path(paths->saves, data_dir, "Saves") ||
         !make_dir(data_dir) || !make_dir(paths->roms) || !make_dir(paths->saves)) return false;
     for (int i = 0; i < SYSTEM_COUNT; ++i) {
         if (!join_path(paths->system_roms[i], paths->roms, system_dirs[i]) ||
@@ -195,9 +195,9 @@ static void migrate_saves(const LibraryPaths *paths) {
 /* Import the old per-app library once. Keep originals and never replace
  * a destination. A completion marker prevents deleted games reappearing. */
 static void import_old_library(const LibraryPaths *paths) {
-    if (strcmp(paths->roms, "/mnt/mmc/ROMs")) return;
-    const char *old = "/mnt/mmc/q2-boy/ROMs";
-    const char *marker = "/mnt/mmc/q2-boy/.shared-roms-imported";
+    if (strcmp(paths->roms, "/mnt/mmc/.emuhub/ROMs")) return;
+    const char *old = "/mnt/mmc/.emuhub/q2-boy/ROMs";
+    const char *marker = "/mnt/mmc/.emuhub/q2-boy/.shared-roms-imported";
     if (!path_absent(marker)) return;
     bool complete = true;
     for (int i = -1; i < SYSTEM_COUNT; ++i) {
