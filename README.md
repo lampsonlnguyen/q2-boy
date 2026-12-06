@@ -198,6 +198,30 @@ The emulator menu puts the fast-forward toggle beside its speed setting.
 **ROM library** pauses the current game. Choose **Resume** to return to
 it, or select another cartridge.
 
+## Crash reports
+
+If a game closes Pocket Boy, the next launch shows **Closed unexpectedly** and
+the details are on the SD card in `.emuhub/q2-boy/crashes`:
+
+- `crash-<time>.txt`: the app crashed. It names the game, core, stage
+  (loading, first frame, gameplay, saving), how long the game ran, the
+  faulting code address and library, registers, a stack scan, the core's last
+  messages and the memory map.
+- `unclean-<time>.txt`: the app was killed without a chance to write a report,
+  usually by the kernel when memory ran out or by Q2 Pod's force close (Return
+  held) after it stopped responding. It names the game that was running and
+  includes kernel log lines about q2-boy, such as an out-of-memory kill.
+
+The newest ten reports are kept. When reporting a problem, attach the newest
+report together with `.emuhub/q2-boy/q2-boy.log` and say which ROM and what
+you were doing.
+
+For developers: each release also has `q2-boy-symbols.tar.gz` with the
+unstripped player and cores. Extract it and run
+`python3 tools/symbolize-crash.py crash-<time>.txt symbols/` to add function
+names (and source lines for the player) to every address in a report. The
+symbols must come from the same version as the report's `Version:` line.
+
 ## Development
 
 See [building and integration](docs/BUILD.md). The frontend is licensed
