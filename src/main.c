@@ -6,6 +6,7 @@
 #include <dlfcn.h>
 #include "font.h"
 #include "slot.h"
+#include "crash.h"
 #include <dirent.h>
 #include <errno.h>
 #include <math.h>
@@ -274,6 +275,12 @@ static uint32_t cart[CART_WIDTH * CART_HEIGHT], color[65536];
 static uint32_t *canvas;
 static bool smoke, have_frame, use_dynarec;
 static volatile sig_atomic_t launch_stage;
+#ifndef Q2_BOY_VERSION
+#define Q2_BOY_VERSION "development"
+#endif
+static char addon_caps[256];
+static const char *const launch_stage_names[] = {"menu/initialization", "ROM load", "save RAM load",
+                                                 "first emulated frame", "gameplay", "save/exit", "ALSA output"};
 static uint64_t speed_start;
 static unsigned speed_frames, video_frames;
 static double fps = 59.7275;
@@ -1725,6 +1732,11 @@ static bool load_rom(const char *path) {
     cover_release();   /* Cover Flow's covers: read again (from .cover-cache) on the way back */
     initialize_core(selected);
     fprintf(stderr, "Opening %s (%ld bytes), core=%s\n", name, (long)file.st_size, label);
+    if (!smoke) {
+        crash_set_context("Game (last loaded): %s\nROM size: %ld bytes\nCore: %s\nQ2 Pod caps: %s\nPerformance log: %s\n",
+                          name, (long)file.st_size, label, addon_caps, performance_log ? "on" : "off");
+        crash_session_update();
+    }
     launch_stage = 1;
     bool loaded = core->load_game(&info);
     free(rom_data);
@@ -3304,8 +3316,12 @@ static void log_core(enum retro_log_level level, const char *message, ...) {
     if (level < RETRO_LOG_INFO) return;
     va_list args;
     va_start(args, message);
-    vfprintf(stderr, message, args);
+    char line[160];
+    vsnprintf(line, sizeof line, message, args);
     va_end(args);
+    fputs(line, stderr);
+    if (line[0] && line[strlen(line) - 1] != '\n') fputc('\n', stderr);
+    crash_note_core_log(line);
 }
 static bool environment(unsigned command, void *data) {
     switch (command) {
@@ -3807,24 +3823,7 @@ static int smoke_test(const char *path) {
     puts("PASS: ROM, save slots, controls and gamepad, overlay toggle, library toolbar, pause and resume, speed selection, video budget, audio mute and resume");
     return 0;
 }
-static void write_fatal(int sig) {
-    const char *names[] = {"menu/initialization", "ROM load", "save RAM load",
-                           "first emulated frame", "gameplay", "save/exit", "ALSA output"};
-    char line[120] = "Fatal signal ";
-    unsigned n = sizeof "Fatal signal " - 1;
-    line[n++] = '0' + (sig / 10) % 10;
-    line[n++] = '0' + sig % 10;
-    line[n++] = ' ';
-    line[n++] = 'i';
-    line[n++] = 'n';
-    line[n++] = ' ';
-    unsigned stage = launch_stage;
-    if (stage >= sizeof names / sizeof names[0]) stage = 0;
-    for (const char *c = names[stage]; *c; ++c) line[n++] = *c;
-    line[n++] = '\n';
-    (void)write(STDERR_FILENO, line, n);
-    _exit(128 + sig);
-}
+static bool previous_crash;
 static void log_launch(void) {
     char log[PATH_CAP], previous[PATH_CAP], flag[PATH_CAP];
     if (file_path(log, sizeof log, data_dir, "/q2-boy.log")) {
@@ -3847,15 +3846,13 @@ static void log_launch(void) {
     /* If memory runs out, the kernel should end the game, never Q2 Pod (q2-psxemu does the same). */
     FILE *oom = fopen("/proc/self/oom_score_adj", "w");
     if (oom) { fputs("1000", oom); fclose(oom); }
-    struct sigaction action = {.sa_handler = write_fatal};
-    sigemptyset(&action.sa_mask);
-    sigaction(SIGILL, &action, NULL);
-    sigaction(SIGBUS, &action, NULL);
-    sigaction(SIGSEGV, &action, NULL);
-    sigaction(SIGABRT, &action, NULL);
-    sigaction(SIGFPE, &action, NULL);
-    fprintf(stderr, "\nq2-boy 0.4.4, engine=%s\n",
+    fprintf(stderr, "\nq2-boy %s, engine=%s\n", Q2_BOY_VERSION,
             use_dynarec ? "dynamic recompiler (opt-in)" : "interpreter");
+    if (!read_text(ADDON_CAPS, addon_caps, sizeof addon_caps)) addon_caps[0] = 0;
+    addon_caps[strcspn(addon_caps, "\n")] = 0;
+    crash_set_context("Game: none (menu)\nQ2 Pod caps: %s\n", addon_caps);
+    previous_crash = crash_init(data_dir, Q2_BOY_VERSION, &launch_stage, launch_stage_names,
+                                sizeof launch_stage_names / sizeof launch_stage_names[0]);
     FILE *memory = fopen("/proc/meminfo", "r");
     if (memory) {
         char line[128];
@@ -3863,7 +3860,27 @@ static void log_launch(void) {
         fclose(memory);
     }
 }
+static int app_main(int argc, char **argv);
+/* Crash reporting self-test (CI): --crash-test DATA_DIR faults on purpose. */
+static volatile uintptr_t crash_test_address = 16;   /* opaque to the optimizer */
+static void __attribute__((noinline)) crash_test_fault(void) { *(volatile int *)crash_test_address = 1; }
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[1], "--crash-test")) {
+        data_dir = argv[2];
+        crash_set_context("Game (last loaded): crash self-test\n");
+        crash_init(data_dir, Q2_BOY_VERSION, &launch_stage, launch_stage_names,
+                   sizeof launch_stage_names / sizeof launch_stage_names[0]);
+        launch_stage = 4;
+        crash_note_core_log("crash self-test core message");
+        crash_test_fault();
+        return 1;
+    }
+    int result = app_main(argc, argv);
+    /* Any return is a deliberate exit, not a crash or a kill. */
+    crash_session_end();
+    return result;
+}
+static int app_main(int argc, char **argv) {
     smoke = argc >= 4 && (!strcmp(argv[1], "--smoke") || !strcmp(argv[1], "--smoke-dynarec"));
     use_dynarec = smoke && !strcmp(argv[1], "--smoke-dynarec");
     if (smoke) data_dir = argv[3];
@@ -3926,6 +3943,8 @@ int main(int argc, char **argv) {
     }
     if (!raw_buttons && !native_supported && !firmware_keys && !notice_end)
         status("Limited input: holding Up may exit");
+    if (previous_crash && !notice_end)
+        status("Closed unexpectedly. Report: .emuhub/q2-boy/crashes");
     load_library();
     load_favorites();
     library_migrate(&data_paths);
@@ -3976,6 +3995,7 @@ int main(int argc, char **argv) {
             schedule_video(now);
             uint64_t started = performance_log ? clock_ns() : 0;
             core->run();
+            ++crash_frames;
             if (fast || performance_log) ++speed_frames;
             if (performance_log) {
                 unsigned elapsed = (clock_ns() - started) / 1000;
