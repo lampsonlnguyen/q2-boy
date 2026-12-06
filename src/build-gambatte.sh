@@ -22,7 +22,14 @@ __attribute__((destructor)) static void finalize_cpp(void) {
 EOF
 libs="$tmp/dso.o $SYSROOT/lib/libstdc++.so.6 $SYSROOT/lib/libgcc_s.so.1 $SYSROOT/lib/libc.so.6 $SYSROOT/lib/libm.so.6 $SYSROOT/lib/ld-linux-mipsn8.so.1"
 rm -f "$out"
+strip=,-s
+[ -n "${SYMBOLS_DIR:-}" ] && strip=
 make -C "$GAMBATTE" -j "${JOBS:-4}" platform=unix HAVE_NETWORK=0 VIDEO_RGB565=1 \
     STATIC_LINKING=0 TARGET="$out" CC="$CC_Q2 $target" CXX="$CC_Q2 $target $headers" \
     LD="$CC_Q2 $target -nostdlib -fuse-ld=$LD_Q2" \
-    LDFLAGS="-Wl,--no-undefined,--hash-style=sysv,-z,noexecstack,-s $libs"
+    LDFLAGS="-Wl,--no-undefined,--hash-style=sysv,-z,noexecstack$strip $libs"
+if [ -n "${SYMBOLS_DIR:-}" ]; then
+    mkdir -p "$SYMBOLS_DIR"
+    cp "$out" "$SYMBOLS_DIR/$(basename "$out")"
+    "${STRIP_Q2:-llvm-strip}" --strip-all "$out"
+fi

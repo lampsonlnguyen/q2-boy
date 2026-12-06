@@ -20,6 +20,9 @@ export GPSP="$PWD/deps/gpsp" GAMBATTE="$PWD/deps/gambatte" FCEUMM="$PWD/deps/fce
 Q2_CC="clang --target=mipsel-linux-gnu --sysroot=$SYSROOT -isystem $SYSROOT/usr/include/mipsel-linux-gnu -mabi=32 -mfp64 -mnan=2008 -mabs=2008"
 make -C "$GPSP" -j4 platform=mips32 STATIC_LINKING=1 TARGET=gpsp.a CC="$Q2_CC" CXX="$Q2_CC" AR=llvm-ar FRONTEND_SUPPORTS_RGB565=1
 mkdir -p dist
+# Unstripped player and cores for tools/symbolize-crash.py; the card gets stripped copies.
+export SYMBOLS_DIR="$PWD/build/symbols"
+rm -rf "$SYMBOLS_DIR"
 cp -a package/Copy-to-SD/. dist/
 sh src/build.sh dist/.boy/q2-boy
 # Each console's cartridge-insert scene (tools/make-slot-scene.py), beside the player.
@@ -46,4 +49,6 @@ for core in gpsp gambatte fceumm snes9x2005; do
     git -C "deps/$core" rev-parse HEAD > "build/source/deps/$core/UPSTREAM_COMMIT"
 done
 tar -czf dist/q2-boy-source.tar.gz -C build/source .
+cp VERSION "$SYMBOLS_DIR/"
+tar -czf dist/q2-boy-symbols.tar.gz -C build symbols
 (cd dist && zip -qr q2-boy.zip .boy)

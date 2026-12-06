@@ -29,6 +29,8 @@ jobs:
           cc -D_GNU_SOURCE -std=gnu11 -Wall -Wextra -Werror tests/library-delete.c src/library_paths.c -o /tmp/library-delete
           (cd "$(mktemp -d)" && /tmp/library-delete)
           (cd src/itch-helper && go test -mod=vendor ./...)
+          cc -D_GNU_SOURCE -std=gnu11 -O2 -Wall -Wextra -Werror tests/crash-report.c src/crash.c -o /tmp/crash-report
+          /tmp/crash-report
       - name: Build pinned firmware sysroot
         run: |
           set -euo pipefail
@@ -65,6 +67,23 @@ jobs:
           python3 tests/make-home-fixtures.py build/fixtures
           timeout 300s qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --smoke "$PWD/build/fixtures/test.gba" "$PWD/build/smoke-data" "$PWD/build/fixtures/core-qa.gb" "$PWD/build/fixtures/core-qa.gbc" "$PWD/build/fixtures/core-qa.nes" "$PWD/build/fixtures/core-qa.sfc" "$PWD/build/fixtures/core-qa.smc" 2>&1 | tee build/smoke.log
           test "$(grep -c '^PASS:' build/smoke.log)" -eq 6
+      - name: Crash report under QEMU
+        run: |
+          set -euo pipefail
+          mkdir -p build/crash-data
+          status=0
+          qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --crash-test "$PWD/build/crash-data" || status=$?
+          test "$status" -eq 139
+          report=$(ls build/crash-data/crashes/crash-*.txt)
+          cat "$report"
+          grep -q '^Signal: 11 SIGSEGV' "$report"
+          grep -q '^Fault address: 0x00000010' "$report"
+          grep -q "^Version: $(tr -d '\r\n' < VERSION)+" "$report"
+          grep -q '^Stage: gameplay' "$report"
+          grep -Eq '^Crashed at:  0x[0-9a-f]+  q2-boy\+0x' "$report"
+          grep -q 'crash self-test core message' "$report"
+          python3 tools/symbolize-crash.py "$report" build/symbols | tee build/crash-symbolized.txt
+          grep -q '^Crashed at:.*crash_test_fault' build/crash-symbolized.txt
       - name: Verify card archive
         run: |
           python3 - <<'PY'
@@ -81,6 +100,11 @@ jobs:
                   if name.startswith('q2-'):
                       assert z.getinfo(p).external_attr >> 16 & stat.S_IXUSR, p
               assert z.getinfo('.boy/itch-ca.pem').file_size > 0
+          import tarfile
+          with tarfile.open('dist/q2-boy-symbols.tar.gz') as t:
+              names = set(t.getnames())
+          for name in ('q2-boy', 'gambatte_libretro.so', 'fceumm_libretro.so', 'snes9x2005_libretro.so', 'VERSION'):
+              assert 'symbols/' + name in names, name
           PY
       - uses: actions/upload-artifact@v6
         with:
@@ -88,6 +112,7 @@ jobs:
           path: |
             dist/q2-boy.zip
             dist/q2-boy-source.tar.gz
+            dist/q2-boy-symbols.tar.gz
           if-no-files-found: error
   release:
     needs: build
@@ -121,4 +146,4 @@ jobs:
           fi
           flags=(--latest)
           if [[ "$tag" == *-beta.* ]]; then flags=(--prerelease); fi
-          gh release create "$tag" dist/q2-boy.zip dist/q2-boy-source.tar.gz --target "$GITHUB_SHA" --title "Pocket Boy $tag" --generate-notes "${flags[@]}"
+          gh release create "$tag" dist/q2-boy.zip dist/q2-boy-source.tar.gz dist/q2-boy-symbols.tar.gz --target "$GITHUB_SHA" --title "Pocket Boy $tag" --generate-notes "${flags[@]}"
