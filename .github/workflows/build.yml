@@ -67,23 +67,19 @@ jobs:
           python3 tests/make-home-fixtures.py build/fixtures
           timeout 300s qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --smoke "$PWD/build/fixtures/test.gba" "$PWD/build/smoke-data" "$PWD/build/fixtures/core-qa.gb" "$PWD/build/fixtures/core-qa.gbc" "$PWD/build/fixtures/core-qa.nes" "$PWD/build/fixtures/core-qa.sfc" "$PWD/build/fixtures/core-qa.smc" 2>&1 | tee build/smoke.log
           test "$(grep -c '^PASS:' build/smoke.log)" -eq 6
-      - name: Crash report under QEMU
+      - name: Crash log under QEMU
         run: |
           set -euo pipefail
-          mkdir -p build/crash-data
           status=0
-          qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --crash-test "$PWD/build/crash-data" || status=$?
+          qemu-mipsel -cpu P5600 -L "$RUNNER_TEMP/rootfs" dist/.boy/q2-boy --crash-test 2> build/crash.log || status=$?
+          cat build/crash.log
           test "$status" -eq 139
-          report=$(ls build/crash-data/crashes/crash-*.txt)
-          cat "$report"
-          grep -q '^Signal: 11 SIGSEGV' "$report"
-          grep -q '^Fault address: 0x00000010' "$report"
-          grep -q "^Version: $(tr -d '\r\n' < VERSION)+" "$report"
-          grep -q '^Stage: gameplay' "$report"
-          grep -Eq '^Crashed at:  0x[0-9a-f]+  q2-boy\+0x' "$report"
-          grep -q 'crash self-test core message' "$report"
-          python3 tools/symbolize-crash.py "$report" build/symbols | tee build/crash-symbolized.txt
-          grep -q '^Crashed at:.*crash_test_fault' build/crash-symbolized.txt
+          grep -Eq '^q2-boy: signal 11 \(SIGSEGV, invalid memory access\) at pc [0-9a-f]{8} ra [0-9a-f]{8} addr 0x00000010$' build/crash.log
+          grep -q "^q2-boy: crashed in gameplay, 0 frames into the game, .* version $(tr -d '\r\n' < VERSION)+" build/crash.log
+          grep -Eq '^q2-boy:   pc  0x[0-9a-f]+  q2-boy\+0x' build/crash.log
+          grep -q '^q2-boy:   core said: crash self-test core message' build/crash.log
+          python3 tools/symbolize-crash.py build/crash.log build/symbols | tee build/crash-symbolized.log
+          grep -q '^q2-boy:   pc  .*crash_test_fault' build/crash-symbolized.log
       - name: Verify card archive
         run: |
           python3 - <<'PY'

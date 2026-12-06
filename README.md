@@ -198,29 +198,30 @@ The emulator menu puts the fast-forward toggle beside its speed setting.
 **ROM library** pauses the current game. Choose **Resume** to return to
 it, or select another cartridge.
 
-## Crash reports
+## Logs and crashes
 
-If a game closes Pocket Boy, the next launch shows **Closed unexpectedly** and
-the details are on the SD card in `.emuhub/q2-boy/crashes`:
+Like N64 and the PS1 emulator, Pocket Boy writes everything it does to
+`.emuhub/q2-boy/q2-boy.log` on the card, a new log each run, and keeps the
+run before as `q2-boy-previous.log`. After a crash, the next launch moves that
+run's log to `q2-boy-previous.log`, so that is the file to attach to a report,
+with the ROM and what you were doing.
 
-- `crash-<time>.txt`: the app crashed. It names the game, core, stage
-  (loading, first frame, gameplay, saving), how long the game ran, the
-  faulting code address and library, registers, a stack scan, the core's last
-  messages and the memory map.
-- `unclean-<time>.txt`: the app was killed without a chance to write a report,
-  usually by the kernel when memory ran out or by Q2 Pod's force close (Return
-  held) after it stopped responding. It names the game that was running and
-  includes kernel log lines about q2-boy, such as an out-of-memory kill.
+- **A crash** adds `q2-boy: signal …` lines at the end: the signal and the
+  address at fault, the stage (ROM load, first frame, gameplay, save/exit,
+  audio), the game and core, how far into the game, the faulting code and the
+  library it is in (`q2-boy` or a core such as `gambatte_libretro.so`), the
+  registers, return addresses from the stack, the core's last messages and the
+  code mappings.
+- **A kill** can't write anything: the kernel ending the app when memory runs
+  out, or Q2 Pod's force close after it stopped responding. Its log just stops.
+  The next run's log then begins with a line saying so, naming the game, and
+  any kernel lines about q2-boy (such as an out-of-memory kill).
 
-The newest ten reports are kept. When reporting a problem, attach the newest
-report together with `.emuhub/q2-boy/q2-boy.log` and say which ROM and what
-you were doing.
-
-For developers: each release also has `q2-boy-symbols.tar.gz` with the
-unstripped player and cores. Extract it and run
-`python3 tools/symbolize-crash.py crash-<time>.txt symbols/` to add function
-names (and source lines for the player) to every address in a report. The
-symbols must come from the same version as the report's `Version:` line.
+For developers: each release also has `q2-boy-symbols.tar.gz`, the unstripped
+player and cores. Extract it and run
+`python3 tools/symbolize-crash.py q2-boy-previous.log symbols/` to add function
+names (and source lines for the player) to the crash lines. The symbols must
+be from the version on the log's first line.
 
 ## Development
 

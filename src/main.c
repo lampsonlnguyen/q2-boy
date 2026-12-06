@@ -1733,9 +1733,7 @@ static bool load_rom(const char *path) {
     initialize_core(selected);
     fprintf(stderr, "Opening %s (%ld bytes), core=%s\n", name, (long)file.st_size, label);
     if (!smoke) {
-        crash_set_context("Game (last loaded): %s\nROM size: %ld bytes\nCore: %s\nQ2 Pod caps: %s\nPerformance log: %s\n",
-                          name, (long)file.st_size, label, addon_caps, performance_log ? "on" : "off");
-        crash_session_update();
+        crash_set_context("Game (last loaded): %s, %ld bytes, core %s\n", name, (long)file.st_size, label);
     }
     launch_stage = 1;
     bool loaded = core->load_game(&info);
@@ -3823,15 +3821,14 @@ static int smoke_test(const char *path) {
     puts("PASS: ROM, save slots, controls and gamepad, overlay toggle, library toolbar, pause and resume, speed selection, video budget, audio mute and resume");
     return 0;
 }
-static bool previous_crash;
 static void log_launch(void) {
     char log[PATH_CAP], previous[PATH_CAP], flag[PATH_CAP];
-    if (file_path(log, sizeof log, data_dir, "/q2-boy.log")) {
-        struct stat st;
-        if (!stat(log, &st) && st.st_size > 128 * 1024 &&
-            file_path(previous, sizeof previous, log, ".previous"))
-            (void)rename(log, previous);
-        FILE *stream = freopen(log, "a", stderr);
+    /* One log a run, the run before kept beside it, as q2-n64 and q2-psxemu keep theirs. */
+    bool have_previous = false;
+    if (file_path(log, sizeof log, data_dir, "/q2-boy.log") &&
+        file_path(previous, sizeof previous, data_dir, "/q2-boy-previous.log")) {
+        have_previous = !rename(log, previous);
+        FILE *stream = freopen(log, "w", stderr);
         if (stream) setvbuf(stream, NULL, _IOLBF, 0);
     }
     if (file_path(flag, sizeof flag, data_dir, "/enable-dynarec.txt")) {
@@ -3846,13 +3843,18 @@ static void log_launch(void) {
     /* If memory runs out, the kernel should end the game, never Q2 Pod (q2-psxemu does the same). */
     FILE *oom = fopen("/proc/self/oom_score_adj", "w");
     if (oom) { fputs("1000", oom); fclose(oom); }
-    fprintf(stderr, "\nq2-boy %s, engine=%s\n", Q2_BOY_VERSION,
+    time_t started = time(NULL);
+    char when[32] = "";
+    strftime(when, sizeof when, "%Y-%m-%d %H:%M:%S", localtime(&started));
+    fprintf(stderr, "q2-boy %s, %s, engine=%s\n", Q2_BOY_VERSION, when,
             use_dynarec ? "dynamic recompiler (opt-in)" : "interpreter");
     if (!read_text(ADDON_CAPS, addon_caps, sizeof addon_caps)) addon_caps[0] = 0;
     addon_caps[strcspn(addon_caps, "\n")] = 0;
+    fprintf(stderr, "Q2 Pod caps: %s\n", addon_caps);
     crash_set_context("Game: none (menu)\nQ2 Pod caps: %s\n", addon_caps);
-    previous_crash = crash_init(data_dir, Q2_BOY_VERSION, &launch_stage, launch_stage_names,
-                                sizeof launch_stage_names / sizeof launch_stage_names[0]);
+    crash_init(Q2_BOY_VERSION, &launch_stage, launch_stage_names,
+               sizeof launch_stage_names / sizeof launch_stage_names[0]);
+    if (have_previous) (void)crash_check_previous(previous);
     FILE *memory = fopen("/proc/meminfo", "r");
     if (memory) {
         char line[128];
@@ -3861,14 +3863,13 @@ static void log_launch(void) {
     }
 }
 static int app_main(int argc, char **argv);
-/* Crash reporting self-test (CI): --crash-test DATA_DIR faults on purpose. */
+/* Crash logging self-test (CI): --crash-test faults on purpose; the lines go to stderr. */
 static volatile uintptr_t crash_test_address = 16;   /* opaque to the optimizer */
 static void __attribute__((noinline)) crash_test_fault(void) { *(volatile int *)crash_test_address = 1; }
 int main(int argc, char **argv) {
-    if (argc == 3 && !strcmp(argv[1], "--crash-test")) {
-        data_dir = argv[2];
+    if (argc == 2 && !strcmp(argv[1], "--crash-test")) {
         crash_set_context("Game (last loaded): crash self-test\n");
-        crash_init(data_dir, Q2_BOY_VERSION, &launch_stage, launch_stage_names,
+        crash_init(Q2_BOY_VERSION, &launch_stage, launch_stage_names,
                    sizeof launch_stage_names / sizeof launch_stage_names[0]);
         launch_stage = 4;
         crash_note_core_log("crash self-test core message");
@@ -3876,8 +3877,8 @@ int main(int argc, char **argv) {
         return 1;
     }
     int result = app_main(argc, argv);
-    /* Any return is a deliberate exit, not a crash or a kill. */
-    crash_session_end();
+    /* "Exited" marks a deliberate end, so the next run doesn't take this one for a kill. */
+    if (result && !smoke) fprintf(stderr, "Exited with status %d\n", result);
     return result;
 }
 static int app_main(int argc, char **argv) {
@@ -3943,8 +3944,6 @@ static int app_main(int argc, char **argv) {
     }
     if (!raw_buttons && !native_supported && !firmware_keys && !notice_end)
         status("Limited input: holding Up may exit");
-    if (previous_crash && !notice_end)
-        status("Closed unexpectedly. Report: .emuhub/q2-boy/crashes");
     load_library();
     load_favorites();
     library_migrate(&data_paths);

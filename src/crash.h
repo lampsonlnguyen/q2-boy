@@ -3,18 +3,15 @@
 #include <signal.h>
 #include <stdbool.h>
 
-/* Installs the fatal-signal reporter and the unclean-exit check. Returns true
- * when the previous session crashed or was killed (a report is waiting in
- * <data_dir>/crashes). launch_stage indexes stage_names. */
-bool crash_init(const char *data_dir, const char *version, const volatile sig_atomic_t *launch_stage,
+/* Installs the fatal-signal handler: a crash's lines go to stderr (the app's
+ * log), then the signal's default action. launch_stage indexes stage_names. */
+void crash_init(const char *version, const volatile sig_atomic_t *launch_stage,
                 const char *const *stage_names, unsigned stage_count);
-/* The game, core and settings a report should name; resets crash_frames. */
+/* Lines naming the game, core and settings, one per line; resets crash_frames. */
 void crash_set_context(const char *format, ...) __attribute__((format(printf, 1, 2)));
-/* Rewrites session.lock with the current context. */
-void crash_session_update(void);
 /* Remember a core log line (kept: the last 16). */
 void crash_note_core_log(const char *line);
-/* Clean exit: no unclean-exit report on the next launch. */
-void crash_session_end(void);
+/* Says in the log when the previous run's log shows it was killed. */
+bool crash_check_previous(const char *previous_log);
 extern volatile unsigned long crash_frames;
 #endif

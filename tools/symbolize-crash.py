@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Annotate a Pocket Boy crash report with function names and source lines.
+"""Annotate the crash lines of a Pocket Boy log (q2-boy.log or q2-boy-previous.log)
+with function names and source lines.
 
-    python3 tools/symbolize-crash.py crash-1765000000.txt q2-boy-symbols/
+    python3 tools/symbolize-crash.py q2-boy-previous.log symbols/
 
 The symbols folder is the release's q2-boy-symbols.tar.gz, extracted: the
-unstripped q2-boy and core .so files of the same version as the report.
+unstripped q2-boy and core .so files of the same version as the log.
 Uses llvm-symbolizer (or addr2line) from PATH.
 """
 import re
