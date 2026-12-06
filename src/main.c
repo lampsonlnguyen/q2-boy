@@ -1642,6 +1642,42 @@ static void remember_launch(void) {
     store_library();
 }
 
+/* Memory, as q2-psxemu does it: MemAvailable checked before a game takes it, and the log says
+ * what Pocket Boy holds (VmRSS) and held at most (VmHWM) at launch, at each game and at exit. */
+static long meminfo_kb(const char *file, const char *key) {
+    FILE *f = fopen(file, "r");
+    char line[128];
+    long kb = -1;
+    size_t n = strlen(key);
+    while (f && fgets(line, sizeof line, f))
+        if (!strncmp(line, key, n) && line[n] == ':') { kb = strtol(line + n + 1, NULL, 10); break; }
+    if (f) fclose(f);
+    return kb;
+}
+static void log_memory(const char *when) {
+    fprintf(stderr, "Memory (%s): %ld KB available, Pocket Boy %ld KB (most %ld KB)\n", when,
+            meminfo_kb("/proc/meminfo", "MemAvailable"), meminfo_kb("/proc/self/status", "VmRSS"),
+            meminfo_kb("/proc/self/status", "VmHWM"));
+}
+
+/* Whether a game's ROM fits in what's free: the ROM twice (read, then the core's copy), the core
+ * and its buffers, gpSP's recompiler caches when it is on. Better not started than ended by the
+ * kernel (or Q2 Pod with it) part way in. Says why when not. */
+static bool enough_memory(const char *path, enum CartridgeSystem system) {
+    struct stat64 file;
+    long avail_kb = meminfo_kb("/proc/meminfo", "MemAvailable");
+    if (avail_kb < 0 || stat64(path, &file)) return true;
+    long need_kb = (long)(file.st_size * 2 / 1024) + 8 * 1024 +
+                   (system == SYSTEM_GBA && use_dynarec ? 11 * 1024 : 0);
+    if (avail_kb >= need_kb) return true;
+    char message[95];
+    snprintf(message, sizeof message, "Not enough memory: needs %ld MB, %ld MB free",
+             (need_kb + 1023) / 1024, avail_kb / 1024);
+    fprintf(stderr, "%s\n", message);
+    status(message);
+    return false;
+}
+
 static void close_rom(void);
 static void finish_rom(bool save);
 static bool load_rom(const char *path) {
@@ -1686,6 +1722,7 @@ static bool load_rom(const char *path) {
     /* One system at a time: the other systems' cores and cartridges go before this one starts. */
     close_other_cores(selected);
     slot_keep(system);
+    cover_release();   /* Cover Flow's covers: read again (from .cover-cache) on the way back */
     initialize_core(selected);
     fprintf(stderr, "Opening %s (%ld bytes), core=%s\n", name, (long)file.st_size, label);
     launch_stage = 1;
@@ -1697,6 +1734,7 @@ static bool load_rom(const char *path) {
         return false;
     }
     launch_stage = 2;
+    if (!smoke) log_memory(name);
     struct retro_system_av_info av = {0};
     core->get_system_av_info(&av);
     fps = av.timing.fps >= 45 && av.timing.fps <= 65 ? av.timing.fps : 59.7275;
@@ -1736,6 +1774,8 @@ static void launch_selected(void) {
     const Rom *rom = shelf_rom(shelf, shelf->selected);
     if (!join_path(path, rom_directory(rom), rom->name)) return;
     if (running && !strcmp(active_rom, path)) { set_screen(GAME); return; }
+    /* With a game running, its memory is about to come back: only checked from a fresh start. */
+    if (!running && !enough_memory(path, rom->system)) return;
     if (slot_ready(rom->system)) {
         /* The cartridge drops into its console, then the game loads. Input during it only skips
          * it: afterwards the keys start over, as after a resync, and the controller's state is
@@ -3804,6 +3844,9 @@ static void log_launch(void) {
         if (f) { performance_log = fgetc(f) == '1'; fclose(f); }
     }
     platform_set_diagnostics(performance_log);
+    /* If memory runs out, the kernel should end the game, never Q2 Pod (q2-psxemu does the same). */
+    FILE *oom = fopen("/proc/self/oom_score_adj", "w");
+    if (oom) { fputs("1000", oom); fclose(oom); }
     struct sigaction action = {.sa_handler = write_fatal};
     sigemptyset(&action.sa_mask);
     sigaction(SIGILL, &action, NULL);
@@ -3893,6 +3936,7 @@ int main(int argc, char **argv) {
         cover_set_dresser(slot_dress);
     }
     scan_roms();
+    log_memory("launch");
     last_activity = clock_ns();
     uint64_t next_frame = 0;
     while (!quitting) {
@@ -3965,6 +4009,7 @@ int main(int argc, char **argv) {
     itch_stop(&itch_job);
     close_rom();
     close_shared_cores();
+    log_memory("exit");
     platform_close();
     fprintf(stderr, "Exited cleanly\n");
     return 0;
