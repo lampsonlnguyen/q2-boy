@@ -57,6 +57,7 @@ SYSTEMS = {
         label=(280, 35, 360, 91),
         backdrop=222,                   # its greys are 185-206, the backdrop 235 and up
         scale=1.05, foot=302,
+        floor_band=0,                   # its light base is the console's own
     ),
     'fc': dict(                         # the Famicom, red and cream, its own cartridge kept: for
                                         # NES games from Japan (see slot.c)
@@ -82,6 +83,7 @@ SYSTEMS = {
         backdrop=226,                   # the grey shoulder buttons are nearly the backdrop's grey
         erode=2,                        # its edge is dithered with the backdrop's light
         scale=1.05, foot=312,           # lower, to clear the name above the cartridge
+        floor_band=0.025,
     ),
     'nes': dict(                        # the front-loading NES: its door opens, the cartridge goes in
         lifted=0,
@@ -111,6 +113,7 @@ SYSTEMS = {
         backdrop=226,                   # its grey is nearly the backdrop's
         erode=2,
         scale=1.0, foot=312,
+        floor_band=0.025,               # just the floor line under it: its own light body reaches the foot
     ),
     'gbc': dict(                        # the teal Game Boy Color
         lifted=0,
@@ -121,6 +124,7 @@ SYSTEMS = {
         label=(283, 44, 341, 90),
         screen=(282, 144, 350, 202),
         scale=1.0, foot=312,
+        floor_band=0.025,
     ),
 }
 
@@ -226,6 +230,23 @@ def cut(path, frame, cfg, blanks):
             xs.min() > 0 and xs.max() < W - 1 and ys.min() > 0
     cart_m = lab == next(k for k in order[1:] if over(k))
 
+    # The floor the render stands the console on: a grey band under its foot, nearly the backdrop's
+    # brightness and colourless, open to the backdrop. It isn't the console: it becomes shadow (a
+    # light slab on a dark theme reads as a sticker). Only near the foot, where it is, so a light
+    # grey part of a console up top (the GBA's shoulders) stays.
+    ys_c = np.where(console_m)[0]
+    if cfg.get('floor_band', 0.12) <= 0: ys_c = ys_c[:0]
+    foot_band = ys_c.max() - (ys_c.max() - ys_c.min()) * cfg.get('floor_band', 0.12) if len(ys_c) else H
+    ratio = lum / np.maximum(bg, 1)
+    chroma = src.max(2) - src.min(2)
+    candidate = console_m & (ratio >= cfg.get('floor_ratio', 0.7)) & (chroma < 16)
+    candidate[:int(foot_band) if len(ys_c) else H] = False
+    lab_f, _ = ndimage.label(candidate)
+    outside = ndimage.binary_dilation(~console_m) & candidate
+    touching = np.unique(lab_f[outside])
+    floor = np.isin(lab_f, touching[touching > 0])
+    console_m = console_m & ~floor
+
     # The console over a clear backdrop, its shadow a darkening.
     console_e = ndimage.binary_erosion(console_m, iterations=cfg.get('erode', 1))
     shadow = np.clip((bg - lum) / np.maximum(bg, 1), 0, 1) * 1.4
@@ -235,6 +256,15 @@ def cut(path, frame, cfg, blanks):
     plate = np.zeros((H, W, 4), np.float32)
     plate[console_e, :3] = src[console_e]
     plate[console_e, 3] = 255
+    # Its outline's outer pixel was drawn over the white backdrop: give it the colour just inside
+    # and half its cover, so the edge melts into any theme instead of glowing.
+    inner = ndimage.binary_erosion(console_e, iterations=1)
+    ring = console_e & ~inner
+    weight = ndimage.gaussian_filter(inner.astype(np.float32), 1.2)
+    for c in range(3):
+        near = ndimage.gaussian_filter(np.where(inner, src[..., c], 0), 1.2) / np.maximum(weight, 1e-3)
+        plate[..., c] = np.where(ring & (weight > 0.05), near, plate[..., c])
+    plate[ring, 3] = 190
     rest = ~console_e
     plate[rest, 3] = shadow[rest] * 255
 
