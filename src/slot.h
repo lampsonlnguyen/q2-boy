@@ -25,6 +25,9 @@ typedef struct {
  * app_dir's. */
 void slot_open(const char *app_dir, const char *data_dir, const SlotHost *host);
 bool slot_ready(enum CartridgeSystem system);
+/* A game of system is starting: let go of every other system's cartridge (its own, and the
+ * Famicom's or Super Famicom's for NES and SNES, stay for the way back to Cover Flow). */
+void slot_keep(enum CartridgeSystem system);
 /* Cover Flow's dresser (cover_set_dresser): a game of a system with a scene as its cartridge. */
 void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned width, unsigned height,
                 bool has_art, const char *name, uint32_t *out, unsigned *out_width, unsigned *out_height);

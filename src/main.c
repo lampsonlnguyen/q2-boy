@@ -336,6 +336,17 @@ static bool load_shared_core(SharedCore *module) {
     return true;
 }
 
+/* Unloads every shared core but keep (NULL: all). Only between games: the running one has been
+ * deinitialized by close_rom. */
+static void close_other_cores(const struct Core *keep) {
+    for (int i = 0; i < SHARED_CORES; ++i) {
+        SharedCore *module = &shared_cores[i];
+        if (!module->library || &module->api == keep) continue;
+        dlclose(module->library);
+        module->library = NULL;
+        fprintf(stderr, "%s unloaded\n", module->label);
+    }
+}
 static void close_shared_cores(void) {
     for (int i = 0; i < SHARED_CORES; ++i)
         if (shared_cores[i].library) dlclose(shared_cores[i].library);
@@ -1672,6 +1683,9 @@ static bool load_rom(const char *path) {
         info.size = file.st_size;
     }
     if (running) close_rom();
+    /* One system at a time: the other systems' cores and cartridges go before this one starts. */
+    close_other_cores(selected);
+    slot_keep(system);
     initialize_core(selected);
     fprintf(stderr, "Opening %s (%ld bytes), core=%s\n", name, (long)file.st_size, label);
     launch_stage = 1;

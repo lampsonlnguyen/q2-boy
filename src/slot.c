@@ -9,14 +9,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 /* One scene per system, and the Famicom's (fc) and Super Famicom's (sfc) for NES and SNES games
  * from Japan. */
 enum { SCENE_FC = SYSTEM_COUNT, SCENE_SFC, SCENE_COUNT };
 static const char *const names[SCENE_COUNT] = {"gb", "gbc", "gba", "nes", "snes", "fc", "sfc"};
 
+/* A scene's file is found at start and read only when a game of its system is shown: its
+ * cartridge (small) stays read; the console's pictures (480 KB each) only while an insert plays. */
 typedef struct {
-    bool ok;
+    bool found, ok, failed;           /* a file; its cartridge read; it could not be read */
+    char path[1024];
     uint32_t *plate, *cart;
     int cw, ch, lx, ly, lw, lh;
     int seat_x, seat_y, slot_y, hover_y, led_x, led_y, led_w, led_h;
@@ -60,68 +64,95 @@ static unsigned u16(Reader *r) {
     return v;
 }
 static unsigned u32(Reader *r) { unsigned lo = u16(r); return lo | u16(r) << 16; }
-static uint32_t *unpack(Reader *r, unsigned w, unsigned h) {
+/* A picture, or with out NULL only stepped over. Inflated straight into the picture and turned
+ * from RGBA bytes to ARGB words where it lies: no second buffer. */
+static bool unpack(Reader *r, unsigned w, unsigned h, uint32_t **out) {
     unsigned size = u32(r);
-    Uncompress fn = uncompress_fn();
-    if (!fn || r->at + size > r->n || !w || !h) return NULL;
-    unsigned long len = (unsigned long)w * h * 4;
-    unsigned char *raw = malloc(len);
-    uint32_t *out = malloc((size_t)w * h * 4);
-    unsigned long got = len;
-    if (!raw || !out || fn(raw, &got, r->d + r->at, size) != 0 || got != len) {
-        free(raw);
-        free(out);
-        return NULL;
+    if (r->at + size > r->n || !w || !h) return false;
+    if (out) {
+        Uncompress fn = uncompress_fn();
+        unsigned long len = (unsigned long)w * h * 4, got = len;
+        uint32_t *px = fn ? malloc(len) : NULL;
+        if (!px || fn((unsigned char *)px, &got, r->d + r->at, size) != 0 || got != len) {
+            free(px);
+            return false;
+        }
+        const unsigned char *b = (const unsigned char *)px;
+        for (size_t i = 0; i < (size_t)w * h; ++i, b += 4)
+            px[i] = (uint32_t)b[3] << 24 | b[0] << 16 | b[1] << 8 | b[2];
+        *out = px;
     }
     r->at += size;
-    for (size_t i = 0; i < (size_t)w * h; ++i) {
-        const unsigned char *p = raw + i * 4;
-        out[i] = (uint32_t)p[3] << 24 | p[0] << 16 | p[1] << 8 | p[2];
-    }
-    free(raw);
-    return out;
+    return true;
 }
 
-static bool load_scene(Scene *s, const char *path) {
-    FILE *f = fopen(path, "rb");
-    if (!f) return false;
+/* Reads the scene's cartridge and numbers (once), and with console its pictures too. */
+static bool load_scene(Scene *s, bool console) {
+    if (!s->found || s->failed) return false;
+    if (s->ok && (!console || s->plate)) return true;
+    FILE *f = fopen(s->path, "rb");
+    if (!f) { s->failed = true; return false; }
     fseek(f, 0, SEEK_END);
     long n = ftell(f);
     fseek(f, 0, SEEK_SET);
     unsigned char *d = n > 8 && n < 16 * 1024 * 1024 ? malloc(n) : NULL;
     bool ok = d && fread(d, 1, n, f) == (size_t)n;
     fclose(f);
+    bool first = !s->ok;
+    uint32_t *plate = NULL, *door = NULL, *cart = NULL, *rear = NULL;
     Reader r = {d, (size_t)n, 4};
     ok = ok && !memcmp(d, "Q2S2", 4) && u16(&r) == WIDTH && u16(&r) == HEIGHT &&
-         (s->plate = unpack(&r, WIDTH, HEIGHT));
+         unpack(&r, WIDTH, HEIGHT, console ? &plate : NULL);
+    int cw = ok ? (int)u16(&r) : 0, ch = ok ? (int)u16(&r) : 0;
+    ok = ok && unpack(&r, cw, ch, first ? &cart : NULL);
+    Scene t = *s;
     if (ok) {
-        s->cw = u16(&r), s->ch = u16(&r);
-        ok = (s->cart = unpack(&r, s->cw, s->ch)) != NULL;
-    }
-    if (ok) {
-        s->lx = u16(&r), s->ly = u16(&r), s->lw = u16(&r), s->lh = u16(&r);
-        s->seat_x = (int16_t)u16(&r), s->seat_y = (int16_t)u16(&r), s->slot_y = u16(&r), s->hover_y = u16(&r);
-        s->led_x = u16(&r), s->led_y = u16(&r), s->led_w = u16(&r), s->led_h = u16(&r);
-        /* Extras, by flag: 1, the screen's box. */
+        t.cw = cw, t.ch = ch;
+        t.lx = u16(&r), t.ly = u16(&r), t.lw = u16(&r), t.lh = u16(&r);
+        t.seat_x = (int16_t)u16(&r), t.seat_y = (int16_t)u16(&r), t.slot_y = u16(&r), t.hover_y = u16(&r);
+        t.led_x = u16(&r), t.led_y = u16(&r), t.led_w = u16(&r), t.led_h = u16(&r);
+        /* Extras, by flag: 1, the screen's box; 2, the console opened; 4, the cartridge's back; 8, a bay. */
         uint32_t extras = u32(&r);
-        if (extras & 1) s->scr_x = u16(&r), s->scr_y = u16(&r), s->scr_w = u16(&r), s->scr_h = u16(&r);
-        if ((extras & 2) && !(s->door = unpack(&r, WIDTH, HEIGHT))) ok = false;
-        if (ok && (extras & 4) && !(s->rear = unpack(&r, s->cw, s->ch))) ok = false;
-        if (ok && (extras & 8)) s->bay_x0 = u16(&r), s->bay_y0 = u16(&r), s->bay_x1 = u16(&r), s->bay_y1 = u16(&r);
-        ok = r.at <= r.n && s->lw && s->lh && s->lx + s->lw <= s->cw && s->ly + s->lh <= s->ch;
+        if (extras & 1) t.scr_x = u16(&r), t.scr_y = u16(&r), t.scr_w = u16(&r), t.scr_h = u16(&r);
+        if ((extras & 2) && !unpack(&r, WIDTH, HEIGHT, console ? &door : NULL)) ok = false;
+        if (ok && (extras & 4) && !unpack(&r, cw, ch, first ? &rear : NULL)) ok = false;
+        if (ok && (extras & 8)) t.bay_x0 = u16(&r), t.bay_y0 = u16(&r), t.bay_x1 = u16(&r), t.bay_y1 = u16(&r);
+        ok = ok && r.at <= r.n && t.lw && t.lh && t.lx + t.lw <= t.cw && t.ly + t.lh <= t.ch;
     }
     free(d);
     if (!ok) {
-        free(s->plate);
-        free(s->cart);
-        free(s->door);
-        free(s->rear);
-        memset(s, 0, sizeof *s);
+        free(plate); free(door); free(cart); free(rear);
+        if (first) s->failed = true;   /* a bad file: plain covers for its games */
+        fprintf(stderr, "slot: could not read %s\n", s->path);
         return false;
     }
-    s->ok = true;
-    fprintf(stderr, "slot: %s\n", path);
+    if (first) {
+        t.cart = cart, t.rear = rear, t.ok = true;
+        *s = t;
+        fprintf(stderr, "slot: %s\n", s->path);
+    }
+    if (console) s->plate = plate, s->door = door;
     return true;
+}
+
+/* The console's pictures, let go once an insert is over. */
+static void drop_console(Scene *s) {
+    free(s->plate);
+    free(s->door);
+    s->plate = s->door = NULL;
+}
+
+void slot_keep(enum CartridgeSystem system) {
+    int japan = system == SYSTEM_NES ? SCENE_FC : system == SYSTEM_SNES ? SCENE_SFC : -1;
+    for (int i = 0; i < SCENE_COUNT; ++i) {
+        Scene *s = &scenes[i];
+        if (i == (int)system || i == japan || !s->ok) continue;
+        drop_console(s);
+        free(s->cart);
+        free(s->rear);
+        s->cart = s->rear = NULL;
+        s->ok = false;   /* read again if one of its games is shown */
+    }
 }
 
 void slot_open(const char *app_dir, const char *data_dir, const SlotHost *h) {
@@ -129,11 +160,11 @@ void slot_open(const char *app_dir, const char *data_dir, const SlotHost *h) {
     if (getenv("Q2BOY_PLAINCOVERS")) return;
     for (int sys = 0; sys < SCENE_COUNT; ++sys) {
         const char *dirs[] = {data_dir, app_dir};
-        for (int i = 0; i < 2 && !scenes[sys].ok; ++i) {
-            char path[1024];
-            if (!dirs[i] || snprintf(path, sizeof path, "%s/slot-%s.q2s", dirs[i], names[sys]) >= (int)sizeof path)
+        for (int i = 0; i < 2 && !scenes[sys].found; ++i) {
+            Scene *s = &scenes[sys];
+            if (!dirs[i] || snprintf(s->path, sizeof s->path, "%s/slot-%s.q2s", dirs[i], names[sys]) >= (int)sizeof s->path)
                 continue;
-            load_scene(&scenes[sys], path);
+            s->found = access(s->path, R_OK) == 0;
         }
     }
 }
@@ -152,15 +183,23 @@ static bool from_japan(const char *name) {
 
 /* The scene a game goes into: the Famicom (Super Famicom) for a Japanese NES (SNES) game when
  * there is one, and for any of them when the NES (SNES) has none; else its system's. */
-static const Scene *scene_for(enum CartridgeSystem system, const char *name) {
+static bool usable(const Scene *s) { return s->found && !s->failed; }
+static Scene *pick_scene(enum CartridgeSystem system, const char *name) {
     if (system >= SYSTEM_COUNT) return NULL;
     int japan = system == SYSTEM_NES ? SCENE_FC : system == SYSTEM_SNES ? SCENE_SFC : -1;
-    if (japan >= 0 && scenes[japan].ok && (!scenes[system].ok || (name && from_japan(name))))
+    if (japan >= 0 && usable(&scenes[japan]) && (!usable(&scenes[system]) || (name && from_japan(name))))
         return &scenes[japan];
-    return scenes[system].ok ? &scenes[system] : NULL;
+    return usable(&scenes[system]) ? &scenes[system] : NULL;
+}
+/* The scene a game goes into, its cartridge read; a scene that can't be read gives way to the
+ * next choice (or none). */
+static Scene *scene_for(enum CartridgeSystem system, const char *name) {
+    Scene *s;
+    while ((s = pick_scene(system, name)) && !load_scene(s, false)) {}
+    return s;
 }
 
-bool slot_ready(enum CartridgeSystem system) { return scene_for(system, NULL) != NULL; }
+bool slot_ready(enum CartridgeSystem system) { return pick_scene(system, NULL) != NULL; }
 
 /* ---- pictures ------------------------------------------------------------------------------- */
 /* A picture sampled bilinearly at (u, v) in its own pixels; alpha in the top byte. */
@@ -400,8 +439,8 @@ static float lerpf(float a, float b, float t) { return a + (b - a) * t; }
 
 void slot_play(enum CartridgeSystem system, const char *directory, const char *fallback, const char *name,
                bool from_cover) {
-    const Scene *s = scene_for(system, name);
-    if (!s) return;
+    Scene *s = scene_for(system, name);
+    if (!s || !load_scene(s, true)) return;
     uint32_t *canvas = platform_canvas();
     char title[256];
     stem_of(name, title, sizeof title);
@@ -414,12 +453,13 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     uint32_t *opened = s->door ? malloc((size_t)WIDTH * HEIGHT * 4) : NULL;
     if (!label || !before || !stage || (s->door && !opened)) {
         free(label); free(before); free(stage); free(opened);
+        drop_console(s);
         return;
     }
     make_label(label, s->lw, s->lh, art, aw, ah, has_art, title);
     uint32_t *cart = make_cart(s, label);
     free(label);
-    if (!cart) { free(before); free(stage); free(opened); return; }
+    if (!cart) { free(before); free(stage); free(opened); drop_console(s); return; }
     /* A handheld's screen shows the game once the cartridge is in. */
     uint32_t *screen = s->scr_w && s->scr_h ? malloc((size_t)s->scr_w * s->scr_h * 4) : NULL;
     if (screen) make_label(screen, s->scr_w, s->scr_h, art, aw, ah, has_art, title);
@@ -434,6 +474,7 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
         if (a) stage[i] = 0xff000000u | mix(stage[i], s->plate[i], a + (a >> 7));
         if (opened && (a = s->door[i] >> 24)) opened[i] = 0xff000000u | mix(opened[i], s->door[i], a + (a >> 7));
     }
+    drop_console(s);   /* in stage (and opened) now */
 
     /* Where the cartridge starts: Cover Flow's middle one, at its size, or above the screen. */
     int cov_x = s->seat_x, cov_y = -s->ch, cov_w = s->cw, cov_h = s->ch;
