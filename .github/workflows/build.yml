@@ -59,7 +59,7 @@ jobs:
           SYSROOT="$RUNNER_TEMP/sysroot" CXX_HEADERS="$RUNNER_TEMP/cxx" bash tools/ci-build.sh
       - name: Host audio and view protocol test
         run: |
-          cc -D_GNU_SOURCE -DQ2_RUNTIME_DIR='"."' -std=gnu11 -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -Ideps/gpsp/libretro/libretro-common/include tests/audio-view.c src/library_paths.c -o /tmp/audio-view
+          cc -D_GNU_SOURCE -DQ2_RUNTIME_DIR='"."' -std=gnu11 -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -Ideps/gpsp/libretro/libretro-common/include tests/audio-view.c src/library_paths.c src/q2_lang.c -o /tmp/audio-view
           (cd "$(mktemp -d)" && /tmp/audio-view)
       - name: Test every console under QEMU
         run: |
