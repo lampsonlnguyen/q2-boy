@@ -1,0 +1,217 @@
+# Deutsch
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  Deckkraft %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Action
+Adventure	Adventure	Abenteuer
+All	All	Alle
+Apply	Apply	Anwenden
+Assign action	Assign action	Aktion zuweisen
+Audio	Audio	Ton
+Back	Back	Zurück
+Back to emulator menu	Back to emulator menu	Zurück
+Browse	Browse	Blättern
+Cancel	Cancel	Abbrechen
+Centre	Centre	Mitte
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	itch.io wird geprüft... (%d)
+Checking itch.io...	Checking itch.io...	itch.io wird geprüft...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Wähle die Funktion der Taste
+Choose next overlay	Choose next overlay	Nächste Taste
+Choose source console	Choose source console	Konsole wählen
+Choose the console to update.	Choose the console to update.	Konsole wählen
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Wähle die Tasten im Spiel
+Clear	Clear	Leeren
+Clear filters	Clear filters	Leeren
+Close this game before deleting it	Close this game before deleting it	Schließe zuerst dieses Spiel
+Confirm deletion	Confirm deletion	ROM löschen?
+Console: %s	Console: %s	Konsole: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Bibliothek: Cover Flow
+Consoles: List view	Consoles: List view	Bibliothek: Liste
+Continue to confirmation	Continue to confirmation	Weiter
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Spiele kopieren nach: .emuhub/ROMs/
+Copy control layout	Copy control layout	Steuerung kopieren
+Copy shared controls to %s.	Copy shared controls to %s.	Steuerung kopieren: %s
+Could not delete the ROM	Could not delete the ROM	Löschen fehlgeschlagen
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Ton nicht verfügbar
+Could not load slot %02d	Could not load slot %02d	Nicht geladen: Platz %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Ton nicht verfügbar
+Could not open game audio	Could not open game audio	Ton nicht verfügbar
+Could not open this ROM	Could not open this ROM	Spiel lässt sich nicht öffnen
+Could not preserve the current game	Could not preserve the current game	Nicht gespeichert
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Keine Verbindung. WLAN prüfen
+Could not read the itch.io catalog	Could not read the itch.io catalog	Etwas ging schief. Erneut versuchen
+Could not read the staged download	Could not read the staged download	Download fehlgeschlagen
+Could not request Q2 audio	Could not request Q2 audio	Ton nicht verfügbar
+Could not restore game audio on the card	Could not restore game audio on the card	Ton nicht verfügbar
+Could not save Favorites	Could not save Favorites	Nicht gespeichert
+Could not save app settings	Could not save app settings	Nicht gespeichert
+Could not save control layout	Could not save control layout	Nicht gespeichert
+Could not save slot %02d	Could not save slot %02d	Nicht gespeichert: Platz %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Karte nicht beschreibbar
+Could not set force-close shortcut	Could not set force-close shortcut	Nicht gespeichert
+Could not start the itch.io helper	Could not start the itch.io helper	Etwas ging schief. Erneut versuchen
+Could not write in-game save	Could not write in-game save	Nicht gespeichert
+Could not write to the SD card	Could not write to the SD card	Karte nicht beschreibbar
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Etwas ging schief. Erneut versuchen
+Cover added to your existing ROM	Cover added to your existing ROM	Zur Bibliothek hinzugefügt
+Crop to fill	Crop to fill	Zuschneiden
+Default controls restored	Default controls restored	Steuerung zurückgesetzt
+Delete ROM	Delete ROM	ROM löschen
+Delete ROM and save data	Delete ROM and save data	ROM löschen + Spielstände
+Delete ROM only	Delete ROM only	ROM löschen
+Delete ROM?	Delete ROM?	ROM löschen?
+Display and controls	Display and controls	Anzeige und Steuerung
+Done	Done	Fertig
+Down	Down	Runter
+Download ROM	Download ROM	Laden
+Download incomplete or too large	Download incomplete or too large	Download fehlgeschlagen
+Downloading ROM and cover...	Downloading ROM and cover...	Wird heruntergeladen...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Taste ziehen oder Option wählen
+Empty slot	Empty slot	Leerer Platz
+Emulator Menu	Emulator Menu	Menü
+Enter a title or creator	Enter a title or creator	Titel oder Entwickler
+Erase	Erase	Löschen
+Exit	Exit	Beenden
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	App schließen und neu öffnen
+Exit to Q2-Pod	Exit to Q2-Pod	Zurück zu Q2 Pod
+Fade +	Fade +	Deckkr. +
+Fade -	Fade -	Deckkr. -
+Fast-forward: Off	Fast-forward: Off	Vorspulen: Aus
+Fast-forward: On	Fast-forward: On	Vorspulen: Ein
+Favorites	Favorites	Favoriten
+File exceeds its size limit	File exceeds its size limit	Datei zu groß für den Q2
+Filter: Nearest	Filter: Nearest	Filter: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filter: Scharf
+Filters	Filters	Filter
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Beenden erzwingen: Zurück + Mitte halten
+Force close: Off	Force close: Off	Beenden erzwingen: Aus
+Free	Free	Kostenlos
+Game audio	Game audio	Spielton
+Game audio (on)	Game audio (on)	Spielton (Ein)
+Game audio is selected	Game audio is selected	Spielton
+Game volume +	Game volume +	Spielton +
+Game volume -	Game volume -	Spielton -
+Game volume: %d%%	Game volume: %d%%	Spielton: %d%%
+Genre: %s	Genre: %s	Genre: %s
+Get Games	Get Games	Spiele holen
+Installed	Installed	Installiert
+Integer Scale	Integer Scale	Ganzzahlig
+Last played	Last played	Zuletzt gespielt
+Launch: Resume latest save state	Launch: Resume latest save state	Letzten Stand fortsetzen
+Launch: Start normally	Launch: Start normally	Normal starten
+Left	Left	Links
+Library options	Library options	Bibliothek
+Library settings and games	Library settings and games	Einstellungen
+Load	Load	Stand laden
+Load slot %02d?	Load slot %02d?	Stand laden: %02d?
+Load state	Load state	Stand laden
+Loaded slot %02d	Loaded slot %02d	Geladen: Platz %02d
+Loading...	Loading...	Wird geladen...
+Menu	Menu	Menü
+Move, resize, or fade buttons	Move, resize, or fade buttons	Tasten verschieben
+Newest	Newest	Neueste
+Next	Next	Weiter
+Next page	Next page	Weiter
+Next slot	Next slot	Platz +
+No favorites yet	No favorites yet	Noch keine Favoriten
+No recently played games	No recently played games	Keine kürzlich gespielten
+No supported ROM in the free files	No supported ROM in the free files	Keine passenden Spiele
+Not enough memory to add Favorite	Not enough memory to add Favorite	Zu wenig Speicher
+Not enough memory to load Favorites	Not enough memory to load Favorites	Zu wenig Speicher
+Not enough memory to load play history	Not enough memory to load play history	Zu wenig Speicher
+Not enough memory to record play history	Not enough memory to record play history	Zu wenig Speicher
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Zu wenig Speicher
+Not enough memory to save play history	Not enough memory to save play history	Zu wenig Speicher
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Zu wenig Speicher: %ld MB / %ld MB
+Off	Off	Aus
+On	On	Ein
+Open itch.io on your phone	Open itch.io on your phone	Öffne itch.io am Handy
+Open the itch.io page for this download	Open the itch.io page for this download	Öffne itch.io am Handy
+Original aspect	Original aspect	Originalgröße
+Overwrite	Overwrite	Überschreiben
+Overwrite slot %02d?	Overwrite slot %02d?	Überschreiben: Platz %02d?
+Paid	Paid	Kostenpflichtig
+Physical buttons	Physical buttons	Tasten
+Picture: %s	Picture: %s	Bild: %s
+Platformer	Platformer	Plattformer
+Play	Play	Spielen
+Play/Pause	Play/Pause	Wiedergabe/Pause
+Popular	Popular	Beliebt
+Previous	Previous	Vorherige
+Previous game restarted after ROM error	Previous game restarted after ROM error	Spiel lässt sich nicht öffnen
+Previous page	Previous page	Vorherige
+Previous slot	Previous slot	Platz -
+Price: %s	Price: %s	Preis: %s
+Puzzle	Puzzle	Rätsel
+Q2 Now Playing	Q2 Now Playing	Aktuelle Wiedergabe
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Ton nicht verfügbar
+Q2 audio request timed out	Q2 audio request timed out	Ton nicht verfügbar
+Q2 music	Q2 music	Q2-Musik
+Q2 music (on)	Q2 music (on)	Q2-Musik (Ein)
+Q2 music is selected	Q2 music is selected	Q2-Musik
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Zur Bibliothek hinzugefügt
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Schon in deiner Bibliothek
+ROM and cover added to your library	ROM and cover added to your library	Zur Bibliothek hinzugefügt
+ROM and save data deleted	ROM and save data deleted	ROM gelöscht
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM gelöscht
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM gelöscht
+ROM library	ROM library	Bibliothek
+Recent	Recent	Zuletzt gespielt
+Refresh ROMs and covers	Refresh ROMs and covers	Bibliothek aktualisieren
+Reset controls	Reset controls	Steuerung zurücksetzen
+Resume	Resume	Fortsetzen
+Retry	Retry	Erneut versuchen
+Return	Return	Zurück
+Right	Right	Rechts
+Save	Save	Speichern
+Save data will be kept.	Save data will be kept.	Spielstände bleiben erhalten
+Save state	Save state	Stand speichern
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Nicht geladen
+Save states	Save states	Spielstände
+Saved	Saved	Gespeichert
+Saved to slot %02d	Saved to slot %02d	Gespeichert: Platz %02d
+Scan with your phone	Scan with your phone	Mit dem Handy scannen
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Rad und Mitte nutzen oder tippen
+Search	Search	Suche
+Search games	Search games	Suche
+Select	Select	Wählen
+Shared controls copied	Shared controls copied	Steuerung kopieren
+Shooter	Shooter	Shooter
+Simulation	Simulation	Simulation
+Size +	Size +	Größe +
+Size -	Size -	Größe -
+Slot %02d of %d	Slot %02d of %d	Platz %02d / %d
+Sort by: %s	Sort by: %s	Sortieren: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Leerz.
+Speed: %dx	Speed: %dx	Tempo: %dx
+Strategy	Strategy	Strategie
+Stretch to fill	Stretch to fill	Strecken
+Swipe down to browse your games.	Swipe down to browse your games.	Nach unten wischen für deine Spiele
+Switching output...	Switching output...	Wird gewechselt...
+System	System	System
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Tippe auf das Herz eines Spiels
+Tap an option to cycle through choices	Tap an option to cycle through choices	Option antippen zum Ändern
+This ROM is already in your library	This ROM is already in your library	Schon in deiner Bibliothek
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Spielstände werden auch gelöscht
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Datei zu groß für den Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Datei zu groß für den Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Der Spielstand wird ersetzt
+This slot is empty	This slot is empty	Leerer Platz
+Title (A-Z)	Title (A-Z)	Titel (A-Z)
+Title or creator	Title or creator	Titel oder Entwickler
+Top Rated	Top Rated	Bestbewertet
+Touch button	Touch button	Touch-Tasten
+Touch buttons	Touch buttons	Touch-Tasten
+Unassigned	Unassigned	Nicht belegt
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Nicht gespeichertes geht verloren
+Up	Up	Hoch
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Rad und Mitte nutzen oder tippen
+View / support on itch.io	View / support on itch.io	Auf itch.io ansehen
+View on itch.io	View on itch.io	Auf itch.io ansehen
+Wait for the current download to finish	Wait for the current download to finish	Warte auf das Ende des Downloads
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Wird gewechselt...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Spielstände auch löschen
+[x] Also delete save data	[x] Also delete save data	[x] Spielstände auch löschen
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io ist ausgelastet. Später versuchen
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io ist ausgelastet. Später versuchen

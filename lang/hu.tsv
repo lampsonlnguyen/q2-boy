@@ -1,0 +1,217 @@
+# Magyar
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  átlátszatlanság %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Akció
+Adventure	Adventure	Kaland
+All	All	Mind
+Apply	Apply	Alkalmaz
+Assign action	Assign action	Művelet megadása
+Audio	Audio	Hang
+Back	Back	Vissza
+Back to emulator menu	Back to emulator menu	Vissza
+Browse	Browse	Böngész
+Cancel	Cancel	Mégse
+Centre	Centre	Közép
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Az itch.io lekérése... (%d)
+Checking itch.io...	Checking itch.io...	Az itch.io lekérése...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Válassza ki a gomb műveletét
+Choose next overlay	Choose next overlay	Következő gomb
+Choose source console	Choose source console	Válasszon konzolt
+Choose the console to update.	Choose the console to update.	Válasszon konzolt
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Válassza ki a játék gombjait
+Clear	Clear	Törlés
+Clear filters	Clear filters	Törlés
+Close this game before deleting it	Close this game before deleting it	Előbb zárja be a játékot
+Confirm deletion	Confirm deletion	ROM törlése?
+Console: %s	Console: %s	Konzol: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Könyvtár: Cover Flow
+Consoles: List view	Consoles: List view	Könyvtár: Lista
+Continue to confirmation	Continue to confirmation	Folytatás
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Másolja a játékokat ide: .emuhub/ROMs/
+Copy control layout	Copy control layout	Vezérlés másolása
+Copy shared controls to %s.	Copy shared controls to %s.	Vezérlés másolása: %s
+Could not delete the ROM	Could not delete the ROM	Nem sikerült törölni
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	A hang nem érhető el
+Could not load slot %02d	Could not load slot %02d	Nem sikerült betölteni: hely %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	A hang nem érhető el
+Could not open game audio	Could not open game audio	A hang nem érhető el
+Could not open this ROM	Could not open this ROM	A játék nem nyitható meg
+Could not preserve the current game	Could not preserve the current game	Nem sikerült menteni
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Nincs kapcsolat. Nézze meg a Wi-Fit
+Could not read the itch.io catalog	Could not read the itch.io catalog	Hiba történt. Próbálja újra
+Could not read the staged download	Could not read the staged download	A letöltés nem sikerült
+Could not request Q2 audio	Could not request Q2 audio	A hang nem érhető el
+Could not restore game audio on the card	Could not restore game audio on the card	A hang nem érhető el
+Could not save Favorites	Could not save Favorites	Nem sikerült menteni
+Could not save app settings	Could not save app settings	Nem sikerült menteni
+Could not save control layout	Could not save control layout	Nem sikerült menteni
+Could not save slot %02d	Could not save slot %02d	Nem sikerült menteni: hely %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Nem lehet a kártyára írni
+Could not set force-close shortcut	Could not set force-close shortcut	Nem sikerült menteni
+Could not start the itch.io helper	Could not start the itch.io helper	Hiba történt. Próbálja újra
+Could not write in-game save	Could not write in-game save	Nem sikerült menteni
+Could not write to the SD card	Could not write to the SD card	Nem lehet a kártyára írni
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Hiba történt. Próbálja újra
+Cover added to your existing ROM	Cover added to your existing ROM	Hozzáadva a könyvtárhoz
+Crop to fill	Crop to fill	Vágás kitöltésre
+Default controls restored	Default controls restored	Vezérlés visszaállítva
+Delete ROM	Delete ROM	ROM törlése
+Delete ROM and save data	Delete ROM and save data	ROM törlése + mentett állások
+Delete ROM only	Delete ROM only	ROM törlése
+Delete ROM?	Delete ROM?	ROM törlése?
+Display and controls	Display and controls	Kijelző és vezérlés
+Done	Done	Kész
+Down	Down	Le
+Download ROM	Download ROM	Letöltés
+Download incomplete or too large	Download incomplete or too large	A letöltés nem sikerült
+Downloading ROM and cover...	Downloading ROM and cover...	Letöltés folyamatban...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Húzzon egy gombot vagy válasszon
+Empty slot	Empty slot	Üres hely
+Emulator Menu	Emulator Menu	Menü
+Enter a title or creator	Enter a title or creator	Cím vagy készítő
+Erase	Erase	Töröl
+Exit	Exit	Kilépés
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Zárja be és nyissa meg újra
+Exit to Q2-Pod	Exit to Q2-Pod	Kilépés a Q2 Podba
+Fade +	Fade +	Fedés +
+Fade -	Fade -	Fedés -
+Fast-forward: Off	Fast-forward: Off	Gyorsítás: Ki
+Fast-forward: On	Fast-forward: On	Gyorsítás: Be
+Favorites	Favorites	Kedvencek
+File exceeds its size limit	File exceeds its size limit	A fájl túl nagy a Q2-nek
+Filter: Nearest	Filter: Nearest	Szűrő: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Szűrő: Éles
+Filters	Filters	Szűrők
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Kényszerített bezárás: Vissza + Közép nyomva
+Force close: Off	Force close: Off	Kényszerített bezárás: Ki
+Free	Free	Ingyenes
+Game audio	Game audio	Játék hangja
+Game audio (on)	Game audio (on)	Játék hangja (be)
+Game audio is selected	Game audio is selected	Játék hangja
+Game volume +	Game volume +	Játék hangja +
+Game volume -	Game volume -	Játék hangja -
+Game volume: %d%%	Game volume: %d%%	Játék hangja: %d%%
+Genre: %s	Genre: %s	Műfaj: %s
+Get Games	Get Games	Játékok letöltése
+Installed	Installed	Telepítve
+Integer Scale	Integer Scale	Egész arány
+Last played	Last played	Nemrég játszott
+Launch: Resume latest save state	Launch: Resume latest save state	Utolsó mentés folytatása
+Launch: Start normally	Launch: Start normally	Normál indítás
+Left	Left	Bal
+Library options	Library options	Könyvtár
+Library settings and games	Library settings and games	Beállítások
+Load	Load	Állás betöltése
+Load slot %02d?	Load slot %02d?	Állás betöltése: %02d?
+Load state	Load state	Állás betöltése
+Loaded slot %02d	Loaded slot %02d	Betöltve: hely %02d
+Loading...	Loading...	Betöltés...
+Menu	Menu	Menü
+Move, resize, or fade buttons	Move, resize, or fade buttons	Gombok mozgatása
+Newest	Newest	Legújabb
+Next	Next	Következő
+Next page	Next page	Következő
+Next slot	Next slot	Hely +
+No favorites yet	No favorites yet	Még nincs kedvenc
+No recently played games	No recently played games	Nincs friss játék
+No supported ROM in the free files	No supported ROM in the free files	Nincs ilyen játék
+Not enough memory to add Favorite	Not enough memory to add Favorite	Kevés a memória
+Not enough memory to load Favorites	Not enough memory to load Favorites	Kevés a memória
+Not enough memory to load play history	Not enough memory to load play history	Kevés a memória
+Not enough memory to record play history	Not enough memory to record play history	Kevés a memória
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Kevés a memória
+Not enough memory to save play history	Not enough memory to save play history	Kevés a memória
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Kevés a memória: %ld MB / %ld MB
+Off	Off	Ki
+On	On	Be
+Open itch.io on your phone	Open itch.io on your phone	Nyissa meg az itch.io-t telefonon
+Open the itch.io page for this download	Open the itch.io page for this download	Nyissa meg az itch.io-t telefonon
+Original aspect	Original aspect	Eredeti méret
+Overwrite	Overwrite	Felülírás
+Overwrite slot %02d?	Overwrite slot %02d?	Felülírás: hely %02d?
+Paid	Paid	Fizetős
+Physical buttons	Physical buttons	Gombok
+Picture: %s	Picture: %s	Kép: %s
+Platformer	Platformer	Platformer
+Play	Play	Játék
+Play/Pause	Play/Pause	Lejátszás/Szünet
+Popular	Popular	Népszerű
+Previous	Previous	Előző
+Previous game restarted after ROM error	Previous game restarted after ROM error	A játék nem nyitható meg
+Previous page	Previous page	Előző
+Previous slot	Previous slot	Hely -
+Price: %s	Price: %s	Ár: %s
+Puzzle	Puzzle	Logikai
+Q2 Now Playing	Q2 Now Playing	Most szól
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	A hang nem érhető el
+Q2 audio request timed out	Q2 audio request timed out	A hang nem érhető el
+Q2 music	Q2 music	Q2 zene
+Q2 music (on)	Q2 music (on)	Q2 zene (be)
+Q2 music is selected	Q2 music is selected	Q2 zene
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Hozzáadva a könyvtárhoz
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Már a könyvtárban van
+ROM and cover added to your library	ROM and cover added to your library	Hozzáadva a könyvtárhoz
+ROM and save data deleted	ROM and save data deleted	ROM törölve
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM törölve
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM törölve
+ROM library	ROM library	Könyvtár
+Recent	Recent	Nemrég játszott
+Refresh ROMs and covers	Refresh ROMs and covers	Könyvtár frissítése
+Reset controls	Reset controls	Vezérlés visszaállítása
+Resume	Resume	Folytatás
+Retry	Retry	Újra
+Return	Return	Vissza
+Right	Right	Jobb
+Save	Save	Mentés
+Save data will be kept.	Save data will be kept.	A mentések megmaradnak
+Save state	Save state	Állás mentése
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Nem sikerült betölteni
+Save states	Save states	Mentett állások
+Saved	Saved	Mentve
+Saved to slot %02d	Saved to slot %02d	Mentve: hely %02d
+Scan with your phone	Scan with your phone	Olvassa be a telefonjával
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Használja a kereket és a Középet
+Search	Search	Keresés
+Search games	Search games	Keresés
+Select	Select	Választ
+Shared controls copied	Shared controls copied	Vezérlés másolása
+Shooter	Shooter	Lövöldözős
+Simulation	Simulation	Szimuláció
+Size +	Size +	Méret +
+Size -	Size -	Méret -
+Slot %02d of %d	Slot %02d of %d	Hely %02d / %d
+Sort by: %s	Sort by: %s	Rendezés: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Szóköz
+Speed: %dx	Speed: %dx	Sebesség: %dx
+Strategy	Strategy	Stratégia
+Stretch to fill	Stretch to fill	Nyújtás kitöltésre
+Swipe down to browse your games.	Swipe down to browse your games.	Húzza le a játékokhoz
+Switching output...	Switching output...	Váltás...
+System	System	Rendszer
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Koppintson a játék szívére
+Tap an option to cycle through choices	Tap an option to cycle through choices	Koppintson a módosításhoz
+This ROM is already in your library	This ROM is already in your library	Már a könyvtárban van
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	A mentések is törlődnek
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	A fájl túl nagy a Q2-nek
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	A fájl túl nagy a Q2-nek
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	A mentett állás lecserélődik
+This slot is empty	This slot is empty	Üres hely
+Title (A-Z)	Title (A-Z)	Cím (A-Z)
+Title or creator	Title or creator	Cím vagy készítő
+Top Rated	Top Rated	Legjobbra értékelt
+Touch button	Touch button	Érintőgombok
+Touch buttons	Touch buttons	Érintőgombok
+Unassigned	Unassigned	Nincs megadva
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	A nem mentett haladás elvész
+Up	Up	Fel
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Használja a kereket és a Középet
+View / support on itch.io	View / support on itch.io	Megnyitás: itch.io
+View on itch.io	View on itch.io	Megnyitás: itch.io
+Wait for the current download to finish	Wait for the current download to finish	Várja meg a letöltés végét
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Váltás...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Mentések törlése is
+[x] Also delete save data	[x] Also delete save data	[x] Mentések törlése is
+itch.io is busy. Try again later	itch.io is busy. Try again later	Az itch.io foglalt. Próbálja később
+itch.io timed out. Try again	itch.io timed out. Try again	Az itch.io foglalt. Próbálja később

@@ -27,6 +27,10 @@ cp -a package/Copy-to-SD/. dist/
 sh src/build.sh dist/.boy/q2-boy
 # Each console's cartridge-insert scene (tools/make-slot-scene.py), beside the player.
 cp art/slot-*.q2s dist/.boy/
+# The languages Q2 Pod can be set to (tools/langpack.py).
+python3 tools/langpack.py check
+mkdir -p dist/.boy/lang
+cp lang/*.q2l dist/.boy/lang/
 sh src/build-gambatte.sh dist/.boy/gambatte_libretro.so
 sh src/build-home-cores.sh dist/.boy
 sh src/build-itch.sh dist/.boy/q2-boy-itch

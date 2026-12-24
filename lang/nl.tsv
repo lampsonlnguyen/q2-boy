@@ -1,0 +1,217 @@
+# Nederlands
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  dekking %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Actie
+Adventure	Adventure	Avontuur
+All	All	Alles
+Apply	Apply	Toepassen
+Assign action	Assign action	Actie toewijzen
+Audio	Audio	Geluid
+Back	Back	Terug
+Back to emulator menu	Back to emulator menu	Terug
+Browse	Browse	Bladeren
+Cancel	Cancel	Annuleren
+Centre	Centre	Midden
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	itch.io controleren... (%d)
+Checking itch.io...	Checking itch.io...	itch.io controleren...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Kies wat de knop doet
+Choose next overlay	Choose next overlay	Volgende knop
+Choose source console	Choose source console	Kies een console
+Choose the console to update.	Choose the console to update.	Kies een console
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Kies de knoppen in het spel
+Clear	Clear	Leegmaken
+Clear filters	Clear filters	Leegmaken
+Close this game before deleting it	Close this game before deleting it	Sluit eerst deze game
+Confirm deletion	Confirm deletion	ROM verwijderen?
+Console: %s	Console: %s	Console: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Bibliotheek: Cover Flow
+Consoles: List view	Consoles: List view	Bibliotheek: Lijst
+Continue to confirmation	Continue to confirmation	Doorgaan
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Kopieer games naar: .emuhub/ROMs/
+Copy control layout	Copy control layout	Bediening kopiëren
+Copy shared controls to %s.	Copy shared controls to %s.	Bediening kopiëren: %s
+Could not delete the ROM	Could not delete the ROM	Verwijderen mislukt
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Geluid niet beschikbaar
+Could not load slot %02d	Could not load slot %02d	Laden mislukt: plek %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Geluid niet beschikbaar
+Could not open game audio	Could not open game audio	Geluid niet beschikbaar
+Could not open this ROM	Could not open this ROM	Kan deze game niet openen
+Could not preserve the current game	Could not preserve the current game	Opslaan mislukt
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Geen verbinding. Controleer wifi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Er ging iets mis. Probeer opnieuw
+Could not read the staged download	Could not read the staged download	Download mislukt
+Could not request Q2 audio	Could not request Q2 audio	Geluid niet beschikbaar
+Could not restore game audio on the card	Could not restore game audio on the card	Geluid niet beschikbaar
+Could not save Favorites	Could not save Favorites	Opslaan mislukt
+Could not save app settings	Could not save app settings	Opslaan mislukt
+Could not save control layout	Could not save control layout	Opslaan mislukt
+Could not save slot %02d	Could not save slot %02d	Opslaan mislukt: plek %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Kan niet naar de kaart schrijven
+Could not set force-close shortcut	Could not set force-close shortcut	Opslaan mislukt
+Could not start the itch.io helper	Could not start the itch.io helper	Er ging iets mis. Probeer opnieuw
+Could not write in-game save	Could not write in-game save	Opslaan mislukt
+Could not write to the SD card	Could not write to the SD card	Kan niet naar de kaart schrijven
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Er ging iets mis. Probeer opnieuw
+Cover added to your existing ROM	Cover added to your existing ROM	Toegevoegd aan je bibliotheek
+Crop to fill	Crop to fill	Bijsnijden
+Default controls restored	Default controls restored	Bediening hersteld
+Delete ROM	Delete ROM	ROM verwijderen
+Delete ROM and save data	Delete ROM and save data	ROM verwijderen + opgeslagen standen
+Delete ROM only	Delete ROM only	ROM verwijderen
+Delete ROM?	Delete ROM?	ROM verwijderen?
+Display and controls	Display and controls	Scherm en bediening
+Done	Done	Klaar
+Down	Down	Omlaag
+Download ROM	Download ROM	Downloaden
+Download incomplete or too large	Download incomplete or too large	Download mislukt
+Downloading ROM and cover...	Downloading ROM and cover...	Downloaden...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Sleep een knop of kies een optie
+Empty slot	Empty slot	Lege plek
+Emulator Menu	Emulator Menu	Menu
+Enter a title or creator	Enter a title or creator	Titel of maker
+Erase	Erase	Wissen
+Exit	Exit	Stoppen
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Sluit de app en open hem opnieuw
+Exit to Q2-Pod	Exit to Q2-Pod	Terug naar Q2 Pod
+Fade +	Fade +	Dekking +
+Fade -	Fade -	Dekking -
+Fast-forward: Off	Fast-forward: Off	Vooruitspoelen: Uit
+Fast-forward: On	Fast-forward: On	Vooruitspoelen: Aan
+Favorites	Favorites	Favorieten
+File exceeds its size limit	File exceeds its size limit	Bestand te groot voor de Q2
+Filter: Nearest	Filter: Nearest	Filter: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filter: Scherp
+Filters	Filters	Filters
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Geforceerd sluiten: Terug + Midden vasthouden
+Force close: Off	Force close: Off	Geforceerd sluiten: Uit
+Free	Free	Gratis
+Game audio	Game audio	Spelgeluid
+Game audio (on)	Game audio (on)	Spelgeluid (aan)
+Game audio is selected	Game audio is selected	Spelgeluid
+Game volume +	Game volume +	Spelgeluid +
+Game volume -	Game volume -	Spelgeluid -
+Game volume: %d%%	Game volume: %d%%	Spelgeluid: %d%%
+Genre: %s	Genre: %s	Genre: %s
+Get Games	Get Games	Games ophalen
+Installed	Installed	Geïnstalleerd
+Integer Scale	Integer Scale	Hele schaal
+Last played	Last played	Recent gespeeld
+Launch: Resume latest save state	Launch: Resume latest save state	Laatste save hervatten
+Launch: Start normally	Launch: Start normally	Normaal starten
+Left	Left	Links
+Library options	Library options	Bibliotheek
+Library settings and games	Library settings and games	Instellingen
+Load	Load	Stand laden
+Load slot %02d?	Load slot %02d?	Stand laden: %02d?
+Load state	Load state	Stand laden
+Loaded slot %02d	Loaded slot %02d	Geladen: plek %02d
+Loading...	Loading...	Laden...
+Menu	Menu	Menu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Knoppen verplaatsen
+Newest	Newest	Nieuwste
+Next	Next	Volgende
+Next page	Next page	Volgende
+Next slot	Next slot	Plek +
+No favorites yet	No favorites yet	Nog geen favorieten
+No recently played games	No recently played games	Geen recente games
+No supported ROM in the free files	No supported ROM in the free files	Geen passende games
+Not enough memory to add Favorite	Not enough memory to add Favorite	Te weinig geheugen
+Not enough memory to load Favorites	Not enough memory to load Favorites	Te weinig geheugen
+Not enough memory to load play history	Not enough memory to load play history	Te weinig geheugen
+Not enough memory to record play history	Not enough memory to record play history	Te weinig geheugen
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Te weinig geheugen
+Not enough memory to save play history	Not enough memory to save play history	Te weinig geheugen
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Te weinig geheugen: %ld MB / %ld MB
+Off	Off	Uit
+On	On	Aan
+Open itch.io on your phone	Open itch.io on your phone	Open itch.io op je telefoon
+Open the itch.io page for this download	Open the itch.io page for this download	Open itch.io op je telefoon
+Original aspect	Original aspect	Originele grootte
+Overwrite	Overwrite	Overschrijven
+Overwrite slot %02d?	Overwrite slot %02d?	Overschrijven: plek %02d?
+Paid	Paid	Betaald
+Physical buttons	Physical buttons	Knoppen
+Picture: %s	Picture: %s	Beeld: %s
+Platformer	Platformer	Platform
+Play	Play	Spelen
+Play/Pause	Play/Pause	Afspelen/Pauze
+Popular	Popular	Populair
+Previous	Previous	Vorige
+Previous game restarted after ROM error	Previous game restarted after ROM error	Kan deze game niet openen
+Previous page	Previous page	Vorige
+Previous slot	Previous slot	Plek -
+Price: %s	Price: %s	Prijs: %s
+Puzzle	Puzzle	Puzzel
+Q2 Now Playing	Q2 Now Playing	Huidig nummer
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Geluid niet beschikbaar
+Q2 audio request timed out	Q2 audio request timed out	Geluid niet beschikbaar
+Q2 music	Q2 music	Q2-muziek
+Q2 music (on)	Q2 music (on)	Q2-muziek (aan)
+Q2 music is selected	Q2 music is selected	Q2-muziek
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Toegevoegd aan je bibliotheek
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Staat al in je bibliotheek
+ROM and cover added to your library	ROM and cover added to your library	Toegevoegd aan je bibliotheek
+ROM and save data deleted	ROM and save data deleted	ROM verwijderd
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM verwijderd
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM verwijderd
+ROM library	ROM library	Bibliotheek
+Recent	Recent	Recent
+Refresh ROMs and covers	Refresh ROMs and covers	Bibliotheek vernieuwen
+Reset controls	Reset controls	Bediening herstellen
+Resume	Resume	Hervatten
+Retry	Retry	Opnieuw proberen
+Return	Return	Terug
+Right	Right	Rechts
+Save	Save	Opslaan
+Save data will be kept.	Save data will be kept.	Saves blijven bewaard
+Save state	Save state	Stand opslaan
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Laden mislukt
+Save states	Save states	Opgeslagen standen
+Saved	Saved	Opgeslagen
+Saved to slot %02d	Saved to slot %02d	Opgeslagen: plek %02d
+Scan with your phone	Scan with your phone	Scan met je telefoon
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Gebruik het wiel en Midden, of tik
+Search	Search	Zoeken
+Search games	Search games	Zoeken
+Select	Select	Kiezen
+Shared controls copied	Shared controls copied	Bediening kopiëren
+Shooter	Shooter	Schieten
+Simulation	Simulation	Simulatie
+Size +	Size +	Grootte +
+Size -	Size -	Grootte -
+Slot %02d of %d	Slot %02d of %d	Plek %02d / %d
+Sort by: %s	Sort by: %s	Sorteren op: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Spatie
+Speed: %dx	Speed: %dx	Snelheid: %dx
+Strategy	Strategy	Strategie
+Stretch to fill	Stretch to fill	Uitrekken
+Swipe down to browse your games.	Swipe down to browse your games.	Veeg omlaag voor je games
+Switching output...	Switching output...	Wisselen...
+System	System	Systeem
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Tik op het hart van een game
+Tap an option to cycle through choices	Tap an option to cycle through choices	Tik op een optie om te wijzigen
+This ROM is already in your library	This ROM is already in your library	Staat al in je bibliotheek
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Saves worden ook verwijderd
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Bestand te groot voor de Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Bestand te groot voor de Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	De opgeslagen stand wordt vervangen
+This slot is empty	This slot is empty	Lege plek
+Title (A-Z)	Title (A-Z)	Titel (A-Z)
+Title or creator	Title or creator	Titel of maker
+Top Rated	Top Rated	Best beoordeeld
+Touch button	Touch button	Touchknoppen
+Touch buttons	Touch buttons	Touchknoppen
+Unassigned	Unassigned	Niet toegewezen
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Niet-opgeslagen voortgang gaat verloren
+Up	Up	Omhoog
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Gebruik het wiel en Midden, of tik
+View / support on itch.io	View / support on itch.io	Bekijk op itch.io
+View on itch.io	View on itch.io	Bekijk op itch.io
+Wait for the current download to finish	Wait for the current download to finish	Wacht tot de download klaar is
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Wisselen...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Saves ook verwijderen
+[x] Also delete save data	[x] Also delete save data	[x] Saves ook verwijderen
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io is druk. Probeer het later
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io is druk. Probeer het later

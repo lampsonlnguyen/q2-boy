@@ -1,0 +1,217 @@
+# Slovenščina
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  prekrivnost %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Akcija
+Adventure	Adventure	Pustolovščina
+All	All	Vse
+Apply	Apply	Uporabi
+Assign action	Assign action	Dodeli dejanje
+Audio	Audio	Zvok
+Back	Back	Nazaj
+Back to emulator menu	Back to emulator menu	Nazaj
+Browse	Browse	Brskaj
+Cancel	Cancel	Prekliči
+Centre	Centre	Sredina
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Preverjanje itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Preverjanje itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Izberite, kaj gumb naredi
+Choose next overlay	Choose next overlay	Naslednji gumb
+Choose source console	Choose source console	Izberite konzolo
+Choose the console to update.	Choose the console to update.	Izberite konzolo
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Izberite gumbe, vidne v igri
+Clear	Clear	Počisti
+Clear filters	Clear filters	Počisti
+Close this game before deleting it	Close this game before deleting it	Najprej zaprite to igro
+Confirm deletion	Confirm deletion	Izbriši ROM?
+Console: %s	Console: %s	Konzola: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Knjižnica: Cover Flow
+Consoles: List view	Consoles: List view	Knjižnica: Seznam
+Continue to confirmation	Continue to confirmation	Nadaljuj
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Kopirajte igre v: .emuhub/ROMs/
+Copy control layout	Copy control layout	Kopiraj kontrole
+Copy shared controls to %s.	Copy shared controls to %s.	Kopiraj kontrole: %s
+Could not delete the ROM	Could not delete the ROM	Ni mogoče izbrisati
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Zvok ni na voljo
+Could not load slot %02d	Could not load slot %02d	Ni mogoče naložiti: mesto %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Zvok ni na voljo
+Could not open game audio	Could not open game audio	Zvok ni na voljo
+Could not open this ROM	Could not open this ROM	Igre ni mogoče odpreti
+Could not preserve the current game	Could not preserve the current game	Ni mogoče shraniti
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Ni povezave. Preverite Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Nekaj je šlo narobe. Poskusite znova
+Could not read the staged download	Could not read the staged download	Prenos ni uspel
+Could not request Q2 audio	Could not request Q2 audio	Zvok ni na voljo
+Could not restore game audio on the card	Could not restore game audio on the card	Zvok ni na voljo
+Could not save Favorites	Could not save Favorites	Ni mogoče shraniti
+Could not save app settings	Could not save app settings	Ni mogoče shraniti
+Could not save control layout	Could not save control layout	Ni mogoče shraniti
+Could not save slot %02d	Could not save slot %02d	Ni mogoče shraniti: mesto %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Na kartico ni mogoče pisati
+Could not set force-close shortcut	Could not set force-close shortcut	Ni mogoče shraniti
+Could not start the itch.io helper	Could not start the itch.io helper	Nekaj je šlo narobe. Poskusite znova
+Could not write in-game save	Could not write in-game save	Ni mogoče shraniti
+Could not write to the SD card	Could not write to the SD card	Na kartico ni mogoče pisati
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Nekaj je šlo narobe. Poskusite znova
+Cover added to your existing ROM	Cover added to your existing ROM	Dodano v knjižnico
+Crop to fill	Crop to fill	Obreži
+Default controls restored	Default controls restored	Kontrole ponastavljene
+Delete ROM	Delete ROM	Izbriši ROM
+Delete ROM and save data	Delete ROM and save data	Izbriši ROM + shranjena stanja
+Delete ROM only	Delete ROM only	Izbriši ROM
+Delete ROM?	Delete ROM?	Izbriši ROM?
+Display and controls	Display and controls	Zaslon in kontrole
+Done	Done	Končano
+Down	Down	Dol
+Download ROM	Download ROM	Prenesi
+Download incomplete or too large	Download incomplete or too large	Prenos ni uspel
+Downloading ROM and cover...	Downloading ROM and cover...	Prenašanje...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Povlecite gumb ali izberite
+Empty slot	Empty slot	Prazno mesto
+Emulator Menu	Emulator Menu	Meni
+Enter a title or creator	Enter a title or creator	Naslov ali avtor
+Erase	Erase	Izbriši
+Exit	Exit	Izhod
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Zaprite in znova odprite aplikacijo
+Exit to Q2-Pod	Exit to Q2-Pod	Izhod v Q2 Pod
+Fade +	Fade +	Prekriv. +
+Fade -	Fade -	Prekriv. -
+Fast-forward: Off	Fast-forward: Off	Pospeševanje: Izklj.
+Fast-forward: On	Fast-forward: On	Pospeševanje: Vklj.
+Favorites	Favorites	Priljubljene
+File exceeds its size limit	File exceeds its size limit	Datoteka je prevelika za Q2
+Filter: Nearest	Filter: Nearest	Filter: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filter: Ostro
+Filters	Filters	Filtri
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Vsili zapiranje: Drži Nazaj + Sredina
+Force close: Off	Force close: Off	Vsili zapiranje: Izklj.
+Free	Free	Brezplačno
+Game audio	Game audio	Zvok igre
+Game audio (on)	Game audio (on)	Zvok igre (vklj.)
+Game audio is selected	Game audio is selected	Zvok igre
+Game volume +	Game volume +	Zvok igre +
+Game volume -	Game volume -	Zvok igre -
+Game volume: %d%%	Game volume: %d%%	Zvok igre: %d%%
+Genre: %s	Genre: %s	Žanr: %s
+Get Games	Get Games	Pridobi igre
+Installed	Installed	Nameščeno
+Integer Scale	Integer Scale	Celo merilo
+Last played	Last played	Nedavno igrano
+Launch: Resume latest save state	Launch: Resume latest save state	Nadaljuj zadnji shranek
+Launch: Start normally	Launch: Start normally	Običajni zagon
+Left	Left	Levi
+Library options	Library options	Knjižnica
+Library settings and games	Library settings and games	Nastavitve
+Load	Load	Naloži stanje
+Load slot %02d?	Load slot %02d?	Naloži stanje: %02d?
+Load state	Load state	Naloži stanje
+Loaded slot %02d	Loaded slot %02d	Naloženo: mesto %02d
+Loading...	Loading...	Nalaganje...
+Menu	Menu	Meni
+Move, resize, or fade buttons	Move, resize, or fade buttons	Premakni gumbe
+Newest	Newest	Najnovejše
+Next	Next	Naprej
+Next page	Next page	Naprej
+Next slot	Next slot	Mesto +
+No favorites yet	No favorites yet	Ni še priljubljenih
+No recently played games	No recently played games	Ni nedavnih iger
+No supported ROM in the free files	No supported ROM in the free files	Ni ustreznih iger
+Not enough memory to add Favorite	Not enough memory to add Favorite	Premalo pomnilnika
+Not enough memory to load Favorites	Not enough memory to load Favorites	Premalo pomnilnika
+Not enough memory to load play history	Not enough memory to load play history	Premalo pomnilnika
+Not enough memory to record play history	Not enough memory to record play history	Premalo pomnilnika
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Premalo pomnilnika
+Not enough memory to save play history	Not enough memory to save play history	Premalo pomnilnika
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Premalo pomnilnika: %ld MB / %ld MB
+Off	Off	Izklj.
+On	On	Vklj.
+Open itch.io on your phone	Open itch.io on your phone	Odprite itch.io v telefonu
+Open the itch.io page for this download	Open the itch.io page for this download	Odprite itch.io v telefonu
+Original aspect	Original aspect	Izvirna velikost
+Overwrite	Overwrite	Prepiši
+Overwrite slot %02d?	Overwrite slot %02d?	Prepiši: mesto %02d?
+Paid	Paid	Plačljivo
+Physical buttons	Physical buttons	Gumbi
+Picture: %s	Picture: %s	Slika: %s
+Platformer	Platformer	Ploščadna
+Play	Play	Igraj
+Play/Pause	Play/Pause	Predvajaj/Premor
+Popular	Popular	Priljubljeno
+Previous	Previous	Prejšnja
+Previous game restarted after ROM error	Previous game restarted after ROM error	Igre ni mogoče odpreti
+Previous page	Previous page	Prejšnja
+Previous slot	Previous slot	Mesto -
+Price: %s	Price: %s	Cena: %s
+Puzzle	Puzzle	Uganka
+Q2 Now Playing	Q2 Now Playing	Predvaja se
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Zvok ni na voljo
+Q2 audio request timed out	Q2 audio request timed out	Zvok ni na voljo
+Q2 music	Q2 music	Glasba Q2
+Q2 music (on)	Q2 music (on)	Glasba Q2 (vklj.)
+Q2 music is selected	Q2 music is selected	Glasba Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Dodano v knjižnico
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Že v knjižnici
+ROM and cover added to your library	ROM and cover added to your library	Dodano v knjižnico
+ROM and save data deleted	ROM and save data deleted	ROM izbrisan
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM izbrisan
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM izbrisan
+ROM library	ROM library	Knjižnica
+Recent	Recent	Nedavno
+Refresh ROMs and covers	Refresh ROMs and covers	Osveži knjižnico
+Reset controls	Reset controls	Ponastavi kontrole
+Resume	Resume	Nadaljuj
+Retry	Retry	Poskusi znova
+Return	Return	Nazaj
+Right	Right	Desni
+Save	Save	Shrani
+Save data will be kept.	Save data will be kept.	Shranki bodo ostali
+Save state	Save state	Shrani stanje
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Ni mogoče naložiti
+Save states	Save states	Shranjena stanja
+Saved	Saved	Shranjeno
+Saved to slot %02d	Saved to slot %02d	Shranjeno: mesto %02d
+Scan with your phone	Scan with your phone	Optično preberite s telefonom
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Uporabite kolesce in Sredino ali tapnite
+Search	Search	Iskanje
+Search games	Search games	Iskanje
+Select	Select	Izberi
+Shared controls copied	Shared controls copied	Kopiraj kontrole
+Shooter	Shooter	Streljanje
+Simulation	Simulation	Simulacija
+Size +	Size +	Velikost +
+Size -	Size -	Velikost -
+Slot %02d of %d	Slot %02d of %d	Mesto %02d / %d
+Sort by: %s	Sort by: %s	Razvrsti po: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Presled.
+Speed: %dx	Speed: %dx	Hitrost: %dx
+Strategy	Strategy	Strategija
+Stretch to fill	Stretch to fill	Raztegni
+Swipe down to browse your games.	Swipe down to browse your games.	Podrsajte navzdol za igre
+Switching output...	Switching output...	Preklapljanje...
+System	System	Sistem
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Tapnite srce igre
+Tap an option to cycle through choices	Tap an option to cycle through choices	Tapnite možnost za spremembo
+This ROM is already in your library	This ROM is already in your library	Že v knjižnici
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Izbrisani bodo tudi shranki
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Datoteka je prevelika za Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Datoteka je prevelika za Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Shranjeno stanje bo zamenjano
+This slot is empty	This slot is empty	Prazno mesto
+Title (A-Z)	Title (A-Z)	Naslov (A-Z)
+Title or creator	Title or creator	Naslov ali avtor
+Top Rated	Top Rated	Najbolje ocenjeno
+Touch button	Touch button	Gumbi na dotik
+Touch buttons	Touch buttons	Gumbi na dotik
+Unassigned	Unassigned	Nedodeljeno
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Neshranjen napredek bo izgubljen
+Up	Up	Gor
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Uporabite kolesce in Sredino ali tapnite
+View / support on itch.io	View / support on itch.io	Odpri na itch.io
+View on itch.io	View on itch.io	Odpri na itch.io
+Wait for the current download to finish	Wait for the current download to finish	Počakajte na konec prenosa
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Preklapljanje...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Izbriši tudi shranke
+[x] Also delete save data	[x] Also delete save data	[x] Izbriši tudi shranke
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io je zaseden. Poskusite pozneje
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io je zaseden. Poskusite pozneje

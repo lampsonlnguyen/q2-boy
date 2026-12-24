@@ -1,0 +1,217 @@
+# 繁體中文
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  不透明度 %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	動作
+Adventure	Adventure	冒險
+All	All	全選
+Apply	Apply	套用
+Assign action	Assign action	指定功能
+Audio	Audio	聲音
+Back	Back	返回
+Back to emulator menu	Back to emulator menu	返回
+Browse	Browse	瀏覽
+Cancel	Cancel	取消
+Centre	Centre	中鍵
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	正在檢查 itch.io... (%d)
+Checking itch.io...	Checking itch.io...	正在檢查 itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	選擇按鍵的功能
+Choose next overlay	Choose next overlay	下一個按鍵
+Choose source console	Choose source console	選擇主機
+Choose the console to update.	Choose the console to update.	選擇主機
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	選擇遊戲中顯示的按鍵
+Clear	Clear	清除
+Clear filters	Clear filters	清除
+Close this game before deleting it	Close this game before deleting it	請先關閉此遊戲
+Confirm deletion	Confirm deletion	刪除 ROM?
+Console: %s	Console: %s	主機: %s
+Consoles: Cover Flow	Consoles: Cover Flow	曲庫: Cover Flow
+Consoles: List view	Consoles: List view	曲庫: 清單
+Continue to confirmation	Continue to confirmation	繼續
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	將遊戲複製到: .emuhub/ROMs/
+Copy control layout	Copy control layout	複製操作設定
+Copy shared controls to %s.	Copy shared controls to %s.	複製操作設定: %s
+Could not delete the ROM	Could not delete the ROM	無法刪除
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	聲音無法使用
+Could not load slot %02d	Could not load slot %02d	無法讀取: 存檔位 %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	聲音無法使用
+Could not open game audio	Could not open game audio	聲音無法使用
+Could not open this ROM	Could not open this ROM	無法開啟此遊戲
+Could not preserve the current game	Could not preserve the current game	無法儲存
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	沒有連線，請檢查 Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	出錯了，請重試
+Could not read the staged download	Could not read the staged download	下載失敗
+Could not request Q2 audio	Could not request Q2 audio	聲音無法使用
+Could not restore game audio on the card	Could not restore game audio on the card	聲音無法使用
+Could not save Favorites	Could not save Favorites	無法儲存
+Could not save app settings	Could not save app settings	無法儲存
+Could not save control layout	Could not save control layout	無法儲存
+Could not save slot %02d	Could not save slot %02d	無法儲存: 存檔位 %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	無法寫入記憶卡
+Could not set force-close shortcut	Could not set force-close shortcut	無法儲存
+Could not start the itch.io helper	Could not start the itch.io helper	出錯了，請重試
+Could not write in-game save	Could not write in-game save	無法儲存
+Could not write to the SD card	Could not write to the SD card	無法寫入記憶卡
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	出錯了，請重試
+Cover added to your existing ROM	Cover added to your existing ROM	已加入遊戲庫
+Crop to fill	Crop to fill	裁剪填滿
+Default controls restored	Default controls restored	操作已重設
+Delete ROM	Delete ROM	刪除 ROM
+Delete ROM and save data	Delete ROM and save data	刪除 ROM + 即時存檔
+Delete ROM only	Delete ROM only	刪除 ROM
+Delete ROM?	Delete ROM?	刪除 ROM?
+Display and controls	Display and controls	顯示與操作
+Done	Done	完成
+Down	Down	下
+Download ROM	Download ROM	下載
+Download incomplete or too large	Download incomplete or too large	下載失敗
+Downloading ROM and cover...	Downloading ROM and cover...	下載中...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	拖曳按鍵或選擇選項
+Empty slot	Empty slot	空存檔位
+Emulator Menu	Emulator Menu	選單
+Enter a title or creator	Enter a title or creator	名稱或作者
+Erase	Erase	刪除
+Exit	Exit	退出
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	請關閉後重新開啟應用程式
+Exit to Q2-Pod	Exit to Q2-Pod	退出到 Q2 Pod
+Fade +	Fade +	濃度 +
+Fade -	Fade -	濃度 -
+Fast-forward: Off	Fast-forward: Off	快轉: 常亮
+Fast-forward: On	Fast-forward: On	快轉: 開啟
+Favorites	Favorites	我的最愛
+File exceeds its size limit	File exceeds its size limit	檔案對 Q2 來說太大
+Filter: Nearest	Filter: Nearest	濾鏡: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	濾鏡: 銳利
+Filters	Filters	篩選
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	強制關閉: 長按返回 + 中鍵
+Force close: Off	Force close: Off	強制關閉: 常亮
+Free	Free	免費
+Game audio	Game audio	遊戲聲音
+Game audio (on)	Game audio (on)	遊戲聲音 (開啟)
+Game audio is selected	Game audio is selected	遊戲聲音
+Game volume +	Game volume +	遊戲聲音 +
+Game volume -	Game volume -	遊戲聲音 -
+Game volume: %d%%	Game volume: %d%%	遊戲聲音: %d%%
+Genre: %s	Genre: %s	風格: %s
+Get Games	Get Games	取得遊戲
+Installed	Installed	已安裝
+Integer Scale	Integer Scale	整數縮放
+Last played	Last played	最近玩過
+Launch: Resume latest save state	Launch: Resume latest save state	繼續上次存檔
+Launch: Start normally	Launch: Start normally	正常啟動
+Left	Left	左聲道
+Library options	Library options	曲庫
+Library settings and games	Library settings and games	設置
+Load	Load	讀取進度
+Load slot %02d?	Load slot %02d?	讀取進度: %02d?
+Load state	Load state	讀取進度
+Loaded slot %02d	Loaded slot %02d	已讀取: 存檔位 %02d
+Loading...	Loading...	正在載入...
+Menu	Menu	選單
+Move, resize, or fade buttons	Move, resize, or fade buttons	移動或縮放按鍵
+Newest	Newest	最新
+Next	Next	下一步
+Next page	Next page	下一步
+Next slot	Next slot	存檔位 +
+No favorites yet	No favorites yet	尚未有收藏
+No recently played games	No recently played games	沒有最近玩過的遊戲
+No supported ROM in the free files	No supported ROM in the free files	沒有符合的遊戲
+Not enough memory to add Favorite	Not enough memory to add Favorite	記憶體不足
+Not enough memory to load Favorites	Not enough memory to load Favorites	記憶體不足
+Not enough memory to load play history	Not enough memory to load play history	記憶體不足
+Not enough memory to record play history	Not enough memory to record play history	記憶體不足
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	記憶體不足
+Not enough memory to save play history	Not enough memory to save play history	記憶體不足
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	記憶體不足: %ld MB / %ld MB
+Off	Off	常亮
+On	On	開啟
+Open itch.io on your phone	Open itch.io on your phone	請在手機上開啟 itch.io
+Open the itch.io page for this download	Open the itch.io page for this download	請在手機上開啟 itch.io
+Original aspect	Original aspect	原始比例
+Overwrite	Overwrite	覆寫
+Overwrite slot %02d?	Overwrite slot %02d?	覆寫: 存檔位 %02d?
+Paid	Paid	付費
+Physical buttons	Physical buttons	按鍵
+Picture: %s	Picture: %s	畫面: %s
+Platformer	Platformer	平台
+Play	Play	開始
+Play/Pause	Play/Pause	播放/暫停
+Popular	Popular	熱門
+Previous	Previous	上一頁
+Previous game restarted after ROM error	Previous game restarted after ROM error	無法開啟此遊戲
+Previous page	Previous page	上一頁
+Previous slot	Previous slot	存檔位 -
+Price: %s	Price: %s	價格: %s
+Puzzle	Puzzle	益智
+Q2 Now Playing	Q2 Now Playing	正在播放
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	聲音無法使用
+Q2 audio request timed out	Q2 audio request timed out	聲音無法使用
+Q2 music	Q2 music	Q2 音樂
+Q2 music (on)	Q2 music (on)	Q2 音樂 (開啟)
+Q2 music is selected	Q2 music is selected	Q2 音樂
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	已加入遊戲庫
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	已在遊戲庫中
+ROM and cover added to your library	ROM and cover added to your library	已加入遊戲庫
+ROM and save data deleted	ROM and save data deleted	ROM 已刪除
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM 已刪除
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM 已刪除
+ROM library	ROM library	曲庫
+Recent	Recent	最近播放
+Refresh ROMs and covers	Refresh ROMs and covers	重新整理遊戲庫
+Reset controls	Reset controls	重設操作
+Resume	Resume	繼續
+Retry	Retry	重試
+Return	Return	返回鍵
+Right	Right	右聲道
+Save	Save	儲存
+Save data will be kept.	Save data will be kept.	存檔會保留
+Save state	Save state	儲存進度
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	無法讀取
+Save states	Save states	即時存檔
+Saved	Saved	已儲存
+Saved to slot %02d	Saved to slot %02d	已儲存: 存檔位 %02d
+Scan with your phone	Scan with your phone	用手機掃描
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	使用滾輪和中鍵，或輕觸
+Search	Search	搜索
+Search games	Search games	搜索
+Select	Select	選擇
+Shared controls copied	Shared controls copied	複製操作設定
+Shooter	Shooter	射擊
+Simulation	Simulation	模擬
+Size +	Size +	大小 +
+Size -	Size -	大小 -
+Slot %02d of %d	Slot %02d of %d	存檔位 %02d / %d
+Sort by: %s	Sort by: %s	排序: %s
+Sort: %s	Sort: %s	%s
+Space	Space	空格
+Speed: %dx	Speed: %dx	速度: %dx
+Strategy	Strategy	策略
+Stretch to fill	Stretch to fill	拉伸填滿
+Swipe down to browse your games.	Swipe down to browse your games.	向下掃查看遊戲
+Switching output...	Switching output...	正在切換...
+System	System	系統
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	輕觸遊戲的愛心即可加入
+Tap an option to cycle through choices	Tap an option to cycle through choices	輕觸選項即可更改
+This ROM is already in your library	This ROM is already in your library	已在遊戲庫中
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	存檔亦會被刪除
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	檔案對 Q2 來說太大
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	檔案對 Q2 來說太大
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	已有進度將被取代
+This slot is empty	This slot is empty	空存檔位
+Title (A-Z)	Title (A-Z)	名稱 (A-Z)
+Title or creator	Title or creator	名稱或作者
+Top Rated	Top Rated	評分最高
+Touch button	Touch button	觸控按鍵
+Touch buttons	Touch buttons	觸控按鍵
+Unassigned	Unassigned	未指定
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	未儲存的進度將遺失
+Up	Up	上
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	使用滾輪和中鍵，或輕觸
+View / support on itch.io	View / support on itch.io	在 itch.io 查看
+View on itch.io	View on itch.io	在 itch.io 查看
+Wait for the current download to finish	Wait for the current download to finish	請等待下載完成
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	正在切換...
+[ ] Also delete save data	[ ] Also delete save data	[ ] 同時刪除存檔
+[x] Also delete save data	[x] Also delete save data	[x] 同時刪除存檔
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io 繁忙，請稍後再試
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io 繁忙，請稍後再試

@@ -233,3 +233,8 @@ under its own license. See the core notices in the Source folder.
 The optional Q2-Pod changes are GPL-3.0-only. The interface font is Exo 2,
 under the [SIL Open Font License 1.1](fonts/OFL-Exo2.txt); the earlier
 Liberation glyphs keep their [license and attribution](src/FONT-LICENSE).
+
+## Languages
+
+The menus show the language Q2 Pod is set to, in 33 languages. The translations are part of the app; see
+[lang/README.md](lang/README.md) to correct one.

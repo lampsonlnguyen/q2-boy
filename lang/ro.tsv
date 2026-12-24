@@ -1,0 +1,217 @@
+# Română
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  opacitate %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Acţiune
+Adventure	Adventure	Aventură
+All	All	Toate
+Apply	Apply	Aplică
+Assign action	Assign action	Atribuie acţiune
+Audio	Audio	Sunet
+Back	Back	Înapoi
+Back to emulator menu	Back to emulator menu	Înapoi
+Browse	Browse	Răsfoieşte
+Cancel	Cancel	Anulează
+Centre	Centre	Centru
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Se verifică itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Se verifică itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Alege ce face butonul
+Choose next overlay	Choose next overlay	Butonul următor
+Choose source console	Choose source console	Alege o consolă
+Choose the console to update.	Choose the console to update.	Alege o consolă
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Alege butoanele afişate în joc
+Clear	Clear	Goleşte
+Clear filters	Clear filters	Goleşte
+Close this game before deleting it	Close this game before deleting it	Închide întâi acest joc
+Confirm deletion	Confirm deletion	Şterge ROM?
+Console: %s	Console: %s	Consolă: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Bibliotecă: Cover Flow
+Consoles: List view	Consoles: List view	Bibliotecă: Listă
+Continue to confirmation	Continue to confirmation	Continuă
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Copiază jocurile în: .emuhub/ROMs/
+Copy control layout	Copy control layout	Copiază comenzile
+Copy shared controls to %s.	Copy shared controls to %s.	Copiază comenzile: %s
+Could not delete the ROM	Could not delete the ROM	Nu s-a putut şterge
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Sunet indisponibil
+Could not load slot %02d	Could not load slot %02d	Nu s-a putut încărca: loc %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Sunet indisponibil
+Could not open game audio	Could not open game audio	Sunet indisponibil
+Could not open this ROM	Could not open this ROM	Jocul nu s-a putut deschide
+Could not preserve the current game	Could not preserve the current game	Nu s-a putut salva
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Fără conexiune. Verifică Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Ceva n-a mers. Încearcă din nou
+Could not read the staged download	Could not read the staged download	Descărcarea a eşuat
+Could not request Q2 audio	Could not request Q2 audio	Sunet indisponibil
+Could not restore game audio on the card	Could not restore game audio on the card	Sunet indisponibil
+Could not save Favorites	Could not save Favorites	Nu s-a putut salva
+Could not save app settings	Could not save app settings	Nu s-a putut salva
+Could not save control layout	Could not save control layout	Nu s-a putut salva
+Could not save slot %02d	Could not save slot %02d	Nu s-a putut salva: loc %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Nu se poate scrie pe card
+Could not set force-close shortcut	Could not set force-close shortcut	Nu s-a putut salva
+Could not start the itch.io helper	Could not start the itch.io helper	Ceva n-a mers. Încearcă din nou
+Could not write in-game save	Could not write in-game save	Nu s-a putut salva
+Could not write to the SD card	Could not write to the SD card	Nu se poate scrie pe card
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Ceva n-a mers. Încearcă din nou
+Cover added to your existing ROM	Cover added to your existing ROM	Adăugat în bibliotecă
+Crop to fill	Crop to fill	Decupează
+Default controls restored	Default controls restored	Comenzi resetate
+Delete ROM	Delete ROM	Şterge ROM
+Delete ROM and save data	Delete ROM and save data	Şterge ROM + stări salvate
+Delete ROM only	Delete ROM only	Şterge ROM
+Delete ROM?	Delete ROM?	Şterge ROM?
+Display and controls	Display and controls	Ecran şi comenzi
+Done	Done	Gata
+Down	Down	Jos
+Download ROM	Download ROM	Descarcă
+Download incomplete or too large	Download incomplete or too large	Descărcarea a eşuat
+Downloading ROM and cover...	Downloading ROM and cover...	Se descarcă...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Trage un buton sau alege
+Empty slot	Empty slot	Loc gol
+Emulator Menu	Emulator Menu	Meniu
+Enter a title or creator	Enter a title or creator	Titlu sau autor
+Erase	Erase	Şterge
+Exit	Exit	Ieşire
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Închide şi redeschide aplicaţia
+Exit to Q2-Pod	Exit to Q2-Pod	Ieşi în Q2 Pod
+Fade +	Fade +	Opac. +
+Fade -	Fade -	Opac. -
+Fast-forward: Off	Fast-forward: Off	Derulare rapidă: Oprit
+Fast-forward: On	Fast-forward: On	Derulare rapidă: Pornit
+Favorites	Favorites	Favorite
+File exceeds its size limit	File exceeds its size limit	Fişier prea mare pentru Q2
+Filter: Nearest	Filter: Nearest	Filtru: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtru: Clar
+Filters	Filters	Filtre
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Închidere forţată: Ţine Înapoi + Centru
+Force close: Off	Force close: Off	Închidere forţată: Oprit
+Free	Free	Gratuit
+Game audio	Game audio	Sunetul jocului
+Game audio (on)	Game audio (on)	Sunetul jocului (pornit)
+Game audio is selected	Game audio is selected	Sunetul jocului
+Game volume +	Game volume +	Sunetul jocului +
+Game volume -	Game volume -	Sunetul jocului -
+Game volume: %d%%	Game volume: %d%%	Sunetul jocului: %d%%
+Genre: %s	Genre: %s	Gen: %s
+Get Games	Get Games	Obţine jocuri
+Installed	Installed	Instalat
+Integer Scale	Integer Scale	Scară întreagă
+Last played	Last played	Jucate recent
+Launch: Resume latest save state	Launch: Resume latest save state	Reia ultima salvare
+Launch: Start normally	Launch: Start normally	Pornire normală
+Left	Left	Stânga
+Library options	Library options	Bibliotecă
+Library settings and games	Library settings and games	Setări
+Load	Load	Încarcă starea
+Load slot %02d?	Load slot %02d?	Încarcă starea: %02d?
+Load state	Load state	Încarcă starea
+Loaded slot %02d	Loaded slot %02d	Încărcat: loc %02d
+Loading...	Loading...	Se încarcă...
+Menu	Menu	Meniu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Mută butoanele
+Newest	Newest	Cele mai noi
+Next	Next	Următorul
+Next page	Next page	Următorul
+Next slot	Next slot	Loc +
+No favorites yet	No favorites yet	Încă nu ai favorite
+No recently played games	No recently played games	Niciun joc recent
+No supported ROM in the free files	No supported ROM in the free files	Niciun joc potrivit
+Not enough memory to add Favorite	Not enough memory to add Favorite	Memorie insuficientă
+Not enough memory to load Favorites	Not enough memory to load Favorites	Memorie insuficientă
+Not enough memory to load play history	Not enough memory to load play history	Memorie insuficientă
+Not enough memory to record play history	Not enough memory to record play history	Memorie insuficientă
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Memorie insuficientă
+Not enough memory to save play history	Not enough memory to save play history	Memorie insuficientă
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Memorie insuficientă: %ld MB / %ld MB
+Off	Off	Oprit
+On	On	Pornit
+Open itch.io on your phone	Open itch.io on your phone	Deschide itch.io pe telefon
+Open the itch.io page for this download	Open the itch.io page for this download	Deschide itch.io pe telefon
+Original aspect	Original aspect	Dimensiune originală
+Overwrite	Overwrite	Suprascrie
+Overwrite slot %02d?	Overwrite slot %02d?	Suprascrie: loc %02d?
+Paid	Paid	Cu plată
+Physical buttons	Physical buttons	Butoane
+Picture: %s	Picture: %s	Imagine: %s
+Platformer	Platformer	Platforme
+Play	Play	Joacă
+Play/Pause	Play/Pause	Redare/Pauză
+Popular	Popular	Populare
+Previous	Previous	Anterior
+Previous game restarted after ROM error	Previous game restarted after ROM error	Jocul nu s-a putut deschide
+Previous page	Previous page	Anterior
+Previous slot	Previous slot	Loc -
+Price: %s	Price: %s	Preţ: %s
+Puzzle	Puzzle	Puzzle
+Q2 Now Playing	Q2 Now Playing	Se redă acum
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Sunet indisponibil
+Q2 audio request timed out	Q2 audio request timed out	Sunet indisponibil
+Q2 music	Q2 music	Muzica Q2
+Q2 music (on)	Q2 music (on)	Muzica Q2 (pornit)
+Q2 music is selected	Q2 music is selected	Muzica Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Adăugat în bibliotecă
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Este deja în bibliotecă
+ROM and cover added to your library	ROM and cover added to your library	Adăugat în bibliotecă
+ROM and save data deleted	ROM and save data deleted	ROM şters
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM şters
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM şters
+ROM library	ROM library	Bibliotecă
+Recent	Recent	Recente
+Refresh ROMs and covers	Refresh ROMs and covers	Actualizează biblioteca
+Reset controls	Reset controls	Resetează comenzile
+Resume	Resume	Reia
+Retry	Retry	Reîncearcă
+Return	Return	Înapoi
+Right	Right	Dreapta
+Save	Save	Salvează
+Save data will be kept.	Save data will be kept.	Salvările se păstrează
+Save state	Save state	Salvează starea
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Nu s-a putut încărca
+Save states	Save states	Stări salvate
+Saved	Saved	Salvat
+Saved to slot %02d	Saved to slot %02d	Salvat: loc %02d
+Scan with your phone	Scan with your phone	Scanează cu telefonul
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Foloseşte rotiţa şi Centru sau atinge
+Search	Search	Caută
+Search games	Search games	Caută
+Select	Select	Alege
+Shared controls copied	Shared controls copied	Copiază comenzile
+Shooter	Shooter	Împuşcături
+Simulation	Simulation	Simulare
+Size +	Size +	Mărime +
+Size -	Size -	Mărime -
+Slot %02d of %d	Slot %02d of %d	Loc %02d / %d
+Sort by: %s	Sort by: %s	Sortare după: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Spaţiu
+Speed: %dx	Speed: %dx	Viteză: %dx
+Strategy	Strategy	Strategie
+Stretch to fill	Stretch to fill	Întinde
+Swipe down to browse your games.	Swipe down to browse your games.	Glisează în jos pentru jocuri
+Switching output...	Switching output...	Se comută...
+System	System	Sistem
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Atinge inima unui joc
+Tap an option to cycle through choices	Tap an option to cycle through choices	Atinge o opţiune ca s-o schimbi
+This ROM is already in your library	This ROM is already in your library	Este deja în bibliotecă
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Se şterg şi salvările
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Fişier prea mare pentru Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Fişier prea mare pentru Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Starea salvată va fi înlocuită
+This slot is empty	This slot is empty	Loc gol
+Title (A-Z)	Title (A-Z)	Titlu (A-Z)
+Title or creator	Title or creator	Titlu sau autor
+Top Rated	Top Rated	Cele mai apreciate
+Touch button	Touch button	Butoane tactile
+Touch buttons	Touch buttons	Butoane tactile
+Unassigned	Unassigned	Neatribuit
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Progresul nesalvat se pierde
+Up	Up	Sus
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Foloseşte rotiţa şi Centru sau atinge
+View / support on itch.io	View / support on itch.io	Vezi pe itch.io
+View on itch.io	View on itch.io	Vezi pe itch.io
+Wait for the current download to finish	Wait for the current download to finish	Aşteaptă terminarea descărcării
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Se comută...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Şterge şi salvările
+[x] Also delete save data	[x] Also delete save data	[x] Şterge şi salvările
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io e ocupat. Încearcă mai târziu
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io e ocupat. Încearcă mai târziu

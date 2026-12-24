@@ -1,0 +1,217 @@
+# 日本語
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  不透明度 %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	アクション
+Adventure	Adventure	アドベンチャー
+All	All	すべて
+Apply	Apply	適用
+Assign action	Assign action	動作を割り当て
+Audio	Audio	サウンド
+Back	Back	戻る
+Back to emulator menu	Back to emulator menu	戻る
+Browse	Browse	見る
+Cancel	Cancel	キャンセル
+Centre	Centre	センター
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	itch.ioを確認中... (%d)
+Checking itch.io...	Checking itch.io...	itch.ioを確認中...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	ボタンの動作を選択
+Choose next overlay	Choose next overlay	次のボタン
+Choose source console	Choose source console	機種を選択
+Choose the console to update.	Choose the console to update.	機種を選択
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	ゲーム中に表示するボタン
+Clear	Clear	クリア
+Clear filters	Clear filters	クリア
+Close this game before deleting it	Close this game before deleting it	先にこのゲームを閉じて
+Confirm deletion	Confirm deletion	ROMを削除?
+Console: %s	Console: %s	機種: %s
+Consoles: Cover Flow	Consoles: Cover Flow	ライブラリ: Cover Flow
+Consoles: List view	Consoles: List view	ライブラリ: リスト
+Continue to confirmation	Continue to confirmation	続ける
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	ゲームのコピー先: .emuhub/ROMs/
+Copy control layout	Copy control layout	操作設定をコピー
+Copy shared controls to %s.	Copy shared controls to %s.	操作設定をコピー: %s
+Could not delete the ROM	Could not delete the ROM	削除できません
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	音声を使えません
+Could not load slot %02d	Could not load slot %02d	読み込めません: スロット %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	音声を使えません
+Could not open game audio	Could not open game audio	音声を使えません
+Could not open this ROM	Could not open this ROM	ゲームを開けません
+Could not preserve the current game	Could not preserve the current game	保存できません
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	接続なし。Wi-Fiを確認
+Could not read the itch.io catalog	Could not read the itch.io catalog	エラーです。もう一度お試しください
+Could not read the staged download	Could not read the staged download	ダウンロード失敗
+Could not request Q2 audio	Could not request Q2 audio	音声を使えません
+Could not restore game audio on the card	Could not restore game audio on the card	音声を使えません
+Could not save Favorites	Could not save Favorites	保存できません
+Could not save app settings	Could not save app settings	保存できません
+Could not save control layout	Could not save control layout	保存できません
+Could not save slot %02d	Could not save slot %02d	保存できません: スロット %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	カードに書き込めません
+Could not set force-close shortcut	Could not set force-close shortcut	保存できません
+Could not start the itch.io helper	Could not start the itch.io helper	エラーです。もう一度お試しください
+Could not write in-game save	Could not write in-game save	保存できません
+Could not write to the SD card	Could not write to the SD card	カードに書き込めません
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	エラーです。もう一度お試しください
+Cover added to your existing ROM	Cover added to your existing ROM	ライブラリに追加しました
+Crop to fill	Crop to fill	切り抜き
+Default controls restored	Default controls restored	操作をリセットしました
+Delete ROM	Delete ROM	ROMを削除
+Delete ROM and save data	Delete ROM and save data	ROMを削除 + ステートセーブ
+Delete ROM only	Delete ROM only	ROMを削除
+Delete ROM?	Delete ROM?	ROMを削除?
+Display and controls	Display and controls	画面と操作
+Done	Done	完了
+Down	Down	下
+Download ROM	Download ROM	ダウンロード
+Download incomplete or too large	Download incomplete or too large	ダウンロード失敗
+Downloading ROM and cover...	Downloading ROM and cover...	ダウンロード中...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	ボタンをドラッグか項目を選択
+Empty slot	Empty slot	空きスロット
+Emulator Menu	Emulator Menu	メニュー
+Enter a title or creator	Enter a title or creator	タイトルか作者
+Erase	Erase	1字削除
+Exit	Exit	終了
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	アプリを開き直してください
+Exit to Q2-Pod	Exit to Q2-Pod	Q2 Podに戻る
+Fade +	Fade +	濃さ +
+Fade -	Fade -	濃さ -
+Fast-forward: Off	Fast-forward: Off	早送り: オフ
+Fast-forward: On	Fast-forward: On	早送り: オン
+Favorites	Favorites	お気に入り
+File exceeds its size limit	File exceeds its size limit	Q2には大きすぎるファイル
+Filter: Nearest	Filter: Nearest	フィルター: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	フィルター: くっきり
+Filters	Filters	絞り込み
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	強制終了: 戻る+センター長押し
+Force close: Off	Force close: Off	強制終了: オフ
+Free	Free	無料
+Game audio	Game audio	ゲーム音
+Game audio (on)	Game audio (on)	ゲーム音 (オン)
+Game audio is selected	Game audio is selected	ゲーム音
+Game volume +	Game volume +	ゲーム音 +
+Game volume -	Game volume -	ゲーム音 -
+Game volume: %d%%	Game volume: %d%%	ゲーム音: %d%%
+Genre: %s	Genre: %s	ジャンル: %s
+Get Games	Get Games	ゲームを入手
+Installed	Installed	インストール済み
+Integer Scale	Integer Scale	整数倍
+Last played	Last played	最近遊んだ順
+Launch: Resume latest save state	Launch: Resume latest save state	前回の続きから
+Launch: Start normally	Launch: Start normally	通常起動
+Left	Left	左
+Library options	Library options	ライブラリ
+Library settings and games	Library settings and games	設定
+Load	Load	ステートを読込
+Load slot %02d?	Load slot %02d?	ステートを読込: %02d?
+Load state	Load state	ステートを読込
+Loaded slot %02d	Loaded slot %02d	読み込みました: スロット %02d
+Loading...	Loading...	読み込み中...
+Menu	Menu	メニュー
+Move, resize, or fade buttons	Move, resize, or fade buttons	ボタンの移動とサイズ
+Newest	Newest	新着
+Next	Next	次へ
+Next page	Next page	次へ
+Next slot	Next slot	スロット +
+No favorites yet	No favorites yet	お気に入りなし
+No recently played games	No recently played games	最近のゲームなし
+No supported ROM in the free files	No supported ROM in the free files	該当するゲームなし
+Not enough memory to add Favorite	Not enough memory to add Favorite	メモリ不足
+Not enough memory to load Favorites	Not enough memory to load Favorites	メモリ不足
+Not enough memory to load play history	Not enough memory to load play history	メモリ不足
+Not enough memory to record play history	Not enough memory to record play history	メモリ不足
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	メモリ不足
+Not enough memory to save play history	Not enough memory to save play history	メモリ不足
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	メモリ不足: %ld MB / %ld MB
+Off	Off	オフ
+On	On	オン
+Open itch.io on your phone	Open itch.io on your phone	スマホでitch.ioを開く
+Open the itch.io page for this download	Open the itch.io page for this download	スマホでitch.ioを開く
+Original aspect	Original aspect	元の比率
+Overwrite	Overwrite	上書き
+Overwrite slot %02d?	Overwrite slot %02d?	上書き: スロット %02d?
+Paid	Paid	有料
+Physical buttons	Physical buttons	ボタン
+Picture: %s	Picture: %s	画面: %s
+Platformer	Platformer	プラットフォーム
+Play	Play	遊ぶ
+Play/Pause	Play/Pause	再生/一時停止
+Popular	Popular	人気
+Previous	Previous	前へ
+Previous game restarted after ROM error	Previous game restarted after ROM error	ゲームを開けません
+Previous page	Previous page	前へ
+Previous slot	Previous slot	スロット -
+Price: %s	Price: %s	価格: %s
+Puzzle	Puzzle	パズル
+Q2 Now Playing	Q2 Now Playing	再生中
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	音声を使えません
+Q2 audio request timed out	Q2 audio request timed out	音声を使えません
+Q2 music	Q2 music	Q2の音楽
+Q2 music (on)	Q2 music (on)	Q2の音楽 (オン)
+Q2 music is selected	Q2 music is selected	Q2の音楽
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	ライブラリに追加しました
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	すでにライブラリにあります
+ROM and cover added to your library	ROM and cover added to your library	ライブラリに追加しました
+ROM and save data deleted	ROM and save data deleted	ROMを削除しました
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROMを削除しました
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROMを削除しました
+ROM library	ROM library	ライブラリ
+Recent	Recent	最近再生
+Refresh ROMs and covers	Refresh ROMs and covers	ライブラリを更新
+Reset controls	Reset controls	操作設定をリセット
+Resume	Resume	再開
+Retry	Retry	再試行
+Return	Return	戻る
+Right	Right	右
+Save	Save	保存
+Save data will be kept.	Save data will be kept.	セーブは残ります
+Save state	Save state	ステートを保存
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	読み込めません
+Save states	Save states	ステートセーブ
+Saved	Saved	保存しました
+Saved to slot %02d	Saved to slot %02d	保存しました: スロット %02d
+Scan with your phone	Scan with your phone	スマホで読み取る
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	ホイールとセンター、またはタップ
+Search	Search	検索
+Search games	Search games	検索
+Select	Select	選ぶ
+Shared controls copied	Shared controls copied	操作設定をコピー
+Shooter	Shooter	シューティング
+Simulation	Simulation	シミュレーション
+Size +	Size +	サイズ +
+Size -	Size -	サイズ -
+Slot %02d of %d	Slot %02d of %d	スロット %02d / %d
+Sort by: %s	Sort by: %s	並べ替え: %s
+Sort: %s	Sort: %s	%s
+Space	Space	スペース
+Speed: %dx	Speed: %dx	速度: %dx
+Strategy	Strategy	ストラテジー
+Stretch to fill	Stretch to fill	引き伸ばし
+Swipe down to browse your games.	Swipe down to browse your games.	下にスワイプでゲーム一覧
+Switching output...	Switching output...	切り替え中...
+System	System	システム
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	ハートをタップして追加
+Tap an option to cycle through choices	Tap an option to cycle through choices	項目をタップして変更
+This ROM is already in your library	This ROM is already in your library	すでにライブラリにあります
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	セーブとステートも削除されます
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Q2には大きすぎるファイル
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Q2には大きすぎるファイル
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	保存済みステートを上書きします
+This slot is empty	This slot is empty	空きスロット
+Title (A-Z)	Title (A-Z)	タイトル (A-Z)
+Title or creator	Title or creator	タイトルか作者
+Top Rated	Top Rated	高評価
+Touch button	Touch button	タッチボタン
+Touch buttons	Touch buttons	タッチボタン
+Unassigned	Unassigned	未割り当て
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	未保存の進行は失われます
+Up	Up	上
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	ホイールとセンター、またはタップ
+View / support on itch.io	View / support on itch.io	itch.ioで見る
+View on itch.io	View on itch.io	itch.ioで見る
+Wait for the current download to finish	Wait for the current download to finish	ダウンロード完了をお待ちください
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	切り替え中...
+[ ] Also delete save data	[ ] Also delete save data	[ ] セーブも削除
+[x] Also delete save data	[x] Also delete save data	[x] セーブも削除
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.ioが混雑中。後でもう一度
+itch.io timed out. Try again	itch.io timed out. Try again	itch.ioが混雑中。後でもう一度

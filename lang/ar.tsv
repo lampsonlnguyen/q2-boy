@@ -1,0 +1,217 @@
+# العربية
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  العتامة %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	أكشن
+Adventure	Adventure	مغامرات
+All	All	الكل
+Apply	Apply	تطبيق
+Assign action	Assign action	تعيين إجراء
+Audio	Audio	الصوت
+Back	Back	رجوع
+Back to emulator menu	Back to emulator menu	رجوع
+Browse	Browse	تصفح
+Cancel	Cancel	إلغاء
+Centre	Centre	المركز
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	جار فحص itch.io... (%d)
+Checking itch.io...	Checking itch.io...	جار فحص itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	اختر وظيفة الزر
+Choose next overlay	Choose next overlay	الزر التالي
+Choose source console	Choose source console	اختر جهازا
+Choose the console to update.	Choose the console to update.	اختر جهازا
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	اختر الأزرار الظاهرة في اللعب
+Clear	Clear	مسح
+Clear filters	Clear filters	مسح
+Close this game before deleting it	Close this game before deleting it	أغلق هذه اللعبة أولا
+Confirm deletion	Confirm deletion	حذف ROM?
+Console: %s	Console: %s	الجهاز: %s
+Consoles: Cover Flow	Consoles: Cover Flow	المكتبة: Cover Flow
+Consoles: List view	Consoles: List view	المكتبة: قائمة
+Continue to confirmation	Continue to confirmation	متابعة
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	انسخ الألعاب إلى: .emuhub/ROMs/
+Copy control layout	Copy control layout	نسخ التحكم
+Copy shared controls to %s.	Copy shared controls to %s.	نسخ التحكم: %s
+Could not delete the ROM	Could not delete the ROM	تعذر الحذف
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	الصوت غير متاح
+Could not load slot %02d	Could not load slot %02d	تعذر التحميل: خانة %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	الصوت غير متاح
+Could not open game audio	Could not open game audio	الصوت غير متاح
+Could not open this ROM	Could not open this ROM	تعذر فتح هذه اللعبة
+Could not preserve the current game	Could not preserve the current game	تعذر الحفظ
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	لا اتصال. تحقق من Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	حدث خطأ. حاول ثانية
+Could not read the staged download	Could not read the staged download	فشل التنزيل
+Could not request Q2 audio	Could not request Q2 audio	الصوت غير متاح
+Could not restore game audio on the card	Could not restore game audio on the card	الصوت غير متاح
+Could not save Favorites	Could not save Favorites	تعذر الحفظ
+Could not save app settings	Could not save app settings	تعذر الحفظ
+Could not save control layout	Could not save control layout	تعذر الحفظ
+Could not save slot %02d	Could not save slot %02d	تعذر الحفظ: خانة %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	تعذرت الكتابة على البطاقة
+Could not set force-close shortcut	Could not set force-close shortcut	تعذر الحفظ
+Could not start the itch.io helper	Could not start the itch.io helper	حدث خطأ. حاول ثانية
+Could not write in-game save	Could not write in-game save	تعذر الحفظ
+Could not write to the SD card	Could not write to the SD card	تعذرت الكتابة على البطاقة
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	حدث خطأ. حاول ثانية
+Cover added to your existing ROM	Cover added to your existing ROM	أضيفت إلى مكتبتك
+Crop to fill	Crop to fill	قص للملء
+Default controls restored	Default controls restored	أعيد ضبط التحكم
+Delete ROM	Delete ROM	حذف ROM
+Delete ROM and save data	Delete ROM and save data	حذف ROM + حالات الحفظ
+Delete ROM only	Delete ROM only	حذف ROM
+Delete ROM?	Delete ROM?	حذف ROM?
+Display and controls	Display and controls	العرض والتحكم
+Done	Done	تم
+Down	Down	أسفل
+Download ROM	Download ROM	تنزيل
+Download incomplete or too large	Download incomplete or too large	فشل التنزيل
+Downloading ROM and cover...	Downloading ROM and cover...	جار التنزيل...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	اسحب زرا أو اختر خيارا
+Empty slot	Empty slot	خانة فارغة
+Emulator Menu	Emulator Menu	القائمة
+Enter a title or creator	Enter a title or creator	العنوان أو المطور
+Erase	Erase	حذف
+Exit	Exit	خروج
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	أغلق التطبيق وافتحه ثانية
+Exit to Q2-Pod	Exit to Q2-Pod	خروج إلى Q2 Pod
+Fade +	Fade +	العتامة +
+Fade -	Fade -	العتامة -
+Fast-forward: Off	Fast-forward: Off	تسريع: إيقاف
+Fast-forward: On	Fast-forward: On	تسريع: تشغيل
+Favorites	Favorites	المفضلة
+File exceeds its size limit	File exceeds its size limit	الملف كبير جدا على Q2
+Filter: Nearest	Filter: Nearest	مرشح: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	مرشح: حاد
+Filters	Filters	المرشحات
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	إغلاق إجباري: اضغط رجوع + المركز
+Force close: Off	Force close: Off	إغلاق إجباري: إيقاف
+Free	Free	مجاني
+Game audio	Game audio	صوت اللعبة
+Game audio (on)	Game audio (on)	صوت اللعبة (تشغيل)
+Game audio is selected	Game audio is selected	صوت اللعبة
+Game volume +	Game volume +	صوت اللعبة +
+Game volume -	Game volume -	صوت اللعبة -
+Game volume: %d%%	Game volume: %d%%	صوت اللعبة: %d%%
+Genre: %s	Genre: %s	النوع: %s
+Get Games	Get Games	الحصول على ألعاب
+Installed	Installed	مثبت
+Integer Scale	Integer Scale	تكبير صحيح
+Last played	Last played	لعبت مؤخرا
+Launch: Resume latest save state	Launch: Resume latest save state	متابعة آخر حفظ
+Launch: Start normally	Launch: Start normally	بدء عادي
+Left	Left	اليسار
+Library options	Library options	المكتبة
+Library settings and games	Library settings and games	الإعدادات
+Load	Load	تحميل الحالة
+Load slot %02d?	Load slot %02d?	تحميل الحالة: %02d?
+Load state	Load state	تحميل الحالة
+Loaded slot %02d	Loaded slot %02d	تم التحميل: خانة %02d
+Loading...	Loading...	جار التحميل...
+Menu	Menu	القائمة
+Move, resize, or fade buttons	Move, resize, or fade buttons	نقل الأزرار أو تحجيمها
+Newest	Newest	الأحدث
+Next	Next	التالي
+Next page	Next page	التالي
+Next slot	Next slot	خانة +
+No favorites yet	No favorites yet	لا مفضلة بعد
+No recently played games	No recently played games	لا ألعاب حديثة
+No supported ROM in the free files	No supported ROM in the free files	لا ألعاب مطابقة
+Not enough memory to add Favorite	Not enough memory to add Favorite	الذاكرة غير كافية
+Not enough memory to load Favorites	Not enough memory to load Favorites	الذاكرة غير كافية
+Not enough memory to load play history	Not enough memory to load play history	الذاكرة غير كافية
+Not enough memory to record play history	Not enough memory to record play history	الذاكرة غير كافية
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	الذاكرة غير كافية
+Not enough memory to save play history	Not enough memory to save play history	الذاكرة غير كافية
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	الذاكرة غير كافية: %ld MB / %ld MB
+Off	Off	إيقاف
+On	On	تشغيل
+Open itch.io on your phone	Open itch.io on your phone	افتح itch.io على هاتفك
+Open the itch.io page for this download	Open the itch.io page for this download	افتح itch.io على هاتفك
+Original aspect	Original aspect	الحجم الأصلي
+Overwrite	Overwrite	استبدال
+Overwrite slot %02d?	Overwrite slot %02d?	استبدال: خانة %02d?
+Paid	Paid	مدفوع
+Physical buttons	Physical buttons	الأزرار
+Picture: %s	Picture: %s	الصورة: %s
+Platformer	Platformer	منصات
+Play	Play	لعب
+Play/Pause	Play/Pause	تشغيل/إيقاف مؤقت
+Popular	Popular	رائج
+Previous	Previous	السابق
+Previous game restarted after ROM error	Previous game restarted after ROM error	تعذر فتح هذه اللعبة
+Previous page	Previous page	السابق
+Previous slot	Previous slot	خانة -
+Price: %s	Price: %s	السعر: %s
+Puzzle	Puzzle	ألغاز
+Q2 Now Playing	Q2 Now Playing	قيد التشغيل
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	الصوت غير متاح
+Q2 audio request timed out	Q2 audio request timed out	الصوت غير متاح
+Q2 music	Q2 music	موسيقى Q2
+Q2 music (on)	Q2 music (on)	موسيقى Q2 (تشغيل)
+Q2 music is selected	Q2 music is selected	موسيقى Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	أضيفت إلى مكتبتك
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	موجودة في مكتبتك
+ROM and cover added to your library	ROM and cover added to your library	أضيفت إلى مكتبتك
+ROM and save data deleted	ROM and save data deleted	تم حذف ROM
+ROM deleted. Saves kept	ROM deleted. Saves kept	تم حذف ROM
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	تم حذف ROM
+ROM library	ROM library	المكتبة
+Recent	Recent	الأخيرة
+Refresh ROMs and covers	Refresh ROMs and covers	تحديث المكتبة
+Reset controls	Reset controls	إعادة ضبط التحكم
+Resume	Resume	استئناف
+Retry	Retry	إعادة المحاولة
+Return	Return	رجوع
+Right	Right	اليمين
+Save	Save	حفظ
+Save data will be kept.	Save data will be kept.	سيبقى الحفظ
+Save state	Save state	حفظ الحالة
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	تعذر التحميل
+Save states	Save states	حالات الحفظ
+Saved	Saved	تم الحفظ
+Saved to slot %02d	Saved to slot %02d	تم الحفظ: خانة %02d
+Scan with your phone	Scan with your phone	امسح بهاتفك
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	استخدم العجلة والمركز أو المس
+Search	Search	بحث
+Search games	Search games	بحث
+Select	Select	اختيار
+Shared controls copied	Shared controls copied	نسخ التحكم
+Shooter	Shooter	تصويب
+Simulation	Simulation	محاكاة
+Size +	Size +	الحجم +
+Size -	Size -	الحجم -
+Slot %02d of %d	Slot %02d of %d	خانة %02d / %d
+Sort by: %s	Sort by: %s	ترتيب حسب: %s
+Sort: %s	Sort: %s	%s
+Space	Space	مسافة
+Speed: %dx	Speed: %dx	السرعة: %dx
+Strategy	Strategy	استراتيجية
+Stretch to fill	Stretch to fill	تمديد للملء
+Swipe down to browse your games.	Swipe down to browse your games.	اسحب لأسفل لرؤية ألعابك
+Switching output...	Switching output...	جار التبديل...
+System	System	النظام
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	المس قلب اللعبة لإضافتها هنا
+Tap an option to cycle through choices	Tap an option to cycle through choices	المس خيارا لتغييره
+This ROM is already in your library	This ROM is already in your library	موجودة في مكتبتك
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	سيحذف الحفظ والحالات أيضا
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	الملف كبير جدا على Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	الملف كبير جدا على Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	سيتم استبدال الحالة المحفوظة
+This slot is empty	This slot is empty	خانة فارغة
+Title (A-Z)	Title (A-Z)	العنوان (A-Z)
+Title or creator	Title or creator	العنوان أو المطور
+Top Rated	Top Rated	الأعلى تقييما
+Touch button	Touch button	أزرار اللمس
+Touch buttons	Touch buttons	أزرار اللمس
+Unassigned	Unassigned	غير معين
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	سيضيع التقدم غير المحفوظ
+Up	Up	أعلى
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	استخدم العجلة والمركز أو المس
+View / support on itch.io	View / support on itch.io	عرض على itch.io
+View on itch.io	View on itch.io	عرض على itch.io
+Wait for the current download to finish	Wait for the current download to finish	انتظر انتهاء التنزيل
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	جار التبديل...
+[ ] Also delete save data	[ ] Also delete save data	[ ] احذف الحفظ أيضا
+[x] Also delete save data	[x] Also delete save data	[x] احذف الحفظ أيضا
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io مشغول. حاول لاحقا
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io مشغول. حاول لاحقا

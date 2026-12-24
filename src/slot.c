@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Cartridges and the cartridge insert (slot.h), ported from q2-n64's Q2Frontend.cpp.
 #include "slot.h"
+
+#include "q2_lang.h"
 #include "platform.h"
 
 #include <ctype.h>
@@ -68,7 +70,8 @@ static unsigned u32(Reader *r) { unsigned lo = u16(r); return lo | u16(r) << 16;
  * from RGBA bytes to ARGB words where it lies: no second buffer. */
 static bool unpack(Reader *r, unsigned w, unsigned h, uint32_t **out) {
     unsigned size = u32(r);
-    if (r->at + size > r->n || !w || !h) return false;
+    /* No sums that can wrap round: size_t is 32 bits on the Q2. */
+    if (r->at > r->n || size > r->n - r->at || !w || !h || w > 1024 || h > 1024) return false;
     if (out) {
         Uncompress fn = uncompress_fn();
         unsigned long len = (unsigned long)w * h * 4, got = len;
@@ -114,10 +117,12 @@ static bool load_scene(Scene *s, bool console) {
         /* Extras, by flag: 1, the screen's box; 2, the console opened; 4, the cartridge's back; 8, a bay. */
         uint32_t extras = u32(&r);
         if (extras & 1) t.scr_x = u16(&r), t.scr_y = u16(&r), t.scr_w = u16(&r), t.scr_h = u16(&r);
-        if ((extras & 2) && !unpack(&r, WIDTH, HEIGHT, console ? &door : NULL)) ok = false;
+        if (t.scr_w > WIDTH || t.scr_h > HEIGHT) ok = false;
+        if (ok && (extras & 2) && !unpack(&r, WIDTH, HEIGHT, console ? &door : NULL)) ok = false;
         if (ok && (extras & 4) && !unpack(&r, cw, ch, first ? &rear : NULL)) ok = false;
         if (ok && (extras & 8)) t.bay_x0 = u16(&r), t.bay_y0 = u16(&r), t.bay_x1 = u16(&r), t.bay_y1 = u16(&r);
-        ok = ok && r.at <= r.n && t.lw && t.lh && t.lx + t.lw <= t.cw && t.ly + t.lh <= t.ch;
+        ok = ok && r.at <= r.n && t.led_w <= WIDTH && t.led_h <= HEIGHT &&
+             t.lw && t.lh && t.lw <= WIDTH && t.lh <= HEIGHT && t.lx + t.lw <= t.cw && t.ly + t.lh <= t.ch;
     }
     free(d);
     if (!ok) {
@@ -356,7 +361,7 @@ void slot_dress(enum CartridgeSystem system, const uint32_t *art, unsigned w, un
     if (!s) return;
     char title[256];
     stem_of(name, title, sizeof title);
-    uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
+    uint32_t *label = calloc((size_t)s->lw * s->lh, 4);
     if (!label) return;
     make_label(label, s->lw, s->lh, art, w, h, has_art, title);
     uint32_t *cart = make_cart(s, label);
@@ -448,7 +453,7 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
     const uint32_t *art;
     unsigned aw, ah;
     bool has_art = cover_image(directory, fallback, name, system, &art, &aw, &ah);
-    uint32_t *label = malloc((size_t)s->lw * s->lh * 4);
+    uint32_t *label = calloc((size_t)s->lw * s->lh, 4);
     uint32_t *before = malloc((size_t)WIDTH * HEIGHT * 4), *stage = malloc((size_t)WIDTH * HEIGHT * 4);
     uint32_t *opened = s->door ? malloc((size_t)WIDTH * HEIGHT * 4) : NULL;
     if (!label || !before || !stage || (s->door && !opened)) {
@@ -612,7 +617,7 @@ void slot_play(enum CartridgeSystem system, const char *directory, const char *f
             snprintf(line, sizeof line, "%s", title);
             while (*line && host.text_width(line, 24) > WIDTH - 40) line[strlen(line) - 1] = 0;
             host.text(canvas, (WIDTH - host.text_width(line, 24)) / 2, 18, line, 0xff000000u | mix(back, theme.title, a), 24);
-            host.text(canvas, (WIDTH - host.text_width("Loading...", 16)) / 2, 48, "Loading...",
+            host.text(canvas, (WIDTH - host.text_width(q2l_text("Loading..."), 16)) / 2, 48, q2l_text("Loading..."),
                       0xff000000u | mix(back, theme.text, a), 16);
         }
         platform_present(0);

@@ -1,0 +1,217 @@
+# ภาษาไทย
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  ความทึบ %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	แอ็กชัน
+Adventure	Adventure	ผจญภัย
+All	All	ทั้งหมด
+Apply	Apply	ใช้
+Assign action	Assign action	กำหนดการทำงาน
+Audio	Audio	เสียง
+Back	Back	กลับ
+Back to emulator menu	Back to emulator menu	กลับ
+Browse	Browse	เลือกดู
+Cancel	Cancel	ยกเลิก
+Centre	Centre	ปุ่มกลาง
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	กำลังตรวจ itch.io... (%d)
+Checking itch.io...	Checking itch.io...	กำลังตรวจ itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	เลือกหน้าที่ของปุ่ม
+Choose next overlay	Choose next overlay	ปุ่มถัดไป
+Choose source console	Choose source console	เลือกเครื่อง
+Choose the console to update.	Choose the console to update.	เลือกเครื่อง
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	เลือกปุ่มที่แสดงขณะเล่น
+Clear	Clear	ล้าง
+Clear filters	Clear filters	ล้าง
+Close this game before deleting it	Close this game before deleting it	ปิดเกมนี้ก่อน
+Confirm deletion	Confirm deletion	ลบ ROM?
+Console: %s	Console: %s	เครื่อง: %s
+Consoles: Cover Flow	Consoles: Cover Flow	คลังเพลง: Cover Flow
+Consoles: List view	Consoles: List view	คลังเพลง: รายการ
+Continue to confirmation	Continue to confirmation	เล่นต่อ
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	คัดลอกเกมไปที่: .emuhub/ROMs/
+Copy control layout	Copy control layout	คัดลอกปุ่มควบคุม
+Copy shared controls to %s.	Copy shared controls to %s.	คัดลอกปุ่มควบคุม: %s
+Could not delete the ROM	Could not delete the ROM	ลบไม่ได้
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	ใช้เสียงไม่ได้
+Could not load slot %02d	Could not load slot %02d	โหลดไม่ได้: ช่อง %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	ใช้เสียงไม่ได้
+Could not open game audio	Could not open game audio	ใช้เสียงไม่ได้
+Could not open this ROM	Could not open this ROM	เปิดเกมนี้ไม่ได้
+Could not preserve the current game	Could not preserve the current game	บันทึกไม่ได้
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	ไม่มีการเชื่อมต่อ ตรวจ Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	มีบางอย่างผิดพลาด ลองใหม่
+Could not read the staged download	Could not read the staged download	ดาวน์โหลดไม่สำเร็จ
+Could not request Q2 audio	Could not request Q2 audio	ใช้เสียงไม่ได้
+Could not restore game audio on the card	Could not restore game audio on the card	ใช้เสียงไม่ได้
+Could not save Favorites	Could not save Favorites	บันทึกไม่ได้
+Could not save app settings	Could not save app settings	บันทึกไม่ได้
+Could not save control layout	Could not save control layout	บันทึกไม่ได้
+Could not save slot %02d	Could not save slot %02d	บันทึกไม่ได้: ช่อง %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	เขียนลงการ์ดไม่ได้
+Could not set force-close shortcut	Could not set force-close shortcut	บันทึกไม่ได้
+Could not start the itch.io helper	Could not start the itch.io helper	มีบางอย่างผิดพลาด ลองใหม่
+Could not write in-game save	Could not write in-game save	บันทึกไม่ได้
+Could not write to the SD card	Could not write to the SD card	เขียนลงการ์ดไม่ได้
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	มีบางอย่างผิดพลาด ลองใหม่
+Cover added to your existing ROM	Cover added to your existing ROM	เพิ่มลงคลังแล้ว
+Crop to fill	Crop to fill	ครอบให้เต็ม
+Default controls restored	Default controls restored	รีเซ็ตปุ่มแล้ว
+Delete ROM	Delete ROM	ลบ ROM
+Delete ROM and save data	Delete ROM and save data	ลบ ROM + สถานะที่บันทึก
+Delete ROM only	Delete ROM only	ลบ ROM
+Delete ROM?	Delete ROM?	ลบ ROM?
+Display and controls	Display and controls	หน้าจอและปุ่ม
+Done	Done	เสร็จ
+Down	Down	ลง
+Download ROM	Download ROM	ดาวน์โหลด
+Download incomplete or too large	Download incomplete or too large	ดาวน์โหลดไม่สำเร็จ
+Downloading ROM and cover...	Downloading ROM and cover...	กำลังดาวน์โหลด...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	ลากปุ่มหรือเลือกรายการ
+Empty slot	Empty slot	ช่องว่าง
+Emulator Menu	Emulator Menu	เมนู
+Enter a title or creator	Enter a title or creator	ชื่อเกมหรือผู้สร้าง
+Erase	Erase	ลบ
+Exit	Exit	ออก
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	ปิดแล้วเปิดแอปใหม่
+Exit to Q2-Pod	Exit to Q2-Pod	ออกไป Q2 Pod
+Fade +	Fade +	ความทึบ +
+Fade -	Fade -	ความทึบ -
+Fast-forward: Off	Fast-forward: Off	เร่งความเร็ว: ปิด
+Fast-forward: On	Fast-forward: On	เร่งความเร็ว: เปิด
+Favorites	Favorites	รายการโปรด
+File exceeds its size limit	File exceeds its size limit	ไฟล์ใหญ่เกินไปสำหรับ Q2
+Filter: Nearest	Filter: Nearest	ฟิลเตอร์: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	ฟิลเตอร์: คมชัด
+Filters	Filters	ตัวกรอง
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	บังคับปิด: กดค้างกลับ + ปุ่มกลาง
+Force close: Off	Force close: Off	บังคับปิด: ปิด
+Free	Free	ฟรี
+Game audio	Game audio	เสียงเกม
+Game audio (on)	Game audio (on)	เสียงเกม (เปิด)
+Game audio is selected	Game audio is selected	เสียงเกม
+Game volume +	Game volume +	เสียงเกม +
+Game volume -	Game volume -	เสียงเกม -
+Game volume: %d%%	Game volume: %d%%	เสียงเกม: %d%%
+Genre: %s	Genre: %s	แนวเพลง: %s
+Get Games	Get Games	หาเกม
+Installed	Installed	ติดตั้งแล้ว
+Integer Scale	Integer Scale	ขยายเท่าตัว
+Last played	Last played	เล่นล่าสุด
+Launch: Resume latest save state	Launch: Resume latest save state	เล่นต่อจากที่บันทึก
+Launch: Start normally	Launch: Start normally	เริ่มปกติ
+Left	Left	ซ้าย
+Library options	Library options	คลังเพลง
+Library settings and games	Library settings and games	ตั้งค่า
+Load	Load	โหลดสถานะ
+Load slot %02d?	Load slot %02d?	โหลดสถานะ: %02d?
+Load state	Load state	โหลดสถานะ
+Loaded slot %02d	Loaded slot %02d	โหลดแล้ว: ช่อง %02d
+Loading...	Loading...	กำลังโหลด...
+Menu	Menu	เมนู
+Move, resize, or fade buttons	Move, resize, or fade buttons	ย้ายหรือปรับขนาดปุ่ม
+Newest	Newest	ใหม่ล่าสุด
+Next	Next	ถัดไป
+Next page	Next page	ถัดไป
+Next slot	Next slot	ช่อง +
+No favorites yet	No favorites yet	ยังไม่มีรายการโปรด
+No recently played games	No recently played games	ไม่มีเกมล่าสุด
+No supported ROM in the free files	No supported ROM in the free files	ไม่มีเกมที่ตรงกัน
+Not enough memory to add Favorite	Not enough memory to add Favorite	หน่วยความจำไม่พอ
+Not enough memory to load Favorites	Not enough memory to load Favorites	หน่วยความจำไม่พอ
+Not enough memory to load play history	Not enough memory to load play history	หน่วยความจำไม่พอ
+Not enough memory to record play history	Not enough memory to record play history	หน่วยความจำไม่พอ
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	หน่วยความจำไม่พอ
+Not enough memory to save play history	Not enough memory to save play history	หน่วยความจำไม่พอ
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	หน่วยความจำไม่พอ: %ld MB / %ld MB
+Off	Off	ปิด
+On	On	เปิด
+Open itch.io on your phone	Open itch.io on your phone	เปิด itch.io บนโทรศัพท์
+Open the itch.io page for this download	Open the itch.io page for this download	เปิด itch.io บนโทรศัพท์
+Original aspect	Original aspect	ขนาดเดิม
+Overwrite	Overwrite	เขียนทับ
+Overwrite slot %02d?	Overwrite slot %02d?	เขียนทับ: ช่อง %02d?
+Paid	Paid	เสียเงิน
+Physical buttons	Physical buttons	ปุ่มเครื่อง
+Picture: %s	Picture: %s	ภาพ: %s
+Platformer	Platformer	แพลตฟอร์ม
+Play	Play	เล่น
+Play/Pause	Play/Pause	เล่น/หยุด
+Popular	Popular	ยอดนิยม
+Previous	Previous	ก่อนหน้า
+Previous game restarted after ROM error	Previous game restarted after ROM error	เปิดเกมนี้ไม่ได้
+Previous page	Previous page	ก่อนหน้า
+Previous slot	Previous slot	ช่อง -
+Price: %s	Price: %s	ราคา: %s
+Puzzle	Puzzle	ปริศนา
+Q2 Now Playing	Q2 Now Playing	กำลังเล่น
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	ใช้เสียงไม่ได้
+Q2 audio request timed out	Q2 audio request timed out	ใช้เสียงไม่ได้
+Q2 music	Q2 music	เพลงของ Q2
+Q2 music (on)	Q2 music (on)	เพลงของ Q2 (เปิด)
+Q2 music is selected	Q2 music is selected	เพลงของ Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	เพิ่มลงคลังแล้ว
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	มีในคลังแล้ว
+ROM and cover added to your library	ROM and cover added to your library	เพิ่มลงคลังแล้ว
+ROM and save data deleted	ROM and save data deleted	ลบ ROM แล้ว
+ROM deleted. Saves kept	ROM deleted. Saves kept	ลบ ROM แล้ว
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ลบ ROM แล้ว
+ROM library	ROM library	คลังเพลง
+Recent	Recent	เล่นล่าสุด
+Refresh ROMs and covers	Refresh ROMs and covers	รีเฟรชคลัง
+Reset controls	Reset controls	รีเซ็ตปุ่มควบคุม
+Resume	Resume	เล่นต่อ
+Retry	Retry	ลองใหม่
+Return	Return	ปุ่มกลับ
+Right	Right	ขวา
+Save	Save	บันทึก
+Save data will be kept.	Save data will be kept.	เซฟจะยังอยู่
+Save state	Save state	บันทึกสถานะ
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	โหลดไม่ได้
+Save states	Save states	สถานะที่บันทึก
+Saved	Saved	บันทึกแล้ว
+Saved to slot %02d	Saved to slot %02d	บันทึกแล้ว: ช่อง %02d
+Scan with your phone	Scan with your phone	สแกนด้วยโทรศัพท์
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	ใช้วงล้อกับปุ่มกลาง หรือแตะ
+Search	Search	ค้นหา
+Search games	Search games	ค้นหา
+Select	Select	เลือก
+Shared controls copied	Shared controls copied	คัดลอกปุ่มควบคุม
+Shooter	Shooter	ยิง
+Simulation	Simulation	จำลอง
+Size +	Size +	ขนาด +
+Size -	Size -	ขนาด -
+Slot %02d of %d	Slot %02d of %d	ช่อง %02d / %d
+Sort by: %s	Sort by: %s	เรียงตาม: %s
+Sort: %s	Sort: %s	%s
+Space	Space	เว้นวรรค
+Speed: %dx	Speed: %dx	ความเร็ว: %dx
+Strategy	Strategy	กลยุทธ์
+Stretch to fill	Stretch to fill	ยืดให้เต็ม
+Swipe down to browse your games.	Swipe down to browse your games.	ปัดลงเพื่อดูเกมของคุณ
+Switching output...	Switching output...	กำลังสลับ...
+System	System	ระบบ
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	แตะหัวใจของเกมเพื่อเพิ่ม
+Tap an option to cycle through choices	Tap an option to cycle through choices	แตะตัวเลือกเพื่อเปลี่ยน
+This ROM is already in your library	This ROM is already in your library	มีในคลังแล้ว
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	เซฟและสถานะจะถูกลบด้วย
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	ไฟล์ใหญ่เกินไปสำหรับ Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	ไฟล์ใหญ่เกินไปสำหรับ Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	สถานะเดิมจะถูกแทนที่
+This slot is empty	This slot is empty	ช่องว่าง
+Title (A-Z)	Title (A-Z)	ชื่อเกม (A-Z)
+Title or creator	Title or creator	ชื่อเกมหรือผู้สร้าง
+Top Rated	Top Rated	คะแนนสูงสุด
+Touch button	Touch button	ปุ่มสัมผัส
+Touch buttons	Touch buttons	ปุ่มสัมผัส
+Unassigned	Unassigned	ไม่ได้กำหนด
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	สิ่งที่ไม่ได้บันทึกจะหายไป
+Up	Up	ขึ้น
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	ใช้วงล้อกับปุ่มกลาง หรือแตะ
+View / support on itch.io	View / support on itch.io	ดูบน itch.io
+View on itch.io	View on itch.io	ดูบน itch.io
+Wait for the current download to finish	Wait for the current download to finish	รอดาวน์โหลดให้เสร็จ
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	กำลังสลับ...
+[ ] Also delete save data	[ ] Also delete save data	[ ] ลบเซฟด้วย
+[x] Also delete save data	[x] Also delete save data	[x] ลบเซฟด้วย
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io ไม่ว่าง ลองใหม่ภายหลัง
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io ไม่ว่าง ลองใหม่ภายหลัง

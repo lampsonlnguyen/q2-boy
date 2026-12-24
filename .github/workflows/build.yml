@@ -16,9 +16,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
+      - name: Languages (every text in each, and a damaged file is refused)
+        run: |
+          python3 tools/langpack.py check
+          cc -g -O1 -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc tests/lang_check.c src/q2_lang.c -o /tmp/lang-check
+          /tmp/lang-check lang
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: '1.26'
           cache-dependency-path: src/itch-helper/go.sum
       - name: Install build tools
         run: |

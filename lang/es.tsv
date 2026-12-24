@@ -1,0 +1,217 @@
+# Español
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  opacidad %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Acción
+Adventure	Adventure	Aventura
+All	All	Todo
+Apply	Apply	Aplicar
+Assign action	Assign action	Asignar acción
+Audio	Audio	Sonido
+Back	Back	Atrás
+Back to emulator menu	Back to emulator menu	Atrás
+Browse	Browse	Explorar
+Cancel	Cancel	Cancelar
+Centre	Centre	Centro
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Consultando itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Consultando itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Elige qué hace el botón
+Choose next overlay	Choose next overlay	Botón siguiente
+Choose source console	Choose source console	Elige una consola
+Choose the console to update.	Choose the console to update.	Elige una consola
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Elige los botones visibles al jugar
+Clear	Clear	Limpiar
+Clear filters	Clear filters	Limpiar
+Close this game before deleting it	Close this game before deleting it	Cierra antes este juego
+Confirm deletion	Confirm deletion	Eliminar ROM?
+Console: %s	Console: %s	Consola: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Biblioteca: Cover Flow
+Consoles: List view	Consoles: List view	Biblioteca: Lista
+Continue to confirmation	Continue to confirmation	Continuar
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Copia los juegos en: .emuhub/ROMs/
+Copy control layout	Copy control layout	Copiar controles
+Copy shared controls to %s.	Copy shared controls to %s.	Copiar controles: %s
+Could not delete the ROM	Could not delete the ROM	No se pudo eliminar
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Sonido no disponible
+Could not load slot %02d	Could not load slot %02d	No se pudo cargar: ranura %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Sonido no disponible
+Could not open game audio	Could not open game audio	Sonido no disponible
+Could not open this ROM	Could not open this ROM	No se pudo abrir el juego
+Could not preserve the current game	Could not preserve the current game	No se pudo guardar
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Sin conexión. Revisa el Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Algo ha fallado. Inténtalo otra vez
+Could not read the staged download	Could not read the staged download	La descarga ha fallado
+Could not request Q2 audio	Could not request Q2 audio	Sonido no disponible
+Could not restore game audio on the card	Could not restore game audio on the card	Sonido no disponible
+Could not save Favorites	Could not save Favorites	No se pudo guardar
+Could not save app settings	Could not save app settings	No se pudo guardar
+Could not save control layout	Could not save control layout	No se pudo guardar
+Could not save slot %02d	Could not save slot %02d	No se pudo guardar: ranura %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	No se pudo escribir en la tarjeta
+Could not set force-close shortcut	Could not set force-close shortcut	No se pudo guardar
+Could not start the itch.io helper	Could not start the itch.io helper	Algo ha fallado. Inténtalo otra vez
+Could not write in-game save	Could not write in-game save	No se pudo guardar
+Could not write to the SD card	Could not write to the SD card	No se pudo escribir en la tarjeta
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Algo ha fallado. Inténtalo otra vez
+Cover added to your existing ROM	Cover added to your existing ROM	Añadido a tu biblioteca
+Crop to fill	Crop to fill	Recortar
+Default controls restored	Default controls restored	Controles restablecidos
+Delete ROM	Delete ROM	Eliminar ROM
+Delete ROM and save data	Delete ROM and save data	Eliminar ROM + estados guardados
+Delete ROM only	Delete ROM only	Eliminar ROM
+Delete ROM?	Delete ROM?	Eliminar ROM?
+Display and controls	Display and controls	Pantalla y controles
+Done	Done	Hecho
+Down	Down	Abajo
+Download ROM	Download ROM	Descargar
+Download incomplete or too large	Download incomplete or too large	La descarga ha fallado
+Downloading ROM and cover...	Downloading ROM and cover...	Descargando...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Arrastra un botón o elige una opción
+Empty slot	Empty slot	Ranura vacía
+Emulator Menu	Emulator Menu	Menú
+Enter a title or creator	Enter a title or creator	Título o creador
+Erase	Erase	Borrar
+Exit	Exit	Salir
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Cierra y vuelve a abrir la app
+Exit to Q2-Pod	Exit to Q2-Pod	Salir a Q2 Pod
+Fade +	Fade +	Opac. +
+Fade -	Fade -	Opac. -
+Fast-forward: Off	Fast-forward: Off	Avance rápido: Desactivado
+Fast-forward: On	Fast-forward: On	Avance rápido: Activado
+Favorites	Favorites	Favoritos
+File exceeds its size limit	File exceeds its size limit	Archivo demasiado grande para el Q2
+Filter: Nearest	Filter: Nearest	Filtro: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtro: Nítido
+Filters	Filters	Filtros
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Forzar cierre: Mantener Atrás + Centro
+Force close: Off	Force close: Off	Forzar cierre: Desactivado
+Free	Free	Gratis
+Game audio	Game audio	Sonido del juego
+Game audio (on)	Game audio (on)	Sonido del juego (activado)
+Game audio is selected	Game audio is selected	Sonido del juego
+Game volume +	Game volume +	Sonido del juego +
+Game volume -	Game volume -	Sonido del juego -
+Game volume: %d%%	Game volume: %d%%	Sonido del juego: %d%%
+Genre: %s	Genre: %s	Género: %s
+Get Games	Get Games	Conseguir juegos
+Installed	Installed	Instalado
+Integer Scale	Integer Scale	Escala entera
+Last played	Last played	Jugados hace poco
+Launch: Resume latest save state	Launch: Resume latest save state	Seguir última partida
+Launch: Start normally	Launch: Start normally	Inicio normal
+Left	Left	Izquierdo
+Library options	Library options	Biblioteca
+Library settings and games	Library settings and games	Ajustes
+Load	Load	Cargar estado
+Load slot %02d?	Load slot %02d?	Cargar estado: %02d?
+Load state	Load state	Cargar estado
+Loaded slot %02d	Loaded slot %02d	Cargado: ranura %02d
+Loading...	Loading...	Cargando...
+Menu	Menu	Menú
+Move, resize, or fade buttons	Move, resize, or fade buttons	Mover los botones
+Newest	Newest	Más nuevos
+Next	Next	Siguiente
+Next page	Next page	Siguiente
+Next slot	Next slot	Ranura +
+No favorites yet	No favorites yet	Aún no hay favoritos
+No recently played games	No recently played games	No hay juegos recientes
+No supported ROM in the free files	No supported ROM in the free files	No hay juegos que coincidan
+Not enough memory to add Favorite	Not enough memory to add Favorite	Memoria insuficiente
+Not enough memory to load Favorites	Not enough memory to load Favorites	Memoria insuficiente
+Not enough memory to load play history	Not enough memory to load play history	Memoria insuficiente
+Not enough memory to record play history	Not enough memory to record play history	Memoria insuficiente
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Memoria insuficiente
+Not enough memory to save play history	Not enough memory to save play history	Memoria insuficiente
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Memoria insuficiente: %ld MB / %ld MB
+Off	Off	Desactivado
+On	On	Activado
+Open itch.io on your phone	Open itch.io on your phone	Abre itch.io en tu teléfono
+Open the itch.io page for this download	Open the itch.io page for this download	Abre itch.io en tu teléfono
+Original aspect	Original aspect	Tamaño original
+Overwrite	Overwrite	Sobrescribir
+Overwrite slot %02d?	Overwrite slot %02d?	Sobrescribir: ranura %02d?
+Paid	Paid	De pago
+Physical buttons	Physical buttons	Botones
+Picture: %s	Picture: %s	Imagen: %s
+Platformer	Platformer	Plataformas
+Play	Play	Jugar
+Play/Pause	Play/Pause	Reproducir/Pausa
+Popular	Popular	Populares
+Previous	Previous	Anterior
+Previous game restarted after ROM error	Previous game restarted after ROM error	No se pudo abrir el juego
+Previous page	Previous page	Anterior
+Previous slot	Previous slot	Ranura -
+Price: %s	Price: %s	Precio: %s
+Puzzle	Puzzle	Puzle
+Q2 Now Playing	Q2 Now Playing	Reproduciendo
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Sonido no disponible
+Q2 audio request timed out	Q2 audio request timed out	Sonido no disponible
+Q2 music	Q2 music	Música del Q2
+Q2 music (on)	Q2 music (on)	Música del Q2 (activado)
+Q2 music is selected	Q2 music is selected	Música del Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Añadido a tu biblioteca
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Ya está en tu biblioteca
+ROM and cover added to your library	ROM and cover added to your library	Añadido a tu biblioteca
+ROM and save data deleted	ROM and save data deleted	ROM eliminada
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM eliminada
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM eliminada
+ROM library	ROM library	Biblioteca
+Recent	Recent	Recientes
+Refresh ROMs and covers	Refresh ROMs and covers	Actualizar biblioteca
+Reset controls	Reset controls	Restablecer controles
+Resume	Resume	Reanudar
+Retry	Retry	Reintentar
+Return	Return	Atrás
+Right	Right	Derecho
+Save	Save	Guardar
+Save data will be kept.	Save data will be kept.	Las partidas se conservan
+Save state	Save state	Guardar estado
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	No se pudo cargar
+Save states	Save states	Estados guardados
+Saved	Saved	Guardado
+Saved to slot %02d	Saved to slot %02d	Guardado: ranura %02d
+Scan with your phone	Scan with your phone	Escanea con tu teléfono
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Usa la rueda y Centro, o toca
+Search	Search	Buscar
+Search games	Search games	Buscar
+Select	Select	Elegir
+Shared controls copied	Shared controls copied	Copiar controles
+Shooter	Shooter	Disparos
+Simulation	Simulation	Simulación
+Size +	Size +	Tamaño +
+Size -	Size -	Tamaño -
+Slot %02d of %d	Slot %02d of %d	Ranura %02d / %d
+Sort by: %s	Sort by: %s	Ordenar por: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Espacio
+Speed: %dx	Speed: %dx	Velocidad: %dx
+Strategy	Strategy	Estrategia
+Stretch to fill	Stretch to fill	Estirar
+Swipe down to browse your games.	Swipe down to browse your games.	Desliza abajo para ver tus juegos
+Switching output...	Switching output...	Cambiando...
+System	System	Sistema
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Toca el corazón de un juego
+Tap an option to cycle through choices	Tap an option to cycle through choices	Toca una opción para cambiarla
+This ROM is already in your library	This ROM is already in your library	Ya está en tu biblioteca
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	También se borrarán las partidas
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Archivo demasiado grande para el Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Archivo demasiado grande para el Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Se reemplazará el estado guardado
+This slot is empty	This slot is empty	Ranura vacía
+Title (A-Z)	Title (A-Z)	Título (A-Z)
+Title or creator	Title or creator	Título o creador
+Top Rated	Top Rated	Mejor valorados
+Touch button	Touch button	Botones táctiles
+Touch buttons	Touch buttons	Botones táctiles
+Unassigned	Unassigned	Sin asignar
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Se perderá lo no guardado
+Up	Up	Arriba
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Usa la rueda y Centro, o toca
+View / support on itch.io	View / support on itch.io	Ver en itch.io
+View on itch.io	View on itch.io	Ver en itch.io
+Wait for the current download to finish	Wait for the current download to finish	Espera a que acabe la descarga
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Cambiando...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Eliminar también partidas
+[x] Also delete save data	[x] Also delete save data	[x] Eliminar también partidas
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io está ocupado. Prueba luego
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io está ocupado. Prueba luego

@@ -1,0 +1,217 @@
+# Valencià
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  opacitat %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Acció
+Adventure	Adventure	Aventura
+All	All	Tot
+Apply	Apply	Aplica
+Assign action	Assign action	Assigna una acció
+Audio	Audio	So
+Back	Back	Arrere
+Back to emulator menu	Back to emulator menu	Arrere
+Browse	Browse	Navega
+Cancel	Cancel	Cancel·la
+Centre	Centre	Centre
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Consultant itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Consultant itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Tria què fa el botó
+Choose next overlay	Choose next overlay	Botó següent
+Choose source console	Choose source console	Tria una consola
+Choose the console to update.	Choose the console to update.	Tria una consola
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Tria els botons que es veuen als jocs
+Clear	Clear	Neteja
+Clear filters	Clear filters	Neteja
+Close this game before deleting it	Close this game before deleting it	Tanca primer aquest joc
+Confirm deletion	Confirm deletion	Suprimeix la ROM?
+Console: %s	Console: %s	Consola: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Biblioteca: Cover Flow
+Consoles: List view	Consoles: List view	Biblioteca: Llista
+Continue to confirmation	Continue to confirmation	Continua
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Copia els jocs a: .emuhub/ROMs/
+Copy control layout	Copy control layout	Copia els controls
+Copy shared controls to %s.	Copy shared controls to %s.	Copia els controls: %s
+Could not delete the ROM	Could not delete the ROM	No s'ha pogut suprimir
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	So no disponible
+Could not load slot %02d	Could not load slot %02d	No s'ha pogut carregar: espai %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	So no disponible
+Could not open game audio	Could not open game audio	So no disponible
+Could not open this ROM	Could not open this ROM	No s'ha pogut obrir el joc
+Could not preserve the current game	Could not preserve the current game	No s'ha pogut guardar
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Sense connexió. Comprova el Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Alguna cosa ha fallat. Torna-hi
+Could not read the staged download	Could not read the staged download	La baixada ha fallat
+Could not request Q2 audio	Could not request Q2 audio	So no disponible
+Could not restore game audio on the card	Could not restore game audio on the card	So no disponible
+Could not save Favorites	Could not save Favorites	No s'ha pogut guardar
+Could not save app settings	Could not save app settings	No s'ha pogut guardar
+Could not save control layout	Could not save control layout	No s'ha pogut guardar
+Could not save slot %02d	Could not save slot %02d	No s'ha pogut guardar: espai %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	No s'ha pogut escriure a la targeta
+Could not set force-close shortcut	Could not set force-close shortcut	No s'ha pogut guardar
+Could not start the itch.io helper	Could not start the itch.io helper	Alguna cosa ha fallat. Torna-hi
+Could not write in-game save	Could not write in-game save	No s'ha pogut guardar
+Could not write to the SD card	Could not write to the SD card	No s'ha pogut escriure a la targeta
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Alguna cosa ha fallat. Torna-hi
+Cover added to your existing ROM	Cover added to your existing ROM	Afegit a la biblioteca
+Crop to fill	Crop to fill	Retalla per a omplir
+Default controls restored	Default controls restored	Controls restablerts
+Delete ROM	Delete ROM	Suprimeix la ROM
+Delete ROM and save data	Delete ROM and save data	Suprimeix la ROM + estats guardats
+Delete ROM only	Delete ROM only	Suprimeix la ROM
+Delete ROM?	Delete ROM?	Suprimeix la ROM?
+Display and controls	Display and controls	Pantalla i controls
+Done	Done	Fet
+Down	Down	Avall
+Download ROM	Download ROM	Baixa
+Download incomplete or too large	Download incomplete or too large	La baixada ha fallat
+Downloading ROM and cover...	Downloading ROM and cover...	Descarregant...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Arrossega un botó o tria una opció
+Empty slot	Empty slot	Espai buit
+Emulator Menu	Emulator Menu	Menú
+Enter a title or creator	Enter a title or creator	Títol o autor
+Erase	Erase	Esborra
+Exit	Exit	Ix
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Tanca i torna a obrir l'app
+Exit to Q2-Pod	Exit to Q2-Pod	Ix a Q2 Pod
+Fade +	Fade +	Opacitat +
+Fade -	Fade -	Opacitat -
+Fast-forward: Off	Fast-forward: Off	Avanç ràpid: Desactivat
+Fast-forward: On	Fast-forward: On	Avanç ràpid: Activat
+Favorites	Favorites	Favorits
+File exceeds its size limit	File exceeds its size limit	Fitxer massa gran per a al Q2
+Filter: Nearest	Filter: Nearest	Filtre: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtre: Nítid
+Filters	Filters	Filtres
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Tancament forçat: Mantín Arrere + Centre
+Force close: Off	Force close: Off	Tancament forçat: Desactivat
+Free	Free	Gratis
+Game audio	Game audio	So del joc
+Game audio (on)	Game audio (on)	So del joc (activat)
+Game audio is selected	Game audio is selected	So del joc
+Game volume +	Game volume +	So del joc +
+Game volume -	Game volume -	So del joc -
+Game volume: %d%%	Game volume: %d%%	So del joc: %d%%
+Genre: %s	Genre: %s	Gènere: %s
+Get Games	Get Games	Aconsegueix jocs
+Installed	Installed	Instal·lat
+Integer Scale	Integer Scale	Escala entera
+Last played	Last played	Jugats fa poc
+Launch: Resume latest save state	Launch: Resume latest save state	Reprén l'última partida
+Launch: Start normally	Launch: Start normally	Inici normal
+Left	Left	Esquerre
+Library options	Library options	Biblioteca
+Library settings and games	Library settings and games	Configuració
+Load	Load	Carrega l'estat
+Load slot %02d?	Load slot %02d?	Carrega l'estat: %02d?
+Load state	Load state	Carrega l'estat
+Loaded slot %02d	Loaded slot %02d	Carregat: espai %02d
+Loading...	Loading...	Carregant...
+Menu	Menu	Menú
+Move, resize, or fade buttons	Move, resize, or fade buttons	Mou els botons
+Newest	Newest	Més nous
+Next	Next	Següent
+Next page	Next page	Següent
+Next slot	Next slot	Espai +
+No favorites yet	No favorites yet	Encara no hi ha preferits
+No recently played games	No recently played games	Cap joc recent
+No supported ROM in the free files	No supported ROM in the free files	Cap joc coincident
+Not enough memory to add Favorite	Not enough memory to add Favorite	Memòria insuficient
+Not enough memory to load Favorites	Not enough memory to load Favorites	Memòria insuficient
+Not enough memory to load play history	Not enough memory to load play history	Memòria insuficient
+Not enough memory to record play history	Not enough memory to record play history	Memòria insuficient
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Memòria insuficient
+Not enough memory to save play history	Not enough memory to save play history	Memòria insuficient
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Memòria insuficient: %ld MB / %ld MB
+Off	Off	Desactivat
+On	On	Activat
+Open itch.io on your phone	Open itch.io on your phone	Obre itch.io al telèfon
+Open the itch.io page for this download	Open the itch.io page for this download	Obre itch.io al telèfon
+Original aspect	Original aspect	Mida original
+Overwrite	Overwrite	Sobreescriu
+Overwrite slot %02d?	Overwrite slot %02d?	Sobreescriu: espai %02d?
+Paid	Paid	De pagament
+Physical buttons	Physical buttons	Botons
+Picture: %s	Picture: %s	Imatge: %s
+Platformer	Platformer	Plataformes
+Play	Play	Juga
+Play/Pause	Play/Pause	Reproducció/Pausa
+Popular	Popular	Populars
+Previous	Previous	Anterior
+Previous game restarted after ROM error	Previous game restarted after ROM error	No s'ha pogut obrir el joc
+Previous page	Previous page	Anterior
+Previous slot	Previous slot	Espai -
+Price: %s	Price: %s	Preu: %s
+Puzzle	Puzzle	Trencaclosques
+Q2 Now Playing	Q2 Now Playing	Reproduint
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	So no disponible
+Q2 audio request timed out	Q2 audio request timed out	So no disponible
+Q2 music	Q2 music	Música del Q2
+Q2 music (on)	Q2 music (on)	Música del Q2 (activat)
+Q2 music is selected	Q2 music is selected	Música del Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Afegit a la biblioteca
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Ja és a la biblioteca
+ROM and cover added to your library	ROM and cover added to your library	Afegit a la biblioteca
+ROM and save data deleted	ROM and save data deleted	ROM suprimida
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM suprimida
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM suprimida
+ROM library	ROM library	Biblioteca
+Recent	Recent	Recents
+Refresh ROMs and covers	Refresh ROMs and covers	Actualitza la biblioteca
+Reset controls	Reset controls	Restableix els controls
+Resume	Resume	Reprén
+Retry	Retry	Reintenta
+Return	Return	Arrere
+Right	Right	Dret
+Save	Save	Guarda
+Save data will be kept.	Save data will be kept.	Les partides es conservaran
+Save state	Save state	Guarda l'estat
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	No s'ha pogut carregar
+Save states	Save states	Estats guardats
+Saved	Saved	Guardat
+Saved to slot %02d	Saved to slot %02d	Guardat: espai %02d
+Scan with your phone	Scan with your phone	Escaneja amb el telèfon
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Fes servir la roda i Centre, o toca
+Search	Search	Busca
+Search games	Search games	Busca
+Select	Select	Tria
+Shared controls copied	Shared controls copied	Copia els controls
+Shooter	Shooter	Trets
+Simulation	Simulation	Simulació
+Size +	Size +	Mida +
+Size -	Size -	Mida -
+Slot %02d of %d	Slot %02d of %d	Espai %02d / %d
+Sort by: %s	Sort by: %s	Ordena per: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Espai
+Speed: %dx	Speed: %dx	Velocitat: %dx
+Strategy	Strategy	Estratègia
+Stretch to fill	Stretch to fill	Estira per a omplir
+Swipe down to browse your games.	Swipe down to browse your games.	Llisca avall per a veure els jocs
+Switching output...	Switching output...	Canviant...
+System	System	Sistema
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Toca el cor d'un joc per a afegir-lo
+Tap an option to cycle through choices	Tap an option to cycle through choices	Toca una opció per a canviar-la
+This ROM is already in your library	This ROM is already in your library	Ja és a la biblioteca
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	També se suprimiran les partides
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Fitxer massa gran per a al Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Fitxer massa gran per a al Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Se substituirà l'estat guardat
+This slot is empty	This slot is empty	Espai buit
+Title (A-Z)	Title (A-Z)	Títol (A-Z)
+Title or creator	Title or creator	Títol o autor
+Top Rated	Top Rated	Més ben valorats
+Touch button	Touch button	Botons tàctils
+Touch buttons	Touch buttons	Botons tàctils
+Unassigned	Unassigned	Sense assignar
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Es perdrà el progrés no guardat
+Up	Up	Amunt
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Fes servir la roda i Centre, o toca
+View / support on itch.io	View / support on itch.io	Mostra a itch.io
+View on itch.io	View on itch.io	Mostra a itch.io
+Wait for the current download to finish	Wait for the current download to finish	Espera que acabi la baixada
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Canviant...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Suprimeix també les partides
+[x] Also delete save data	[x] Also delete save data	[x] Suprimeix també les partides
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io està ocupat. Torna-ho a provar
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io està ocupat. Torna-ho a provar

@@ -1,0 +1,217 @@
+# Čeština
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  krytí %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Akční
+Adventure	Adventure	Adventura
+All	All	Vše
+Apply	Apply	Použít
+Assign action	Assign action	Přiřadit akci
+Audio	Audio	Zvuk
+Back	Back	Zpět
+Back to emulator menu	Back to emulator menu	Zpět
+Browse	Browse	Procházet
+Cancel	Cancel	Zrušit
+Centre	Centre	Střed
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Kontrola itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Kontrola itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Vyberte, co tlačítko dělá
+Choose next overlay	Choose next overlay	Další tlačítko
+Choose source console	Choose source console	Vyberte konzoli
+Choose the console to update.	Choose the console to update.	Vyberte konzoli
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Vyberte tlačítka zobrazená ve hře
+Clear	Clear	Vymazat
+Clear filters	Clear filters	Vymazat
+Close this game before deleting it	Close this game before deleting it	Nejprve zavřete tuto hru
+Confirm deletion	Confirm deletion	Smazat ROM?
+Console: %s	Console: %s	Konzole: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Knihovna: Cover Flow
+Consoles: List view	Consoles: List view	Knihovna: Seznam
+Continue to confirmation	Continue to confirmation	Pokračovat
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Zkopírujte hry do: .emuhub/ROMs/
+Copy control layout	Copy control layout	Kopírovat ovládání
+Copy shared controls to %s.	Copy shared controls to %s.	Kopírovat ovládání: %s
+Could not delete the ROM	Could not delete the ROM	Nelze smazat
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Zvuk není dostupný
+Could not load slot %02d	Could not load slot %02d	Nelze načíst: pozice %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Zvuk není dostupný
+Could not open game audio	Could not open game audio	Zvuk není dostupný
+Could not open this ROM	Could not open this ROM	Hru nelze otevřít
+Could not preserve the current game	Could not preserve the current game	Nelze uložit
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Bez připojení. Zkontrolujte Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Něco se nepovedlo. Zkuste znovu
+Could not read the staged download	Could not read the staged download	Stahování selhalo
+Could not request Q2 audio	Could not request Q2 audio	Zvuk není dostupný
+Could not restore game audio on the card	Could not restore game audio on the card	Zvuk není dostupný
+Could not save Favorites	Could not save Favorites	Nelze uložit
+Could not save app settings	Could not save app settings	Nelze uložit
+Could not save control layout	Could not save control layout	Nelze uložit
+Could not save slot %02d	Could not save slot %02d	Nelze uložit: pozice %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Na kartu nelze zapsat
+Could not set force-close shortcut	Could not set force-close shortcut	Nelze uložit
+Could not start the itch.io helper	Could not start the itch.io helper	Něco se nepovedlo. Zkuste znovu
+Could not write in-game save	Could not write in-game save	Nelze uložit
+Could not write to the SD card	Could not write to the SD card	Na kartu nelze zapsat
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Něco se nepovedlo. Zkuste znovu
+Cover added to your existing ROM	Cover added to your existing ROM	Přidáno do knihovny
+Crop to fill	Crop to fill	Oříznout
+Default controls restored	Default controls restored	Ovládání obnoveno
+Delete ROM	Delete ROM	Smazat ROM
+Delete ROM and save data	Delete ROM and save data	Smazat ROM + uložené stavy
+Delete ROM only	Delete ROM only	Smazat ROM
+Delete ROM?	Delete ROM?	Smazat ROM?
+Display and controls	Display and controls	Obraz a ovládání
+Done	Done	Hotovo
+Down	Down	Dolů
+Download ROM	Download ROM	Stáhnout
+Download incomplete or too large	Download incomplete or too large	Stahování selhalo
+Downloading ROM and cover...	Downloading ROM and cover...	Stahování...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Přetáhněte tlačítko nebo vyberte
+Empty slot	Empty slot	Prázdná pozice
+Emulator Menu	Emulator Menu	Nabídka
+Enter a title or creator	Enter a title or creator	Název nebo autor
+Erase	Erase	Smazat
+Exit	Exit	Ukončit
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Zavřete a znovu otevřete aplikaci
+Exit to Q2-Pod	Exit to Q2-Pod	Zpět do Q2 Pod
+Fade +	Fade +	Krytí +
+Fade -	Fade -	Krytí -
+Fast-forward: Off	Fast-forward: Off	Zrychlení: Vyp.
+Fast-forward: On	Fast-forward: On	Zrychlení: Zap.
+Favorites	Favorites	Oblíbené
+File exceeds its size limit	File exceeds its size limit	Soubor je pro Q2 příliš velký
+Filter: Nearest	Filter: Nearest	Filtr: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtr: Ostrý
+Filters	Filters	Filtry
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Vynutit zavření: Držet Zpět + Střed
+Force close: Off	Force close: Off	Vynutit zavření: Vyp.
+Free	Free	Zdarma
+Game audio	Game audio	Zvuk hry
+Game audio (on)	Game audio (on)	Zvuk hry (zap.)
+Game audio is selected	Game audio is selected	Zvuk hry
+Game volume +	Game volume +	Zvuk hry +
+Game volume -	Game volume -	Zvuk hry -
+Game volume: %d%%	Game volume: %d%%	Zvuk hry: %d%%
+Genre: %s	Genre: %s	Žánr: %s
+Get Games	Get Games	Získat hry
+Installed	Installed	Nainstalováno
+Integer Scale	Integer Scale	Celočíselně
+Last played	Last played	Nedávno hrané
+Launch: Resume latest save state	Launch: Resume latest save state	Poslední uložená pozice
+Launch: Start normally	Launch: Start normally	Spustit normálně
+Left	Left	Levý
+Library options	Library options	Knihovna
+Library settings and games	Library settings and games	Nastavení
+Load	Load	Načíst stav
+Load slot %02d?	Load slot %02d?	Načíst stav: %02d?
+Load state	Load state	Načíst stav
+Loaded slot %02d	Loaded slot %02d	Načteno: pozice %02d
+Loading...	Loading...	Načítání...
+Menu	Menu	Nabídka
+Move, resize, or fade buttons	Move, resize, or fade buttons	Přesunout tlačítka
+Newest	Newest	Nejnovější
+Next	Next	Další
+Next page	Next page	Další
+Next slot	Next slot	Pozice +
+No favorites yet	No favorites yet	Zatím žádné oblíbené
+No recently played games	No recently played games	Žádné nedávné hry
+No supported ROM in the free files	No supported ROM in the free files	Žádné odpovídající hry
+Not enough memory to add Favorite	Not enough memory to add Favorite	Málo paměti
+Not enough memory to load Favorites	Not enough memory to load Favorites	Málo paměti
+Not enough memory to load play history	Not enough memory to load play history	Málo paměti
+Not enough memory to record play history	Not enough memory to record play history	Málo paměti
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Málo paměti
+Not enough memory to save play history	Not enough memory to save play history	Málo paměti
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Málo paměti: %ld MB / %ld MB
+Off	Off	Vyp.
+On	On	Zap.
+Open itch.io on your phone	Open itch.io on your phone	Otevřete itch.io v telefonu
+Open the itch.io page for this download	Open the itch.io page for this download	Otevřete itch.io v telefonu
+Original aspect	Original aspect	Původní velikost
+Overwrite	Overwrite	Přepsat
+Overwrite slot %02d?	Overwrite slot %02d?	Přepsat: pozice %02d?
+Paid	Paid	Placené
+Physical buttons	Physical buttons	Tlačítka
+Picture: %s	Picture: %s	Obraz: %s
+Platformer	Platformer	Plošinovka
+Play	Play	Hrát
+Play/Pause	Play/Pause	Přehrát/Pauza
+Popular	Popular	Oblíbené
+Previous	Previous	Předchozí
+Previous game restarted after ROM error	Previous game restarted after ROM error	Hru nelze otevřít
+Previous page	Previous page	Předchozí
+Previous slot	Previous slot	Pozice -
+Price: %s	Price: %s	Cena: %s
+Puzzle	Puzzle	Logická
+Q2 Now Playing	Q2 Now Playing	Právě hraje
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Zvuk není dostupný
+Q2 audio request timed out	Q2 audio request timed out	Zvuk není dostupný
+Q2 music	Q2 music	Hudba Q2
+Q2 music (on)	Q2 music (on)	Hudba Q2 (zap.)
+Q2 music is selected	Q2 music is selected	Hudba Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Přidáno do knihovny
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Už je v knihovně
+ROM and cover added to your library	ROM and cover added to your library	Přidáno do knihovny
+ROM and save data deleted	ROM and save data deleted	ROM smazána
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM smazána
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM smazána
+ROM library	ROM library	Knihovna
+Recent	Recent	Nedávné
+Refresh ROMs and covers	Refresh ROMs and covers	Obnovit knihovnu
+Reset controls	Reset controls	Obnovit ovládání
+Resume	Resume	Pokračovat
+Retry	Retry	Zkusit znovu
+Return	Return	Zpět
+Right	Right	Pravý
+Save	Save	Uložit
+Save data will be kept.	Save data will be kept.	Uložené pozice zůstanou
+Save state	Save state	Uložit stav
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Nelze načíst
+Save states	Save states	Uložené stavy
+Saved	Saved	Uloženo
+Saved to slot %02d	Saved to slot %02d	Uloženo: pozice %02d
+Scan with your phone	Scan with your phone	Naskenujte telefonem
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Použijte kolečko a Střed, nebo klepněte
+Search	Search	Hledat
+Search games	Search games	Hledat
+Select	Select	Vybrat
+Shared controls copied	Shared controls copied	Kopírovat ovládání
+Shooter	Shooter	Střílečka
+Simulation	Simulation	Simulace
+Size +	Size +	Velikost +
+Size -	Size -	Velikost -
+Slot %02d of %d	Slot %02d of %d	Pozice %02d / %d
+Sort by: %s	Sort by: %s	Řadit podle: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Mezera
+Speed: %dx	Speed: %dx	Rychlost: %dx
+Strategy	Strategy	Strategie
+Stretch to fill	Stretch to fill	Roztáhnout
+Swipe down to browse your games.	Swipe down to browse your games.	Přejetím dolů zobrazíte hry
+Switching output...	Switching output...	Přepínání...
+System	System	Systém
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Klepnutím na srdce hru přidáte
+Tap an option to cycle through choices	Tap an option to cycle through choices	Klepnutím možnost změníte
+This ROM is already in your library	This ROM is already in your library	Už je v knihovně
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Smažou se i uložené pozice
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Soubor je pro Q2 příliš velký
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Soubor je pro Q2 příliš velký
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Uložený stav bude nahrazen
+This slot is empty	This slot is empty	Prázdná pozice
+Title (A-Z)	Title (A-Z)	Název (A-Z)
+Title or creator	Title or creator	Název nebo autor
+Top Rated	Top Rated	Nejlépe hodnocené
+Touch button	Touch button	Dotyková tlačítka
+Touch buttons	Touch buttons	Dotyková tlačítka
+Unassigned	Unassigned	Nepřiřazeno
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Neuložený postup se ztratí
+Up	Up	Nahoru
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Použijte kolečko a Střed, nebo klepněte
+View / support on itch.io	View / support on itch.io	Zobrazit na itch.io
+View on itch.io	View on itch.io	Zobrazit na itch.io
+Wait for the current download to finish	Wait for the current download to finish	Počkejte na konec stahování
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Přepínání...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Smazat i uložené pozice
+[x] Also delete save data	[x] Also delete save data	[x] Smazat i uložené pozice
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io je zaneprázdněné. Zkuste později
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io je zaneprázdněné. Zkuste později

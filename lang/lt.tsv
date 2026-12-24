@@ -1,0 +1,217 @@
+# Lietuvių
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  nepermatomumas %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Veiksmo
+Adventure	Adventure	Nuotykių
+All	All	Viskas
+Apply	Apply	Taikyti
+Assign action	Assign action	Priskirti veiksmą
+Audio	Audio	Garsas
+Back	Back	Atgal
+Back to emulator menu	Back to emulator menu	Atgal
+Browse	Browse	Naršyti
+Cancel	Cancel	Atšaukti
+Centre	Centre	Centras
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Tikrinama itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Tikrinama itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Pasirinkite mygtuko veiksmą
+Choose next overlay	Choose next overlay	Kitas mygtukas
+Choose source console	Choose source console	Pasirinkite konsolę
+Choose the console to update.	Choose the console to update.	Pasirinkite konsolę
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Pasirinkite žaidimo mygtukus
+Clear	Clear	Išvalyti
+Clear filters	Clear filters	Išvalyti
+Close this game before deleting it	Close this game before deleting it	Pirma uždarykite žaidimą
+Confirm deletion	Confirm deletion	Ištrinti ROM?
+Console: %s	Console: %s	Konsolė: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Biblioteka: Cover Flow
+Consoles: List view	Consoles: List view	Biblioteka: Sąrašas
+Continue to confirmation	Continue to confirmation	Tęsti
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Kopijuokite žaidimus į: .emuhub/ROMs/
+Copy control layout	Copy control layout	Kopijuoti valdymą
+Copy shared controls to %s.	Copy shared controls to %s.	Kopijuoti valdymą: %s
+Could not delete the ROM	Could not delete the ROM	Nepavyko ištrinti
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Garsas neprieinamas
+Could not load slot %02d	Could not load slot %02d	Nepavyko įkelti: vieta %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Garsas neprieinamas
+Could not open game audio	Could not open game audio	Garsas neprieinamas
+Could not open this ROM	Could not open this ROM	Nepavyko atverti žaidimo
+Could not preserve the current game	Could not preserve the current game	Nepavyko išsaugoti
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Nėra ryšio. Patikrinkite Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Kažkas nepavyko. Bandykite dar kartą
+Could not read the staged download	Could not read the staged download	Atsisiųsti nepavyko
+Could not request Q2 audio	Could not request Q2 audio	Garsas neprieinamas
+Could not restore game audio on the card	Could not restore game audio on the card	Garsas neprieinamas
+Could not save Favorites	Could not save Favorites	Nepavyko išsaugoti
+Could not save app settings	Could not save app settings	Nepavyko išsaugoti
+Could not save control layout	Could not save control layout	Nepavyko išsaugoti
+Could not save slot %02d	Could not save slot %02d	Nepavyko išsaugoti: vieta %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Nepavyko rašyti į kortelę
+Could not set force-close shortcut	Could not set force-close shortcut	Nepavyko išsaugoti
+Could not start the itch.io helper	Could not start the itch.io helper	Kažkas nepavyko. Bandykite dar kartą
+Could not write in-game save	Could not write in-game save	Nepavyko išsaugoti
+Could not write to the SD card	Could not write to the SD card	Nepavyko rašyti į kortelę
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Kažkas nepavyko. Bandykite dar kartą
+Cover added to your existing ROM	Cover added to your existing ROM	Pridėta į biblioteką
+Crop to fill	Crop to fill	Apkarpyti
+Default controls restored	Default controls restored	Valdymas atstatytas
+Delete ROM	Delete ROM	Ištrinti ROM
+Delete ROM and save data	Delete ROM and save data	Ištrinti ROM + išsaugotos būsenos
+Delete ROM only	Delete ROM only	Ištrinti ROM
+Delete ROM?	Delete ROM?	Ištrinti ROM?
+Display and controls	Display and controls	Ekranas ir valdymas
+Done	Done	Baigta
+Down	Down	Žemyn
+Download ROM	Download ROM	Atsisiųsti
+Download incomplete or too large	Download incomplete or too large	Atsisiųsti nepavyko
+Downloading ROM and cover...	Downloading ROM and cover...	Atsisiunčiama...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Vilkite mygtuką arba pasirinkite
+Empty slot	Empty slot	Tuščia vieta
+Emulator Menu	Emulator Menu	Meniu
+Enter a title or creator	Enter a title or creator	Pavadinimas ar autorius
+Erase	Erase	Trinti
+Exit	Exit	Išeiti
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Uždarykite ir vėl atverkite programą
+Exit to Q2-Pod	Exit to Q2-Pod	Išeiti į Q2 Pod
+Fade +	Fade +	Ryškum. +
+Fade -	Fade -	Ryškum. -
+Fast-forward: Off	Fast-forward: Off	Pagreitinti: Išjungta
+Fast-forward: On	Fast-forward: On	Pagreitinti: Įjungta
+Favorites	Favorites	Mėgstamiausi
+File exceeds its size limit	File exceeds its size limit	Failas per didelis Q2
+Filter: Nearest	Filter: Nearest	Filtras: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtras: Ryškus
+Filters	Filters	Filtrai
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Priverstinai uždaryti: Laikyti Atgal + Centras
+Force close: Off	Force close: Off	Priverstinai uždaryti: Išjungta
+Free	Free	Nemokamas
+Game audio	Game audio	Žaidimo garsas
+Game audio (on)	Game audio (on)	Žaidimo garsas (įjungta)
+Game audio is selected	Game audio is selected	Žaidimo garsas
+Game volume +	Game volume +	Žaidimo garsas +
+Game volume -	Game volume -	Žaidimo garsas -
+Game volume: %d%%	Game volume: %d%%	Žaidimo garsas: %d%%
+Genre: %s	Genre: %s	Žanras: %s
+Get Games	Get Games	Gauti žaidimų
+Installed	Installed	Įdiegta
+Integer Scale	Integer Scale	Sveikas mastelis
+Last played	Last played	Neseniai žaisti
+Launch: Resume latest save state	Launch: Resume latest save state	Tęsti nuo įrašo
+Launch: Start normally	Launch: Start normally	Paleisti įprastai
+Left	Left	Kairysis
+Library options	Library options	Biblioteka
+Library settings and games	Library settings and games	Nustatymai
+Load	Load	Įkelti būseną
+Load slot %02d?	Load slot %02d?	Įkelti būseną: %02d?
+Load state	Load state	Įkelti būseną
+Loaded slot %02d	Loaded slot %02d	Įkelta: vieta %02d
+Loading...	Loading...	Įkeliama...
+Menu	Menu	Meniu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Perkelti mygtukus
+Newest	Newest	Naujausi
+Next	Next	Kitas
+Next page	Next page	Kitas
+Next slot	Next slot	Vieta +
+No favorites yet	No favorites yet	Dar nėra mėgstamų
+No recently played games	No recently played games	Nėra naujausių žaidimų
+No supported ROM in the free files	No supported ROM in the free files	Nėra tinkamų žaidimų
+Not enough memory to add Favorite	Not enough memory to add Favorite	Trūksta atminties
+Not enough memory to load Favorites	Not enough memory to load Favorites	Trūksta atminties
+Not enough memory to load play history	Not enough memory to load play history	Trūksta atminties
+Not enough memory to record play history	Not enough memory to record play history	Trūksta atminties
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Trūksta atminties
+Not enough memory to save play history	Not enough memory to save play history	Trūksta atminties
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Trūksta atminties: %ld MB / %ld MB
+Off	Off	Išjungta
+On	On	Įjungta
+Open itch.io on your phone	Open itch.io on your phone	Atverkite itch.io telefone
+Open the itch.io page for this download	Open the itch.io page for this download	Atverkite itch.io telefone
+Original aspect	Original aspect	Originalus dydis
+Overwrite	Overwrite	Perrašyti
+Overwrite slot %02d?	Overwrite slot %02d?	Perrašyti: vieta %02d?
+Paid	Paid	Mokamas
+Physical buttons	Physical buttons	Mygtukai
+Picture: %s	Picture: %s	Vaizdas: %s
+Platformer	Platformer	Platformų
+Play	Play	Žaisti
+Play/Pause	Play/Pause	Groti/Pauzė
+Popular	Popular	Populiarūs
+Previous	Previous	Ankstesnis
+Previous game restarted after ROM error	Previous game restarted after ROM error	Nepavyko atverti žaidimo
+Previous page	Previous page	Ankstesnis
+Previous slot	Previous slot	Vieta -
+Price: %s	Price: %s	Kaina: %s
+Puzzle	Puzzle	Galvosūkis
+Q2 Now Playing	Q2 Now Playing	Groja dabar
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Garsas neprieinamas
+Q2 audio request timed out	Q2 audio request timed out	Garsas neprieinamas
+Q2 music	Q2 music	Q2 muzika
+Q2 music (on)	Q2 music (on)	Q2 muzika (įjungta)
+Q2 music is selected	Q2 music is selected	Q2 muzika
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Pridėta į biblioteką
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Jau yra bibliotekoje
+ROM and cover added to your library	ROM and cover added to your library	Pridėta į biblioteką
+ROM and save data deleted	ROM and save data deleted	ROM ištrintas
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM ištrintas
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM ištrintas
+ROM library	ROM library	Biblioteka
+Recent	Recent	Neseniai grotos
+Refresh ROMs and covers	Refresh ROMs and covers	Atnaujinti biblioteką
+Reset controls	Reset controls	Atstatyti valdymą
+Resume	Resume	Tęsti
+Retry	Retry	Bandyti dar kartą
+Return	Return	Atgal
+Right	Right	Dešinysis
+Save	Save	Išsaugoti
+Save data will be kept.	Save data will be kept.	Įrašai liks
+Save state	Save state	Išsaugoti būseną
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Nepavyko įkelti
+Save states	Save states	Išsaugotos būsenos
+Saved	Saved	Išsaugota
+Saved to slot %02d	Saved to slot %02d	Išsaugota: vieta %02d
+Scan with your phone	Scan with your phone	Nuskaitykite telefonu
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Naudokite ratuką ir Centrą arba lieskite
+Search	Search	Paieška
+Search games	Search games	Paieška
+Select	Select	Rinktis
+Shared controls copied	Shared controls copied	Kopijuoti valdymą
+Shooter	Shooter	Šaudyklė
+Simulation	Simulation	Simuliacija
+Size +	Size +	Dydis +
+Size -	Size -	Dydis -
+Slot %02d of %d	Slot %02d of %d	Vieta %02d / %d
+Sort by: %s	Sort by: %s	Rikiuoti: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Tarpas
+Speed: %dx	Speed: %dx	Greitis: %dx
+Strategy	Strategy	Strategija
+Stretch to fill	Stretch to fill	Ištempti
+Swipe down to browse your games.	Swipe down to browse your games.	Braukite žemyn, kad matytumėte žaidimus
+Switching output...	Switching output...	Perjungiama...
+System	System	Sistema
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Palieskite žaidimo širdelę
+Tap an option to cycle through choices	Tap an option to cycle through choices	Bakstelėkite, kad pakeistumėte
+This ROM is already in your library	This ROM is already in your library	Jau yra bibliotekoje
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Įrašai taip pat bus ištrinti
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Failas per didelis Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Failas per didelis Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Išsaugota būsena bus pakeista
+This slot is empty	This slot is empty	Tuščia vieta
+Title (A-Z)	Title (A-Z)	Pavadinimas (A-Z)
+Title or creator	Title or creator	Pavadinimas ar autorius
+Top Rated	Top Rated	Geriausiai įvertinti
+Touch button	Touch button	Lietimo mygtukai
+Touch buttons	Touch buttons	Lietimo mygtukai
+Unassigned	Unassigned	Nepriskirta
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Neišsaugota eiga bus prarasta
+Up	Up	Aukštyn
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Naudokite ratuką ir Centrą arba lieskite
+View / support on itch.io	View / support on itch.io	Žiūrėti itch.io
+View on itch.io	View on itch.io	Žiūrėti itch.io
+Wait for the current download to finish	Wait for the current download to finish	Palaukite, kol atsisiųs
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Perjungiama...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Trinti ir įrašus
+[x] Also delete save data	[x] Also delete save data	[x] Trinti ir įrašus
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io užimta. Bandykite vėliau
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io užimta. Bandykite vėliau

@@ -1,0 +1,217 @@
+# Dansk
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  dækning %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Action
+Adventure	Adventure	Eventyr
+All	All	Alle
+Apply	Apply	Anvend
+Assign action	Assign action	Tildel handling
+Audio	Audio	Lyd
+Back	Back	Tilbage
+Back to emulator menu	Back to emulator menu	Tilbage
+Browse	Browse	Gennemse
+Cancel	Cancel	Annuller
+Centre	Centre	Midten
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Tjekker itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Tjekker itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Vælg hvad knappen gør
+Choose next overlay	Choose next overlay	Næste knap
+Choose source console	Choose source console	Vælg en konsol
+Choose the console to update.	Choose the console to update.	Vælg en konsol
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Vælg knapperne der vises i spil
+Clear	Clear	Ryd
+Clear filters	Clear filters	Ryd
+Close this game before deleting it	Close this game before deleting it	Luk først dette spil
+Confirm deletion	Confirm deletion	Slet ROM?
+Console: %s	Console: %s	Konsol: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Bibliotek: Cover Flow
+Consoles: List view	Consoles: List view	Bibliotek: Liste
+Continue to confirmation	Continue to confirmation	Fortsæt
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Kopiér spil til: .emuhub/ROMs/
+Copy control layout	Copy control layout	Kopiér styring
+Copy shared controls to %s.	Copy shared controls to %s.	Kopiér styring: %s
+Could not delete the ROM	Could not delete the ROM	Kunne ikke slette
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Lyd er ikke tilgængelig
+Could not load slot %02d	Could not load slot %02d	Kunne ikke indlæse: plads %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Lyd er ikke tilgængelig
+Could not open game audio	Could not open game audio	Lyd er ikke tilgængelig
+Could not open this ROM	Could not open this ROM	Kunne ikke åbne spillet
+Could not preserve the current game	Could not preserve the current game	Kunne ikke gemme
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Ingen forbindelse. Tjek Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Noget gik galt. Prøv igen
+Could not read the staged download	Could not read the staged download	Hentning mislykkedes
+Could not request Q2 audio	Could not request Q2 audio	Lyd er ikke tilgængelig
+Could not restore game audio on the card	Could not restore game audio on the card	Lyd er ikke tilgængelig
+Could not save Favorites	Could not save Favorites	Kunne ikke gemme
+Could not save app settings	Could not save app settings	Kunne ikke gemme
+Could not save control layout	Could not save control layout	Kunne ikke gemme
+Could not save slot %02d	Could not save slot %02d	Kunne ikke gemme: plads %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Kunne ikke skrive til kortet
+Could not set force-close shortcut	Could not set force-close shortcut	Kunne ikke gemme
+Could not start the itch.io helper	Could not start the itch.io helper	Noget gik galt. Prøv igen
+Could not write in-game save	Could not write in-game save	Kunne ikke gemme
+Could not write to the SD card	Could not write to the SD card	Kunne ikke skrive til kortet
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Noget gik galt. Prøv igen
+Cover added to your existing ROM	Cover added to your existing ROM	Føjet til biblioteket
+Crop to fill	Crop to fill	Beskær til fuld
+Default controls restored	Default controls restored	Styring nulstillet
+Delete ROM	Delete ROM	Slet ROM
+Delete ROM and save data	Delete ROM and save data	Slet ROM + gemte tilstande
+Delete ROM only	Delete ROM only	Slet ROM
+Delete ROM?	Delete ROM?	Slet ROM?
+Display and controls	Display and controls	Skærm og styring
+Done	Done	Færdig
+Down	Down	Ned
+Download ROM	Download ROM	Hent
+Download incomplete or too large	Download incomplete or too large	Hentning mislykkedes
+Downloading ROM and cover...	Downloading ROM and cover...	Downloader...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Træk en knap eller vælg
+Empty slot	Empty slot	Tom plads
+Emulator Menu	Emulator Menu	Menu
+Enter a title or creator	Enter a title or creator	Titel eller skaber
+Erase	Erase	Slet tegn
+Exit	Exit	Afslut
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Luk og genåbn appen
+Exit to Q2-Pod	Exit to Q2-Pod	Afslut til Q2 Pod
+Fade +	Fade +	Dækn. +
+Fade -	Fade -	Dækn. -
+Fast-forward: Off	Fast-forward: Off	Hurtigt frem: Fra
+Fast-forward: On	Fast-forward: On	Hurtigt frem: Til
+Favorites	Favorites	Favoritter
+File exceeds its size limit	File exceeds its size limit	Filen er for stor til Q2
+Filter: Nearest	Filter: Nearest	Filter: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filter: Skarp
+Filters	Filters	Filtre
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Tvangsluk: Hold Tilbage + Midten
+Force close: Off	Force close: Off	Tvangsluk: Fra
+Free	Free	Gratis
+Game audio	Game audio	Spillyd
+Game audio (on)	Game audio (on)	Spillyd (til)
+Game audio is selected	Game audio is selected	Spillyd
+Game volume +	Game volume +	Spillyd +
+Game volume -	Game volume -	Spillyd -
+Game volume: %d%%	Game volume: %d%%	Spillyd: %d%%
+Genre: %s	Genre: %s	Genre: %s
+Get Games	Get Games	Hent spil
+Installed	Installed	Installeret
+Integer Scale	Integer Scale	Heltalsskala
+Last played	Last played	Spillet for nylig
+Launch: Resume latest save state	Launch: Resume latest save state	Genoptag sidste gem
+Launch: Start normally	Launch: Start normally	Start normalt
+Left	Left	Venstre
+Library options	Library options	Bibliotek
+Library settings and games	Library settings and games	Indstillinger
+Load	Load	Indlæs tilstand
+Load slot %02d?	Load slot %02d?	Indlæs tilstand: %02d?
+Load state	Load state	Indlæs tilstand
+Loaded slot %02d	Loaded slot %02d	Indlæst: plads %02d
+Loading...	Loading...	Indlæser...
+Menu	Menu	Menu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Flyt knapper
+Newest	Newest	Nyeste
+Next	Next	Næste
+Next page	Next page	Næste
+Next slot	Next slot	Plads +
+No favorites yet	No favorites yet	Ingen favoritter endnu
+No recently played games	No recently played games	Ingen nylige spil
+No supported ROM in the free files	No supported ROM in the free files	Ingen spil matcher
+Not enough memory to add Favorite	Not enough memory to add Favorite	Ikke nok hukommelse
+Not enough memory to load Favorites	Not enough memory to load Favorites	Ikke nok hukommelse
+Not enough memory to load play history	Not enough memory to load play history	Ikke nok hukommelse
+Not enough memory to record play history	Not enough memory to record play history	Ikke nok hukommelse
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Ikke nok hukommelse
+Not enough memory to save play history	Not enough memory to save play history	Ikke nok hukommelse
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Ikke nok hukommelse: %ld MB / %ld MB
+Off	Off	Fra
+On	On	Til
+Open itch.io on your phone	Open itch.io on your phone	Åbn itch.io på din telefon
+Open the itch.io page for this download	Open the itch.io page for this download	Åbn itch.io på din telefon
+Original aspect	Original aspect	Original størrelse
+Overwrite	Overwrite	Overskriv
+Overwrite slot %02d?	Overwrite slot %02d?	Overskriv: plads %02d?
+Paid	Paid	Betalt
+Physical buttons	Physical buttons	Knapper
+Picture: %s	Picture: %s	Billede: %s
+Platformer	Platformer	Platform
+Play	Play	Spil
+Play/Pause	Play/Pause	Afspil/Pause
+Popular	Popular	Populære
+Previous	Previous	Forrige
+Previous game restarted after ROM error	Previous game restarted after ROM error	Kunne ikke åbne spillet
+Previous page	Previous page	Forrige
+Previous slot	Previous slot	Plads -
+Price: %s	Price: %s	Pris: %s
+Puzzle	Puzzle	Puslespil
+Q2 Now Playing	Q2 Now Playing	Afspilles nu
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Lyd er ikke tilgængelig
+Q2 audio request timed out	Q2 audio request timed out	Lyd er ikke tilgængelig
+Q2 music	Q2 music	Q2-musik
+Q2 music (on)	Q2 music (on)	Q2-musik (til)
+Q2 music is selected	Q2 music is selected	Q2-musik
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Føjet til biblioteket
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Findes allerede i biblioteket
+ROM and cover added to your library	ROM and cover added to your library	Føjet til biblioteket
+ROM and save data deleted	ROM and save data deleted	ROM slettet
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM slettet
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM slettet
+ROM library	ROM library	Bibliotek
+Recent	Recent	Senest afspillet
+Refresh ROMs and covers	Refresh ROMs and covers	Opdater bibliotek
+Reset controls	Reset controls	Nulstil styring
+Resume	Resume	Genoptag
+Retry	Retry	Prøv igen
+Return	Return	Tilbage
+Right	Right	Højre
+Save	Save	Gem
+Save data will be kept.	Save data will be kept.	Gemte spil bevares
+Save state	Save state	Gem tilstand
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Kunne ikke indlæse
+Save states	Save states	Gemte tilstande
+Saved	Saved	Gemt
+Saved to slot %02d	Saved to slot %02d	Gemt: plads %02d
+Scan with your phone	Scan with your phone	Scan med din telefon
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Brug hjulet og Midten, eller tryk
+Search	Search	Søg
+Search games	Search games	Søg
+Select	Select	Vælg
+Shared controls copied	Shared controls copied	Kopiér styring
+Shooter	Shooter	Skydespil
+Simulation	Simulation	Simulation
+Size +	Size +	Str. +
+Size -	Size -	Str. -
+Slot %02d of %d	Slot %02d of %d	Plads %02d / %d
+Sort by: %s	Sort by: %s	Sortér efter: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Mellemr.
+Speed: %dx	Speed: %dx	Hastighed: %dx
+Strategy	Strategy	Strategi
+Stretch to fill	Stretch to fill	Stræk til fuld
+Swipe down to browse your games.	Swipe down to browse your games.	Stryg ned for at se dine spil
+Switching output...	Switching output...	Skifter...
+System	System	System
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Tryk på et spils hjerte for at tilføje
+Tap an option to cycle through choices	Tap an option to cycle through choices	Tryk på et valg for at ændre det
+This ROM is already in your library	This ROM is already in your library	Findes allerede i biblioteket
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Gemte spil slettes også
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Filen er for stor til Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Filen er for stor til Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Den gemte tilstand erstattes
+This slot is empty	This slot is empty	Tom plads
+Title (A-Z)	Title (A-Z)	Titel (A-Z)
+Title or creator	Title or creator	Titel eller skaber
+Top Rated	Top Rated	Bedst bedømte
+Touch button	Touch button	Touchknapper
+Touch buttons	Touch buttons	Touchknapper
+Unassigned	Unassigned	Ikke tildelt
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Ikke-gemte fremskridt går tabt
+Up	Up	Op
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Brug hjulet og Midten, eller tryk
+View / support on itch.io	View / support on itch.io	Vis på itch.io
+View on itch.io	View on itch.io	Vis på itch.io
+Wait for the current download to finish	Wait for the current download to finish	Vent til hentningen er færdig
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Skifter...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Slet også gemte spil
+[x] Also delete save data	[x] Also delete save data	[x] Slet også gemte spil
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io er optaget. Prøv senere
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io er optaget. Prøv senere

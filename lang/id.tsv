@@ -1,0 +1,217 @@
+# Bahasa Indonesia
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  opasitas %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Aksi
+Adventure	Adventure	Petualangan
+All	All	Semua
+Apply	Apply	Terapkan
+Assign action	Assign action	Tetapkan aksi
+Audio	Audio	Suara
+Back	Back	Kembali
+Back to emulator menu	Back to emulator menu	Kembali
+Browse	Browse	Jelajah
+Cancel	Cancel	Batal
+Centre	Centre	Tengah
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Memeriksa itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Memeriksa itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Pilih fungsi tombol
+Choose next overlay	Choose next overlay	Tombol berikutnya
+Choose source console	Choose source console	Pilih konsol
+Choose the console to update.	Choose the console to update.	Pilih konsol
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Pilih tombol yang tampil saat main
+Clear	Clear	Kosongkan
+Clear filters	Clear filters	Kosongkan
+Close this game before deleting it	Close this game before deleting it	Tutup game ini dulu
+Confirm deletion	Confirm deletion	Hapus ROM?
+Console: %s	Console: %s	Konsol: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Pustaka: Cover Flow
+Consoles: List view	Consoles: List view	Pustaka: Daftar
+Continue to confirmation	Continue to confirmation	Lanjutkan
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Salin game ke: .emuhub/ROMs/
+Copy control layout	Copy control layout	Salin kontrol
+Copy shared controls to %s.	Copy shared controls to %s.	Salin kontrol: %s
+Could not delete the ROM	Could not delete the ROM	Gagal menghapus
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Suara tidak tersedia
+Could not load slot %02d	Could not load slot %02d	Gagal memuat: slot %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Suara tidak tersedia
+Could not open game audio	Could not open game audio	Suara tidak tersedia
+Could not open this ROM	Could not open this ROM	Game tidak dapat dibuka
+Could not preserve the current game	Could not preserve the current game	Gagal menyimpan
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Tidak ada koneksi. Periksa Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Terjadi kesalahan. Coba lagi
+Could not read the staged download	Could not read the staged download	Unduhan gagal
+Could not request Q2 audio	Could not request Q2 audio	Suara tidak tersedia
+Could not restore game audio on the card	Could not restore game audio on the card	Suara tidak tersedia
+Could not save Favorites	Could not save Favorites	Gagal menyimpan
+Could not save app settings	Could not save app settings	Gagal menyimpan
+Could not save control layout	Could not save control layout	Gagal menyimpan
+Could not save slot %02d	Could not save slot %02d	Gagal menyimpan: slot %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Tidak dapat menulis ke kartu
+Could not set force-close shortcut	Could not set force-close shortcut	Gagal menyimpan
+Could not start the itch.io helper	Could not start the itch.io helper	Terjadi kesalahan. Coba lagi
+Could not write in-game save	Could not write in-game save	Gagal menyimpan
+Could not write to the SD card	Could not write to the SD card	Tidak dapat menulis ke kartu
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Terjadi kesalahan. Coba lagi
+Cover added to your existing ROM	Cover added to your existing ROM	Ditambahkan ke pustaka
+Crop to fill	Crop to fill	Potong penuh
+Default controls restored	Default controls restored	Kontrol diatur ulang
+Delete ROM	Delete ROM	Hapus ROM
+Delete ROM and save data	Delete ROM and save data	Hapus ROM + status tersimpan
+Delete ROM only	Delete ROM only	Hapus ROM
+Delete ROM?	Delete ROM?	Hapus ROM?
+Display and controls	Display and controls	Layar dan kontrol
+Done	Done	Selesai
+Down	Down	Bawah
+Download ROM	Download ROM	Unduh
+Download incomplete or too large	Download incomplete or too large	Unduhan gagal
+Downloading ROM and cover...	Downloading ROM and cover...	Mengunduh...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Seret tombol atau pilih opsi
+Empty slot	Empty slot	Slot kosong
+Emulator Menu	Emulator Menu	Menu
+Enter a title or creator	Enter a title or creator	Judul atau pembuat
+Erase	Erase	Hapus
+Exit	Exit	Keluar
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Tutup lalu buka lagi aplikasi
+Exit to Q2-Pod	Exit to Q2-Pod	Keluar ke Q2 Pod
+Fade +	Fade +	Opas. +
+Fade -	Fade -	Opas. -
+Fast-forward: Off	Fast-forward: Off	Maju cepat: Mati
+Fast-forward: On	Fast-forward: On	Maju cepat: Nyala
+Favorites	Favorites	Favorit
+File exceeds its size limit	File exceeds its size limit	Berkas terlalu besar untuk Q2
+Filter: Nearest	Filter: Nearest	Filter: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filter: Tajam
+Filters	Filters	Filter
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Tutup paksa: Tahan Kembali + Tengah
+Force close: Off	Force close: Off	Tutup paksa: Mati
+Free	Free	Gratis
+Game audio	Game audio	Suara game
+Game audio (on)	Game audio (on)	Suara game (nyala)
+Game audio is selected	Game audio is selected	Suara game
+Game volume +	Game volume +	Suara game +
+Game volume -	Game volume -	Suara game -
+Game volume: %d%%	Game volume: %d%%	Suara game: %d%%
+Genre: %s	Genre: %s	Genre: %s
+Get Games	Get Games	Dapatkan game
+Installed	Installed	Terpasang
+Integer Scale	Integer Scale	Skala bulat
+Last played	Last played	Baru dimainkan
+Launch: Resume latest save state	Launch: Resume latest save state	Lanjut simpanan terakhir
+Launch: Start normally	Launch: Start normally	Mulai normal
+Left	Left	Kiri
+Library options	Library options	Pustaka
+Library settings and games	Library settings and games	Pengaturan
+Load	Load	Muat status
+Load slot %02d?	Load slot %02d?	Muat status: %02d?
+Load state	Load state	Muat status
+Loaded slot %02d	Loaded slot %02d	Dimuat: slot %02d
+Loading...	Loading...	Memuat...
+Menu	Menu	Menu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Pindahkan tombol
+Newest	Newest	Terbaru
+Next	Next	Berikutnya
+Next page	Next page	Berikutnya
+Next slot	Next slot	Slot +
+No favorites yet	No favorites yet	Belum ada favorit
+No recently played games	No recently played games	Belum ada game terbaru
+No supported ROM in the free files	No supported ROM in the free files	Tidak ada game yang cocok
+Not enough memory to add Favorite	Not enough memory to add Favorite	Memori tidak cukup
+Not enough memory to load Favorites	Not enough memory to load Favorites	Memori tidak cukup
+Not enough memory to load play history	Not enough memory to load play history	Memori tidak cukup
+Not enough memory to record play history	Not enough memory to record play history	Memori tidak cukup
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Memori tidak cukup
+Not enough memory to save play history	Not enough memory to save play history	Memori tidak cukup
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Memori tidak cukup: %ld MB / %ld MB
+Off	Off	Mati
+On	On	Nyala
+Open itch.io on your phone	Open itch.io on your phone	Buka itch.io di ponsel
+Open the itch.io page for this download	Open the itch.io page for this download	Buka itch.io di ponsel
+Original aspect	Original aspect	Ukuran asli
+Overwrite	Overwrite	Timpa
+Overwrite slot %02d?	Overwrite slot %02d?	Timpa: slot %02d?
+Paid	Paid	Berbayar
+Physical buttons	Physical buttons	Tombol
+Picture: %s	Picture: %s	Gambar: %s
+Platformer	Platformer	Platform
+Play	Play	Main
+Play/Pause	Play/Pause	Putar/Jeda
+Popular	Popular	Populer
+Previous	Previous	Sebelumnya
+Previous game restarted after ROM error	Previous game restarted after ROM error	Game tidak dapat dibuka
+Previous page	Previous page	Sebelumnya
+Previous slot	Previous slot	Slot -
+Price: %s	Price: %s	Harga: %s
+Puzzle	Puzzle	Teka-teki
+Q2 Now Playing	Q2 Now Playing	Sedang diputar
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Suara tidak tersedia
+Q2 audio request timed out	Q2 audio request timed out	Suara tidak tersedia
+Q2 music	Q2 music	Musik Q2
+Q2 music (on)	Q2 music (on)	Musik Q2 (nyala)
+Q2 music is selected	Q2 music is selected	Musik Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Ditambahkan ke pustaka
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Sudah ada di pustaka
+ROM and cover added to your library	ROM and cover added to your library	Ditambahkan ke pustaka
+ROM and save data deleted	ROM and save data deleted	ROM dihapus
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM dihapus
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM dihapus
+ROM library	ROM library	Pustaka
+Recent	Recent	Terbaru
+Refresh ROMs and covers	Refresh ROMs and covers	Segarkan pustaka
+Reset controls	Reset controls	Atur ulang kontrol
+Resume	Resume	Lanjutkan
+Retry	Retry	Coba lagi
+Return	Return	Kembali
+Right	Right	Kanan
+Save	Save	Simpan
+Save data will be kept.	Save data will be kept.	Simpanan tetap ada
+Save state	Save state	Simpan status
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Gagal memuat
+Save states	Save states	Status tersimpan
+Saved	Saved	Tersimpan
+Saved to slot %02d	Saved to slot %02d	Tersimpan: slot %02d
+Scan with your phone	Scan with your phone	Pindai dengan ponsel
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Pakai roda dan Tengah, atau ketuk
+Search	Search	Cari
+Search games	Search games	Cari
+Select	Select	Pilih
+Shared controls copied	Shared controls copied	Salin kontrol
+Shooter	Shooter	Tembak-tembakan
+Simulation	Simulation	Simulasi
+Size +	Size +	Ukuran +
+Size -	Size -	Ukuran -
+Slot %02d of %d	Slot %02d of %d	Slot %02d / %d
+Sort by: %s	Sort by: %s	Urutkan: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Spasi
+Speed: %dx	Speed: %dx	Kecepatan: %dx
+Strategy	Strategy	Strategi
+Stretch to fill	Stretch to fill	Regang penuh
+Swipe down to browse your games.	Swipe down to browse your games.	Geser ke bawah untuk melihat game
+Switching output...	Switching output...	Beralih...
+System	System	Sistem
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Ketuk hati game untuk menambahkan
+Tap an option to cycle through choices	Tap an option to cycle through choices	Ketuk opsi untuk mengubahnya
+This ROM is already in your library	This ROM is already in your library	Sudah ada di pustaka
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Simpanan juga akan dihapus
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Berkas terlalu besar untuk Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Berkas terlalu besar untuk Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Status tersimpan akan diganti
+This slot is empty	This slot is empty	Slot kosong
+Title (A-Z)	Title (A-Z)	Judul (A-Z)
+Title or creator	Title or creator	Judul atau pembuat
+Top Rated	Top Rated	Nilai tertinggi
+Touch button	Touch button	Tombol sentuh
+Touch buttons	Touch buttons	Tombol sentuh
+Unassigned	Unassigned	Belum ditetapkan
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Kemajuan yang belum disimpan hilang
+Up	Up	Atas
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Pakai roda dan Tengah, atau ketuk
+View / support on itch.io	View / support on itch.io	Lihat di itch.io
+View on itch.io	View on itch.io	Lihat di itch.io
+Wait for the current download to finish	Wait for the current download to finish	Tunggu unduhan selesai
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Beralih...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Hapus simpanan juga
+[x] Also delete save data	[x] Also delete save data	[x] Hapus simpanan juga
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io sibuk. Coba lagi nanti
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io sibuk. Coba lagi nanti

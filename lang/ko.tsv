@@ -1,0 +1,217 @@
+# 한국어
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  불투명도 %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	액션
+Adventure	Adventure	어드벤처
+All	All	전체
+Apply	Apply	적용
+Assign action	Assign action	동작 지정
+Audio	Audio	소리
+Back	Back	뒤로
+Back to emulator menu	Back to emulator menu	뒤로
+Browse	Browse	둘러보기
+Cancel	Cancel	취소
+Centre	Centre	가운데
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	itch.io 확인 중... (%d)
+Checking itch.io...	Checking itch.io...	itch.io 확인 중...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	버튼 동작 선택
+Choose next overlay	Choose next overlay	다음 버튼
+Choose source console	Choose source console	기종 선택
+Choose the console to update.	Choose the console to update.	기종 선택
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	게임 중 표시할 버튼 선택
+Clear	Clear	지우기
+Clear filters	Clear filters	지우기
+Close this game before deleting it	Close this game before deleting it	먼저 이 게임을 닫으세요
+Confirm deletion	Confirm deletion	ROM 삭제?
+Console: %s	Console: %s	기종: %s
+Consoles: Cover Flow	Consoles: Cover Flow	라이브러리: Cover Flow
+Consoles: List view	Consoles: List view	라이브러리: 목록
+Continue to confirmation	Continue to confirmation	계속
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	게임 복사 위치: .emuhub/ROMs/
+Copy control layout	Copy control layout	조작 설정 복사
+Copy shared controls to %s.	Copy shared controls to %s.	조작 설정 복사: %s
+Could not delete the ROM	Could not delete the ROM	삭제할 수 없음
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	소리를 사용할 수 없음
+Could not load slot %02d	Could not load slot %02d	불러올 수 없음: 슬롯 %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	소리를 사용할 수 없음
+Could not open game audio	Could not open game audio	소리를 사용할 수 없음
+Could not open this ROM	Could not open this ROM	게임을 열 수 없음
+Could not preserve the current game	Could not preserve the current game	저장할 수 없음
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	연결 없음. Wi-Fi 확인
+Could not read the itch.io catalog	Could not read the itch.io catalog	문제가 발생했습니다. 다시 시도
+Could not read the staged download	Could not read the staged download	다운로드 실패
+Could not request Q2 audio	Could not request Q2 audio	소리를 사용할 수 없음
+Could not restore game audio on the card	Could not restore game audio on the card	소리를 사용할 수 없음
+Could not save Favorites	Could not save Favorites	저장할 수 없음
+Could not save app settings	Could not save app settings	저장할 수 없음
+Could not save control layout	Could not save control layout	저장할 수 없음
+Could not save slot %02d	Could not save slot %02d	저장할 수 없음: 슬롯 %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	카드에 쓸 수 없음
+Could not set force-close shortcut	Could not set force-close shortcut	저장할 수 없음
+Could not start the itch.io helper	Could not start the itch.io helper	문제가 발생했습니다. 다시 시도
+Could not write in-game save	Could not write in-game save	저장할 수 없음
+Could not write to the SD card	Could not write to the SD card	카드에 쓸 수 없음
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	문제가 발생했습니다. 다시 시도
+Cover added to your existing ROM	Cover added to your existing ROM	라이브러리에 추가됨
+Crop to fill	Crop to fill	잘라 채우기
+Default controls restored	Default controls restored	조작이 초기화됨
+Delete ROM	Delete ROM	ROM 삭제
+Delete ROM and save data	Delete ROM and save data	ROM 삭제 + 상태 저장
+Delete ROM only	Delete ROM only	ROM 삭제
+Delete ROM?	Delete ROM?	ROM 삭제?
+Display and controls	Display and controls	화면 및 조작
+Done	Done	완료
+Down	Down	아래
+Download ROM	Download ROM	다운로드
+Download incomplete or too large	Download incomplete or too large	다운로드 실패
+Downloading ROM and cover...	Downloading ROM and cover...	다운로드 중...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	버튼을 끌거나 항목 선택
+Empty slot	Empty slot	빈 슬롯
+Emulator Menu	Emulator Menu	메뉴
+Enter a title or creator	Enter a title or creator	제목 또는 제작자
+Erase	Erase	지움
+Exit	Exit	종료
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	앱을 닫고 다시 여세요
+Exit to Q2-Pod	Exit to Q2-Pod	Q2 Pod으로 나가기
+Fade +	Fade +	불투명도 +
+Fade -	Fade -	불투명도 -
+Fast-forward: Off	Fast-forward: Off	빨리 감기: 끔
+Fast-forward: On	Fast-forward: On	빨리 감기: 켬
+Favorites	Favorites	즐겨찾기
+File exceeds its size limit	File exceeds its size limit	Q2에는 너무 큰 파일
+Filter: Nearest	Filter: Nearest	필터: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	필터: 선명하게
+Filters	Filters	필터
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	강제 종료: 뒤로 + 가운데 길게
+Force close: Off	Force close: Off	강제 종료: 끔
+Free	Free	무료
+Game audio	Game audio	게임 소리
+Game audio (on)	Game audio (on)	게임 소리 (켬)
+Game audio is selected	Game audio is selected	게임 소리
+Game volume +	Game volume +	게임 소리 +
+Game volume -	Game volume -	게임 소리 -
+Game volume: %d%%	Game volume: %d%%	게임 소리: %d%%
+Genre: %s	Genre: %s	장르: %s
+Get Games	Get Games	게임 받기
+Installed	Installed	설치됨
+Integer Scale	Integer Scale	정수 배율
+Last played	Last played	최근 플레이
+Launch: Resume latest save state	Launch: Resume latest save state	마지막 저장 이어하기
+Launch: Start normally	Launch: Start normally	일반 시작
+Left	Left	왼쪽
+Library options	Library options	라이브러리
+Library settings and games	Library settings and games	설정
+Load	Load	상태 불러오기
+Load slot %02d?	Load slot %02d?	상태 불러오기: %02d?
+Load state	Load state	상태 불러오기
+Loaded slot %02d	Loaded slot %02d	불러옴: 슬롯 %02d
+Loading...	Loading...	불러오는 중...
+Menu	Menu	메뉴
+Move, resize, or fade buttons	Move, resize, or fade buttons	버튼 이동 및 크기
+Newest	Newest	최신
+Next	Next	다음
+Next page	Next page	다음
+Next slot	Next slot	슬롯 +
+No favorites yet	No favorites yet	즐겨찾기 없음
+No recently played games	No recently played games	최근 게임 없음
+No supported ROM in the free files	No supported ROM in the free files	일치하는 게임 없음
+Not enough memory to add Favorite	Not enough memory to add Favorite	메모리 부족
+Not enough memory to load Favorites	Not enough memory to load Favorites	메모리 부족
+Not enough memory to load play history	Not enough memory to load play history	메모리 부족
+Not enough memory to record play history	Not enough memory to record play history	메모리 부족
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	메모리 부족
+Not enough memory to save play history	Not enough memory to save play history	메모리 부족
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	메모리 부족: %ld MB / %ld MB
+Off	Off	끔
+On	On	켬
+Open itch.io on your phone	Open itch.io on your phone	휴대폰에서 itch.io 열기
+Open the itch.io page for this download	Open the itch.io page for this download	휴대폰에서 itch.io 열기
+Original aspect	Original aspect	원본 비율
+Overwrite	Overwrite	덮어쓰기
+Overwrite slot %02d?	Overwrite slot %02d?	덮어쓰기: 슬롯 %02d?
+Paid	Paid	유료
+Physical buttons	Physical buttons	버튼
+Picture: %s	Picture: %s	화면: %s
+Platformer	Platformer	플랫폼
+Play	Play	플레이
+Play/Pause	Play/Pause	재생/일시정지
+Popular	Popular	인기
+Previous	Previous	이전
+Previous game restarted after ROM error	Previous game restarted after ROM error	게임을 열 수 없음
+Previous page	Previous page	이전
+Previous slot	Previous slot	슬롯 -
+Price: %s	Price: %s	가격: %s
+Puzzle	Puzzle	퍼즐
+Q2 Now Playing	Q2 Now Playing	지금 재생 중
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	소리를 사용할 수 없음
+Q2 audio request timed out	Q2 audio request timed out	소리를 사용할 수 없음
+Q2 music	Q2 music	Q2 음악
+Q2 music (on)	Q2 music (on)	Q2 음악 (켬)
+Q2 music is selected	Q2 music is selected	Q2 음악
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	라이브러리에 추가됨
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	이미 라이브러리에 있음
+ROM and cover added to your library	ROM and cover added to your library	라이브러리에 추가됨
+ROM and save data deleted	ROM and save data deleted	ROM 삭제됨
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM 삭제됨
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM 삭제됨
+ROM library	ROM library	라이브러리
+Recent	Recent	최근 재생
+Refresh ROMs and covers	Refresh ROMs and covers	라이브러리 새로고침
+Reset controls	Reset controls	조작 초기화
+Resume	Resume	재개
+Retry	Retry	다시 시도
+Return	Return	뒤로
+Right	Right	오른쪽
+Save	Save	저장
+Save data will be kept.	Save data will be kept.	저장 데이터는 유지됩니다
+Save state	Save state	상태 저장하기
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	불러올 수 없음
+Save states	Save states	상태 저장
+Saved	Saved	저장됨
+Saved to slot %02d	Saved to slot %02d	저장됨: 슬롯 %02d
+Scan with your phone	Scan with your phone	휴대폰으로 스캔
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	휠과 가운데 버튼 또는 터치
+Search	Search	검색
+Search games	Search games	검색
+Select	Select	선택
+Shared controls copied	Shared controls copied	조작 설정 복사
+Shooter	Shooter	슈팅
+Simulation	Simulation	시뮬레이션
+Size +	Size +	크기 +
+Size -	Size -	크기 -
+Slot %02d of %d	Slot %02d of %d	슬롯 %02d / %d
+Sort by: %s	Sort by: %s	정렬: %s
+Sort: %s	Sort: %s	%s
+Space	Space	띄어쓰기
+Speed: %dx	Speed: %dx	속도: %dx
+Strategy	Strategy	전략
+Stretch to fill	Stretch to fill	늘려 채우기
+Swipe down to browse your games.	Swipe down to browse your games.	아래로 밀어 게임 보기
+Switching output...	Switching output...	전환 중...
+System	System	시스템
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	하트를 눌러 추가
+Tap an option to cycle through choices	Tap an option to cycle through choices	항목을 눌러 변경
+This ROM is already in your library	This ROM is already in your library	이미 라이브러리에 있음
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	저장과 상태도 삭제됩니다
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Q2에는 너무 큰 파일
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Q2에는 너무 큰 파일
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	저장된 상태가 교체됩니다
+This slot is empty	This slot is empty	빈 슬롯
+Title (A-Z)	Title (A-Z)	제목 (A-Z)
+Title or creator	Title or creator	제목 또는 제작자
+Top Rated	Top Rated	높은 평점
+Touch button	Touch button	터치 버튼
+Touch buttons	Touch buttons	터치 버튼
+Unassigned	Unassigned	미지정
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	저장하지 않은 진행이 사라집니다
+Up	Up	위
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	휠과 가운데 버튼 또는 터치
+View / support on itch.io	View / support on itch.io	itch.io에서 보기
+View on itch.io	View on itch.io	itch.io에서 보기
+Wait for the current download to finish	Wait for the current download to finish	다운로드가 끝날 때까지 기다리세요
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	전환 중...
+[ ] Also delete save data	[ ] Also delete save data	[ ] 저장 데이터도 삭제
+[x] Also delete save data	[x] Also delete save data	[x] 저장 데이터도 삭제
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io가 혼잡합니다. 나중에 다시
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io가 혼잡합니다. 나중에 다시

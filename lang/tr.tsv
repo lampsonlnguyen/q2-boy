@@ -1,0 +1,217 @@
+# Türkçe
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  opaklık %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Aksiyon
+Adventure	Adventure	Macera
+All	All	Tümü
+Apply	Apply	Uygula
+Assign action	Assign action	Eylem ata
+Audio	Audio	Ses
+Back	Back	Geri
+Back to emulator menu	Back to emulator menu	Geri
+Browse	Browse	Gözat
+Cancel	Cancel	İptal
+Centre	Centre	Orta
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	itch.io denetleniyor... (%d)
+Checking itch.io...	Checking itch.io...	itch.io denetleniyor...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Tuşun işlevini seçin
+Choose next overlay	Choose next overlay	Sonraki tuş
+Choose source console	Choose source console	Bir konsol seçin
+Choose the console to update.	Choose the console to update.	Bir konsol seçin
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Oyunda görünecek tuşları seçin
+Clear	Clear	Temizle
+Clear filters	Clear filters	Temizle
+Close this game before deleting it	Close this game before deleting it	Önce bu oyunu kapatın
+Confirm deletion	Confirm deletion	ROM'u sil?
+Console: %s	Console: %s	Konsol: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Kitaplık: Cover Flow
+Consoles: List view	Consoles: List view	Kitaplık: Liste
+Continue to confirmation	Continue to confirmation	Devam
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Oyunları buraya kopyalayın: .emuhub/ROMs/
+Copy control layout	Copy control layout	Kontrolleri kopyala
+Copy shared controls to %s.	Copy shared controls to %s.	Kontrolleri kopyala: %s
+Could not delete the ROM	Could not delete the ROM	Silinemedi
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Ses kullanılamıyor
+Could not load slot %02d	Could not load slot %02d	Yüklenemedi: yuva %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Ses kullanılamıyor
+Could not open game audio	Could not open game audio	Ses kullanılamıyor
+Could not open this ROM	Could not open this ROM	Oyun açılamadı
+Could not preserve the current game	Could not preserve the current game	Kaydedilemedi
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Bağlantı yok. Wi-Fi'yi denetleyin
+Could not read the itch.io catalog	Could not read the itch.io catalog	Bir sorun oluştu. Yeniden deneyin
+Could not read the staged download	Could not read the staged download	İndirme başarısız
+Could not request Q2 audio	Could not request Q2 audio	Ses kullanılamıyor
+Could not restore game audio on the card	Could not restore game audio on the card	Ses kullanılamıyor
+Could not save Favorites	Could not save Favorites	Kaydedilemedi
+Could not save app settings	Could not save app settings	Kaydedilemedi
+Could not save control layout	Could not save control layout	Kaydedilemedi
+Could not save slot %02d	Could not save slot %02d	Kaydedilemedi: yuva %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Karta yazılamadı
+Could not set force-close shortcut	Could not set force-close shortcut	Kaydedilemedi
+Could not start the itch.io helper	Could not start the itch.io helper	Bir sorun oluştu. Yeniden deneyin
+Could not write in-game save	Could not write in-game save	Kaydedilemedi
+Could not write to the SD card	Could not write to the SD card	Karta yazılamadı
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Bir sorun oluştu. Yeniden deneyin
+Cover added to your existing ROM	Cover added to your existing ROM	Kitaplığa eklendi
+Crop to fill	Crop to fill	Kırparak doldur
+Default controls restored	Default controls restored	Kontroller sıfırlandı
+Delete ROM	Delete ROM	ROM'u sil
+Delete ROM and save data	Delete ROM and save data	ROM'u sil + durum kayıtları
+Delete ROM only	Delete ROM only	ROM'u sil
+Delete ROM?	Delete ROM?	ROM'u sil?
+Display and controls	Display and controls	Ekran ve kontroller
+Done	Done	Bitti
+Down	Down	Aşağı
+Download ROM	Download ROM	İndir
+Download incomplete or too large	Download incomplete or too large	İndirme başarısız
+Downloading ROM and cover...	Downloading ROM and cover...	İndiriliyor...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Tuşu sürükleyin ya da seçin
+Empty slot	Empty slot	Boş yuva
+Emulator Menu	Emulator Menu	Menü
+Enter a title or creator	Enter a title or creator	Ad veya yapımcı
+Erase	Erase	Sil
+Exit	Exit	Çık
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Uygulamayı kapatıp açın
+Exit to Q2-Pod	Exit to Q2-Pod	Q2 Pod'a çık
+Fade +	Fade +	Opaklık +
+Fade -	Fade -	Opaklık -
+Fast-forward: Off	Fast-forward: Off	Hızlı ileri: Kapalı
+Fast-forward: On	Fast-forward: On	Hızlı ileri: Açık
+Favorites	Favorites	Favoriler
+File exceeds its size limit	File exceeds its size limit	Dosya Q2 için çok büyük
+Filter: Nearest	Filter: Nearest	Filtre: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Filtre: Keskin
+Filters	Filters	Filtreler
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Zorla kapat: Geri + Orta basılı tut
+Force close: Off	Force close: Off	Zorla kapat: Kapalı
+Free	Free	Ücretsiz
+Game audio	Game audio	Oyun sesi
+Game audio (on)	Game audio (on)	Oyun sesi (açık)
+Game audio is selected	Game audio is selected	Oyun sesi
+Game volume +	Game volume +	Oyun sesi +
+Game volume -	Game volume -	Oyun sesi -
+Game volume: %d%%	Game volume: %d%%	Oyun sesi: %d%%
+Genre: %s	Genre: %s	Tür: %s
+Get Games	Get Games	Oyun al
+Installed	Installed	Yüklü
+Integer Scale	Integer Scale	Tam sayı ölçek
+Last played	Last played	Son oynananlar
+Launch: Resume latest save state	Launch: Resume latest save state	Son kayıttan sürdür
+Launch: Start normally	Launch: Start normally	Normal başlat
+Left	Left	Sol
+Library options	Library options	Kitaplık
+Library settings and games	Library settings and games	Ayarlar
+Load	Load	Durumu yükle
+Load slot %02d?	Load slot %02d?	Durumu yükle: %02d?
+Load state	Load state	Durumu yükle
+Loaded slot %02d	Loaded slot %02d	Yüklendi: yuva %02d
+Loading...	Loading...	Yükleniyor...
+Menu	Menu	Menü
+Move, resize, or fade buttons	Move, resize, or fade buttons	Tuşları taşı
+Newest	Newest	En yeni
+Next	Next	Sonraki
+Next page	Next page	Sonraki
+Next slot	Next slot	Yuva +
+No favorites yet	No favorites yet	Henüz favori yok
+No recently played games	No recently played games	Son oynanan yok
+No supported ROM in the free files	No supported ROM in the free files	Eşleşen oyun yok
+Not enough memory to add Favorite	Not enough memory to add Favorite	Yetersiz bellek
+Not enough memory to load Favorites	Not enough memory to load Favorites	Yetersiz bellek
+Not enough memory to load play history	Not enough memory to load play history	Yetersiz bellek
+Not enough memory to record play history	Not enough memory to record play history	Yetersiz bellek
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Yetersiz bellek
+Not enough memory to save play history	Not enough memory to save play history	Yetersiz bellek
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Yetersiz bellek: %ld MB / %ld MB
+Off	Off	Kapalı
+On	On	Açık
+Open itch.io on your phone	Open itch.io on your phone	Telefonunuzda itch.io'yu açın
+Open the itch.io page for this download	Open the itch.io page for this download	Telefonunuzda itch.io'yu açın
+Original aspect	Original aspect	Orijinal boyut
+Overwrite	Overwrite	Üzerine yaz
+Overwrite slot %02d?	Overwrite slot %02d?	Üzerine yaz: yuva %02d?
+Paid	Paid	Ücretli
+Physical buttons	Physical buttons	Tuşlar
+Picture: %s	Picture: %s	Görüntü: %s
+Platformer	Platformer	Platform
+Play	Play	Oyna
+Play/Pause	Play/Pause	Çal/Duraklat
+Popular	Popular	Popüler
+Previous	Previous	Önceki
+Previous game restarted after ROM error	Previous game restarted after ROM error	Oyun açılamadı
+Previous page	Previous page	Önceki
+Previous slot	Previous slot	Yuva -
+Price: %s	Price: %s	Fiyat: %s
+Puzzle	Puzzle	Bulmaca
+Q2 Now Playing	Q2 Now Playing	Şimdi çalıyor
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Ses kullanılamıyor
+Q2 audio request timed out	Q2 audio request timed out	Ses kullanılamıyor
+Q2 music	Q2 music	Q2 müziği
+Q2 music (on)	Q2 music (on)	Q2 müziği (açık)
+Q2 music is selected	Q2 music is selected	Q2 müziği
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Kitaplığa eklendi
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Zaten kitaplığınızda
+ROM and cover added to your library	ROM and cover added to your library	Kitaplığa eklendi
+ROM and save data deleted	ROM and save data deleted	ROM silindi
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM silindi
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM silindi
+ROM library	ROM library	Kitaplık
+Recent	Recent	Son çalınanlar
+Refresh ROMs and covers	Refresh ROMs and covers	Kitaplığı yenile
+Reset controls	Reset controls	Kontrolleri sıfırla
+Resume	Resume	Devam et
+Retry	Retry	Yeniden dene
+Return	Return	Geri
+Right	Right	Sağ
+Save	Save	Kaydet
+Save data will be kept.	Save data will be kept.	Kayıtlar korunacak
+Save state	Save state	Durumu kaydet
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Yüklenemedi
+Save states	Save states	Durum kayıtları
+Saved	Saved	Kaydedildi
+Saved to slot %02d	Saved to slot %02d	Kaydedildi: yuva %02d
+Scan with your phone	Scan with your phone	Telefonunuzla tarayın
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Tekerleği ve Orta'yı kullanın ya da dokunun
+Search	Search	Ara
+Search games	Search games	Ara
+Select	Select	Seç
+Shared controls copied	Shared controls copied	Kontrolleri kopyala
+Shooter	Shooter	Nişancı
+Simulation	Simulation	Simülasyon
+Size +	Size +	Boyut +
+Size -	Size -	Boyut -
+Slot %02d of %d	Slot %02d of %d	Yuva %02d / %d
+Sort by: %s	Sort by: %s	Sırala: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Boşluk
+Speed: %dx	Speed: %dx	Hız: %dx
+Strategy	Strategy	Strateji
+Stretch to fill	Stretch to fill	Uzatarak doldur
+Swipe down to browse your games.	Swipe down to browse your games.	Oyunlar için aşağı kaydırın
+Switching output...	Switching output...	Değiştiriliyor...
+System	System	Sistem
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Eklemek için kalbe dokunun
+Tap an option to cycle through choices	Tap an option to cycle through choices	Değiştirmek için dokunun
+This ROM is already in your library	This ROM is already in your library	Zaten kitaplığınızda
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Kayıtlar da silinecek
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Dosya Q2 için çok büyük
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Dosya Q2 için çok büyük
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Kayıtlı durum değiştirilecek
+This slot is empty	This slot is empty	Boş yuva
+Title (A-Z)	Title (A-Z)	Ad (A-Z)
+Title or creator	Title or creator	Ad veya yapımcı
+Top Rated	Top Rated	En beğenilen
+Touch button	Touch button	Dokunmatik tuşlar
+Touch buttons	Touch buttons	Dokunmatik tuşlar
+Unassigned	Unassigned	Atanmamış
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Kaydedilmemiş ilerleme kaybolacak
+Up	Up	Yukarı
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Tekerleği ve Orta'yı kullanın ya da dokunun
+View / support on itch.io	View / support on itch.io	itch.io'da gör
+View on itch.io	View on itch.io	itch.io'da gör
+Wait for the current download to finish	Wait for the current download to finish	İndirmenin bitmesini bekleyin
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Değiştiriliyor...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Kayıtları da sil
+[x] Also delete save data	[x] Also delete save data	[x] Kayıtları da sil
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io meşgul. Sonra deneyin
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io meşgul. Sonra deneyin

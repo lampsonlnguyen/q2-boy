@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "platform.h"
+#include "q2_lang.h"
 #include "library_paths.h"
 #include "itch.h"
 #include "libretro.h"
@@ -177,7 +178,7 @@ static enum Action confirm_action;
 static uint64_t wheel_time, notice_end, next_save;
 static unsigned physical_keys, touch_keys, pressed_this_frame;
 static unsigned pad_raw, pad_blocked, pad_keys, pad_pressed;
-static char notice[95];
+static char notice[256];
 static const char *data_dir = "/mnt/mmc/.emuhub/q2-boy";
 static LibraryPaths data_paths;
 static char game_base[PATH_CAP], legacy_game_base[PATH_CAP], config_file[PATH_CAP];
@@ -409,7 +410,7 @@ static bool inside_shape(int x, int y, int w, int h, int radius) {
     return shape_distance_squared(x, y, w, h, radius) < radius * radius;
 }
 static void status(const char *message) {
-    snprintf(notice, sizeof notice, "%s", message);
+    snprintf(notice, sizeof notice, "%s", q2l_text(message));
     notice_end = clock_ns() + 3000000000ull;
     dirty = 1;
 }
@@ -435,7 +436,24 @@ static void draw_mask(int x, int y, int width, int height, const void *mask_byte
         }
     }
 }
+/* The Q2 Pod language's texts (q2_lang.h): T a text, F a printf format. Names of games and files
+ * are never looked up. */
+#define T q2l_text
+#define F q2l_format
+typedef struct { uint32_t ink; int left, right; } LangInk;
+static void lang_put(void *context, int x, int y, unsigned alpha) {
+    const LangInk *c = context;
+    if (x < c->left || x >= c->right || y < 0 || y >= HEIGHT) return;
+    uint32_t *pixel = &canvas[y * WIDTH + x];
+    *pixel = alpha == 255 ? c->ink : blend_video(*pixel, c->ink, alpha);
+}
+/* text in one of the player's sizes (16, 20, 24) between x and limit, smaller when it's too long */
+static void lang_text(int x, int y, const char *value, uint32_t ink, int limit, int size) {
+    LangInk c = {ink, 0, WIDTH};
+    q2l_draw(value, q2l_fit(value, size, limit - x), size, x, y, limit, lang_put, &c);
+}
 static void text_at(int x, int y, const char *value, uint32_t ink, int limit) {
+    if (q2l_on()) { lang_text(x, y, value, ink, limit, 16); return; }
     for (; *value; ++value) {
         unsigned ch = (unsigned char)*value;
         unsigned a = ch < 32 || ch > 126 ? '?' - 32 : ch - 32;
@@ -465,9 +483,11 @@ static void put_button(int which, const char *label) {
         }
     }
     int label_width = 0;
-    for (const char *p = label; *p; ++p) label_width += advance[*p - 32];
+    label = T(label);
+    if (q2l_on()) label_width = q2l_width(label, q2l_fit(label, 16, b->size - 6));
+    else for (const char *p = label; *p; ++p) label_width += advance[*p - 32];
     text_at(b->x + (b->size - label_width) / 2, b->y + (h - 17) / 2,
-            label, WHITE, b->x + b->size);
+            label, WHITE, b->x + b->size - (q2l_on() ? (b->size - label_width) / 2 : 0));
 }
 static bool supports_action(enum CartridgeSystem system, unsigned keys) {
     if (system != SYSTEM_SNES && (keys & (KEY(X) | KEY(Y)))) return false;
@@ -648,10 +668,12 @@ static void draw_game(void) {
 }
 static void frame_bar(const char *title, const char *sub, const uint32_t stripes[4], bool show_stripes);
 static void menu_bar(const char *title, const char *sub);
-static void header(const char *title, const char *sub) {
+/* A menu page's top over a cleared screen; title and sub as they are (a game's name isn't looked up). */
+static void own_header(const char *title, const char *sub) {
     rect(0, 0, WIDTH, HEIGHT, DARK);
     menu_bar(title, sub);
 }
+static void header(const char *title, const char *sub) { own_header(T(title), T(sub)); }
 static int file_path(char *path, size_t capacity, const char *base, const char *ext) {
     int n = snprintf(path, capacity, "%s%s", base, ext);
     return n >= 0 && (size_t)n < capacity;
@@ -1158,10 +1180,10 @@ static void set_screen(enum Screen next) {
 }
 static bool do_state(enum Action a) {
     bool ok = state_io(a, slot);
-    char message[60];
-    snprintf(message, sizeof message, "%s slot %02d",
-             ok ? (a == SAVE ? "Saved to" : "Loaded") : (a == SAVE ? "Could not save" : "Could not load"),
-             slot + 1);
+    char message[192];
+    snprintf(message, sizeof message,
+             ok ? (a == SAVE ? F("Saved to slot %02d") : F("Loaded slot %02d"))
+                : (a == SAVE ? F("Could not save slot %02d") : F("Could not load slot %02d")), slot + 1);
     status(message);
     return ok;
 }
@@ -1430,6 +1452,7 @@ static bool scan_rom_directory(const char *directory, enum CartridgeSystem expec
         const char *name = entry->d_name;
         enum CartridgeSystem system = rom_system(name);
         bool legacy = expected == SYSTEM_COUNT;
+        if (strlen(name) >= sizeof ((Rom *)0)->name) continue;   /* readdir can return more than 255 bytes */
         if (name[0] == '.' || system == SYSTEM_COUNT || (!legacy && system != expected)) continue;
         char path[PATH_CAP];
         struct stat64 st;
@@ -1678,7 +1701,7 @@ static bool enough_memory(const char *path, enum CartridgeSystem system) {
                    (system == SYSTEM_GBA && use_dynarec ? 11 * 1024 : 0);
     if (avail_kb >= need_kb) return true;
     char message[95];
-    snprintf(message, sizeof message, "Not enough memory: needs %ld MB, %ld MB free",
+    snprintf(message, sizeof message, F("Not enough memory: needs %ld MB, %ld MB free"),
              (need_kb + 1023) / 1024, avail_kb / 1024);
     fprintf(stderr, "%s\n", message);
     status(message);
@@ -1857,7 +1880,7 @@ static void finish_rom(bool save) {
     if (!smoke) platform_audio_reset();
 }
 static void close_rom(void) { finish_rom(true); }
-typedef struct { int x, y, w, h; bool enabled; char label[96]; } MenuItem;
+typedef struct { int x, y, w, h; bool enabled; char label[256]; } MenuItem;
 enum { MENU_ITEM_LIMIT = ITCH_KEY_COUNT + 5 };
 static const char *const picture_modes[SCALE_COUNT] = {
     "Original aspect", "Crop to fill", "Stretch to fill", "Integer Scale"
@@ -1868,16 +1891,16 @@ static const char *filter_label(void) {
 
 static int menu_items(MenuItem *items) {
     int count = 0;
-    char label[96];
+    char label[256];
 #define ITEM(x_, y_, w_, h_, label_, enabled_) do { \
     MenuItem *m = &items[count++]; \
     *m = (MenuItem){x_, y_, w_, h_, enabled_, {0}}; \
-    snprintf(m->label, sizeof m->label, "%s", (label_)); \
+    snprintf(m->label, sizeof m->label, "%s", T(label_)); \
 } while (0)
     switch (screen) {
     case APP_MENU:
         ITEM(15, 52, 345, 40, resume_latest ? "Launch: Resume latest save state" : "Launch: Start normally", true);
-        snprintf(label, sizeof label, "Picture: %s", picture_modes[scaling]);
+        snprintf(label, sizeof label, F("Picture: %s"), T(picture_modes[scaling]));
         ITEM(15, 95, 345, 40, label, true);
         ITEM(15, 138, 345, 40, filter_label(), true);
         ITEM(15, 181, 345, 40, "Copy control layout", true);
@@ -1891,7 +1914,9 @@ static int menu_items(MenuItem *items) {
         ITEM(190, 55, 170, 32, "Filters", true);
         for (int row = 0; row < ROWS; ++row) {
             int i = itch_offset + row;
-            ITEM(15, 91 + row * 34, 345, 31, i < itch_count ? itch_games[i].title : "", i < itch_count && !itch_job.pid);
+            MenuItem *m = &items[count++];   /* a game's title: never looked up */
+            *m = (MenuItem){15, 91 + row * 34, 345, 31, i < itch_count && !itch_job.pid, {0}};
+            if (i < itch_count) snprintf(m->label, sizeof m->label, "%s", itch_games[i].title);
         }
         ITEM(15, 267, 109, 40, "Previous", !itch_job.pid && (itch_offset > 0 || itch_page > 0));
         ITEM(128, 267, 113, 40, itch_list_failed ? "Retry" : "Next",
@@ -1899,13 +1924,13 @@ static int menu_items(MenuItem *items) {
         ITEM(245, 267, 115, 40, "Back", true);
         break;
     case ITCH_FILTERS:
-        snprintf(label, sizeof label, "Console: %s", system_short[itch_draft.console]);
+        snprintf(label, sizeof label, F("Console: %s"), system_short[itch_draft.console]);
         ITEM(15, 55, 345, 43, label, true);
-        snprintf(label, sizeof label, "Price: %s", itch_price_labels[itch_draft.price]);
+        snprintf(label, sizeof label, F("Price: %s"), T(itch_price_labels[itch_draft.price]));
         ITEM(15, 104, 345, 43, label, true);
-        snprintf(label, sizeof label, "Genre: %s", itch_genre_labels[itch_draft.genre]);
+        snprintf(label, sizeof label, F("Genre: %s"), T(itch_genre_labels[itch_draft.genre]));
         ITEM(15, 153, 345, 43, label, true);
-        snprintf(label, sizeof label, "Sort by: %s", itch_order_labels[itch_draft.order]);
+        snprintf(label, sizeof label, F("Sort by: %s"), T(itch_order_labels[itch_draft.order]));
         ITEM(15, 202, 345, 43, label, true);
         ITEM(15, 264, 119, 43, "Clear filters", true);
         ITEM(138, 264, 108, 43, "Apply", true);
@@ -1953,7 +1978,7 @@ static int menu_items(MenuItem *items) {
         break;
     case BROWSER_OPTIONS:
         for (int i = 0; i < SORT_COUNT; ++i) {
-            snprintf(label, sizeof label, "%s%s", sort_labels[i], library.sort == i ? "  (current)" : "");
+            snprintf(label, sizeof label, "%s%s", T(sort_labels[i]), library.sort == i ? T("  (current)") : "");
             ITEM(35, 52 + i * 43, 305, 39, label, true);
         }
         ITEM(35, 138, 305, 39, library.list ? "Consoles: Cover Flow" : "Consoles: List view", true);
@@ -1964,7 +1989,7 @@ static int menu_items(MenuItem *items) {
         ITEM(190, 50, 170, 41, "Q2 Now Playing", native_supported && !pending_action);
         ITEM(15, 94, 345, 41, "Save states", true);
         ITEM(15, 138, 170, 41, fast ? "Fast-forward: On" : "Fast-forward: Off", true);
-        snprintf(label, sizeof label, "Speed: %dx", fast_rate);
+        snprintf(label, sizeof label, F("Speed: %dx"), fast_rate);
         ITEM(190, 138, 170, 41, label, true);
         ITEM(15, 182, 170, 41, "Display and controls", true);
         ITEM(190, 182, 170, 41, "Audio", true);
@@ -1979,7 +2004,7 @@ static int menu_items(MenuItem *items) {
         ITEM(15, 235, 345, 51, "Back", true);
         break;
     case SETTINGS:
-        snprintf(label, sizeof label, "Picture: %s", picture_modes[scaling]);
+        snprintf(label, sizeof label, F("Picture: %s"), T(picture_modes[scaling]));
         ITEM(15, 50, 345, 40, label, true);
         ITEM(15, 93, 345, 40, filter_label(), true);
         ITEM(15, 136, 345, 40, "Physical buttons", true);
@@ -1990,7 +2015,7 @@ static int menu_items(MenuItem *items) {
         break;
     case PHYSICAL:
         for (int i = 0; i < PHYSICAL_COUNT; ++i) {
-            snprintf(label, sizeof label, "%s: %s", physical_names[i], action_name(physical_map[i]));
+            snprintf(label, sizeof label, F("%s: %s"), T(physical_names[i]), T(action_name(physical_map[i])));
             ITEM(15, 49 + i * 43, 345, 39, label, true);
         }
         ITEM(15, 267, 345, 40, "Back", true);
@@ -2005,9 +2030,9 @@ static int menu_items(MenuItem *items) {
             if (k >= total) break;
             if (touch) {
                 int id = choices[k];
-                snprintf(label, sizeof label, "%s: %s", button_label(id, &buttons[id]),
-                         buttons[id].visible ? "On" : "Off");
-            } else snprintf(label, sizeof label, "%s", actions[choices[k]].name);
+                snprintf(label, sizeof label, F("%s: %s"), T(button_label(id, &buttons[id])),
+                         T(buttons[id].visible ? "On" : "Off"));
+            } else snprintf(label, sizeof label, "%s", T(actions[choices[k]].name));
             ITEM(15 + (i % 2) * 175, 58 + (i / 2) * 60, 170, 51, label, true);
         }
         ITEM(15, 252, 110, 49, "Previous page", page > 0);
@@ -2052,11 +2077,20 @@ static int glyph_index(unsigned char ch) {
 }
 
 static int text_width(const char *text, const unsigned char *widths) {
+    if (q2l_on()) return q2l_width(text, widths == advance_24 ? 24 : widths == advance_20 ? 20 : 16);
     int width = 0;
     for (; *text; ++text) width += widths[glyph_index((unsigned char)*text)];
     return width;
 }
 
+/* text in the middle of a box width wide at x */
+static void text_mid(int x, int y, int width, const char *label, uint32_t ink) {
+    if (q2l_on()) {
+        int size = q2l_fit(label, 16, width - 8);
+        x += (width - q2l_width(label, size)) / 2;
+        lang_text(x < 0 ? 0 : x, y, label, ink, x + q2l_width(label, size), 16);
+    } else text_at(x + (width - text_width(label, advance)) / 2, y, label, ink, x + width);
+}
 static int marquee_offset(int overflow, uint64_t now) {
     if (overflow <= 0 || now <= title_since) return 0;
     uint64_t ms = (now - title_since) / 1000000;
@@ -2076,6 +2110,14 @@ static void caption(int y, const char *label, uint32_t ink, int size, uint64_t n
     int x = (WIDTH - w) / 2;
     int max_width = WIDTH - CAPTION_EDGE * 2;
     if (w > max_width) x = CAPTION_EDGE - marquee_offset(w - max_width, now);
+    if (q2l_on()) {
+        LangInk c = {ink, CAPTION_EDGE, WIDTH - CAPTION_EDGE};
+        /* a message (it doesn't scroll: now is 0) is made to fit; a title scrolls */
+        int own = now || w <= max_width ? size : q2l_fit(label, size, max_width);
+        if (own != size) x = (WIDTH - q2l_width(label, own)) / 2;
+        q2l_draw(label, own, size, x, y, 100000, lang_put, &c);
+        return;
+    }
     for (; *label && x < WIDTH - CAPTION_EDGE; ++label) {
         int glyph = glyph_index((unsigned char)*label);
         const void *mask = title ? (const void *)&glyphs_24[glyph] : &glyphs_20[glyph];
@@ -2092,7 +2134,8 @@ static int slot_text_width(const char *s, int size) {
 static void slot_text(uint32_t *target, int x, int y, const char *s, uint32_t ink, int size) {
     uint32_t *saved = canvas;
     canvas = target;
-    if (size < 20) text_at(x, y, s, ink, WIDTH);
+    if (q2l_on()) lang_text(x, y, s, ink, WIDTH, size);
+    else if (size < 20) text_at(x, y, s, ink, WIDTH);
     else
         for (; *s; ++s) {
             int glyph = glyph_index((unsigned char)*s);
@@ -2172,6 +2215,7 @@ static void frame_body(int top, int bottom) {
 }
 /* text in the 24 px face at x, cut at limit */
 static void title_at(int x, int y, const char *s, uint32_t ink, int limit) {
+    if (q2l_on()) { lang_text(x, y, s, ink, limit, 24); return; }
     for (; *s; ++s) {
         int glyph = glyph_index((unsigned char)*s);
         if (x + advance_24[glyph] > limit) break;
@@ -2202,7 +2246,7 @@ static void menu_bar(const char *title, const char *sub) {
         text_at(24, 25, sub, BAR_INK_SOFT, 288);
     } else title_at(24, 10, title, BAR_INK, 288);
 }
-enum { MARK_CENTRE, MARK_WHEEL, MARK_PLAY };
+enum { MARK_CENTRE, MARK_WHEEL, MARK_PLAY, HINT_ROOM = 55 };
 static int hint_at(int x, int mark, const char *what) {
     const int y = FOOT_TOP + (HEIGHT - FOOT_TOP) / 2 - 3;
     const uint32_t ink = RGB(0xe6e6ea);
@@ -2222,6 +2266,12 @@ static int hint_at(int x, int mark, const char *what) {
         }
     if (mark == MARK_PLAY)
         for (int i = 0; i < 13; ++i) rect(x + 3 + i, y - 6 + i / 2, 1, 13 - (i / 2) * 2, ink);
+    what = T(what);
+    if (q2l_on()) {   /* three hints share the foot, left of the stripes */
+        int size = q2l_fit(what, 16, HINT_ROOM);
+        lang_text(x + 21, y - 9, what, ink, x + 21 + HINT_ROOM, 16);
+        return x + 21 + q2l_width(what, size) + 10;
+    }
     text_at(x + 21, y - 9, what, ink, WIDTH);
     return x + 21 + text_width(what, advance) + 12;
 }
@@ -2232,11 +2282,11 @@ static void frame_foot(void) {
 static void draw_shelf(const RomShelf *page, float position, int offset_y, uint64_t now) {
     if (!shelf_has_games(page)) {
         bool recent = page == &shelves[RECENT];
-        caption(111 + offset_y, recent ? "No recently played games" : "No favorites yet", WHITE, 24, 0);
+        caption(111 + offset_y, T(recent ? "No recently played games" : "No favorites yet"), WHITE, 24, 0);
         const char *hint = rom_count ? (recent ? "Swipe down to browse your games."
                                               : "Tap a game's heart to add it here.")
                                     : "Copy ROMs to .emuhub/ROMs/<system>.";
-        text_at((WIDTH - text_width(hint, advance)) / 2, 154 + offset_y, hint, GRAY, WIDTH);
+        text_mid(16, 154 + offset_y, WIDTH - 32, T(hint), GRAY);
         return;
     }
     int mid = (int)(position + 0.5f);
@@ -2263,8 +2313,7 @@ static void draw_shelf(const RomShelf *page, float position, int offset_y, uint6
 
 static void browser_button(int x, int y, int width, const char *label, bool enabled) {
     rect(x, y, width, 38, enabled ? RGB(0x242424) : RGB(0x141414));
-    text_at(x + (width - text_width(label, advance)) / 2, y + 10, label,
-            enabled ? WHITE : RGB(0x777777), x + width - 4);
+    text_mid(x, y + 10, width, T(label), enabled ? WHITE : RGB(0x777777));
 }
 
 static int list_first(void) {
@@ -2319,8 +2368,7 @@ static void draw_browser(void) {
             {37, "Previous", start > shelf->first}, {133, "Next", start + ROWS < shelf->end}};
         for (int i = 0; i < 2; ++i) {
             rect(pages[i].x, FOOT_TOP + 4, 89, 26, pages[i].on ? RGB(0x2c2d33) : RGB(0x1b1c20));
-            text_at(pages[i].x + (89 - text_width(pages[i].label, advance)) / 2, FOOT_TOP + 8, pages[i].label,
-                    pages[i].on ? WHITE : RGB(0x6a6b72), pages[i].x + 89);
+            text_mid(pages[i].x, FOOT_TOP + 8, 89, T(pages[i].label), pages[i].on ? WHITE : RGB(0x6a6b72));
         }
     } else {
         int x = hint_at(40, MARK_CENTRE, "Play");
@@ -2331,7 +2379,7 @@ static void draw_browser(void) {
     /* The title bar: the shelf, its count and the "..." menu, or the menu's buttons. */
     static const char *const shelf_titles[SHELF_COUNT] = {"Game Boy", "GB Color", "GB Advance", "NES",
                                                           "Super NES", "Favorites", "Recent"};
-    frame_bar(browser_actions_open ? "" : shelf_titles[index], NULL, shelf_stripes[index], !browser_actions_open);
+    frame_bar(browser_actions_open ? "" : T(shelf_titles[index]), NULL, shelf_stripes[index], !browser_actions_open);
     draw_system_indicator();
     if (!browser_actions_open) {
         if (shelf_has_games(shelf)) {
@@ -2343,7 +2391,7 @@ static void draw_browser(void) {
         return;
     }
     char sort[26];
-    snprintf(sort, sizeof sort, "Sort: %s", sort_short[library.sort]);
+    snprintf(sort, sizeof sort, F("Sort: %s"), T(sort_short[library.sort]));
     browser_button(SORT_X, BROWSER_BUTTON_Y, SORT_W, sort, true);
     browser_button(GET_GAMES_X, BROWSER_BUTTON_Y, GET_GAMES_W, "Get Games", true);
     browser_button(APP_MENU_X, BROWSER_BUTTON_Y, APP_MENU_W, "Menu", true);
@@ -2418,7 +2466,7 @@ static uint64_t update_browser(uint64_t now) {
 
 static void draw_ui(void) {
     canvas = platform_canvas();
-    char label[256], sub[128];
+    char label[256], sub[256];
     switch (screen) {
     case GAME: draw_game(); break;
     case BROWSER: draw_browser(); break;
@@ -2428,12 +2476,12 @@ static void draw_ui(void) {
     case GET_GAMES:
         if (*itch_query) snprintf(sub, sizeof sub, "%s | %.48s", system_short[itch_options.console], itch_query);
         else snprintf(sub, sizeof sub, "%s | %s | %s | %s", system_short[itch_options.console],
-                      itch_price_labels[itch_options.price], itch_genre_labels[itch_options.genre],
-                      itch_order_labels[itch_options.order]);
+                      T(itch_price_labels[itch_options.price]), T(itch_genre_labels[itch_options.genre]),
+                      T(itch_order_labels[itch_options.order]));
         header("Get Games", sub);
-        if (itch_job.pid) snprintf(label, sizeof label, "Checking itch.io page %d for ROMs...", itch_feed);
+        if (itch_job.pid) snprintf(label, sizeof label, F("Checking itch.io page %d for ROMs..."), itch_feed);
         if (itch_job.pid || *itch_message)
-            text_at(19, 245, itch_job.pid ? label : itch_message, ACCENT, WIDTH - 15);
+            text_at(19, 245, itch_job.pid ? label : T(itch_message), ACCENT, WIDTH - 15);
         break;
     case ITCH_FILTERS:
         header("Filters", "Tap an option to cycle through choices");
@@ -2441,20 +2489,20 @@ static void draw_ui(void) {
     case ITCH_SEARCH:
         header("Search games", "Title or creator");
         rect(15, 51, 345, 31, RGB(0x2a2b31));
-        text_at(23, 58, *itch_query_draft ? itch_query_draft : "Enter a title or creator",
+        text_at(23, 58, *itch_query_draft ? itch_query_draft : T("Enter a title or creator"),
                 *itch_query_draft ? WHITE : GRAY, WIDTH - 22);
         break;
     case ITCH_GAME: {
         const ItchGame *game = &itch_games[itch_selected];
-        header(game->title, game->creator);
-        snprintf(sub, sizeof sub, "%s%s%s", itch_game_price, *itch_suggested ? "  |  Suggested " : "", itch_suggested);
+        own_header(game->title, game->creator);
+        snprintf(sub, sizeof sub, "%s%s%s", T(itch_game_price), *itch_suggested ? "  |  " : "", itch_suggested);
         text_at(17, 63, sub, WHITE, WIDTH - 15);
-        if (itch_installed(game)) text_at(17, 94, "Installed", ACCENT, WIDTH - 15);
+        if (itch_installed(game)) text_at(17, 94, T("Installed"), ACCENT, WIDTH - 15);
         else if (!itch_free && !itch_job.pid && !*itch_message)
-            text_at(17, 94, "Open itch.io on your phone", GRAY, WIDTH - 15);
+            text_at(17, 94, T("Open itch.io on your phone"), GRAY, WIDTH - 15);
         if (itch_job.pid || *itch_message) {
             const char *message = itch_action == ITCH_DOWNLOAD ? "Downloading ROM and cover..." : "Checking itch.io...";
-            text_at(17, 232, itch_job.pid ? message : itch_message, ACCENT, WIDTH - 15);
+            text_at(17, 232, itch_job.pid ? T(message) : T(itch_message), ACCENT, WIDTH - 15);
         }
         break;
     }
@@ -2475,14 +2523,14 @@ static void draw_ui(void) {
         text_at(48, 101, delete_rom.name, WHITE, 326);
         break;
     case DELETE_ROM: case CONFIRM_DELETE:
-        header(screen == DELETE_ROM ? "Delete ROM?" : "Confirm deletion", delete_rom.name);
-        text_at(17, 69, delete_saves ? "This also removes save RAM, RTC and states." : "Save data will be kept.", GRAY, WIDTH - 15);
+        own_header(T(screen == DELETE_ROM ? "Delete ROM?" : "Confirm deletion"), delete_rom.name);
+        text_at(17, 69, T(delete_saves ? "This also removes save RAM, RTC and states." : "Save data will be kept."), GRAY, WIDTH - 15);
         break;
     case COPY_TARGET:
         header("Copy control layout", "Choose the console to update.");
         break;
     case COPY_SOURCE:
-        snprintf(sub, sizeof sub, "Copy shared controls to %s.", shelf_names[copy_target]);
+        snprintf(sub, sizeof sub, F("Copy shared controls to %s."), shelf_names[copy_target]);
         header("Choose source console", sub);
         break;
     case BROWSER_OPTIONS:
@@ -2493,13 +2541,13 @@ static void draw_ui(void) {
         break;
     case STATES: {
         time_t when;
-        snprintf(sub, sizeof sub, "Slot %02d of %d", slot + 1, SLOTS);
+        snprintf(sub, sizeof sub, F("Slot %02d of %d"), slot + 1, SLOTS);
         header("Save states", sub);
         if (state_info(slot, &when)) {
             struct tm *tm = localtime(&when);
             if (!tm || !strftime(label, sizeof label, "%Y-%m-%d  %H:%M:%S", tm))
-                snprintf(label, sizeof label, "Saved");
-        } else snprintf(label, sizeof label, "Empty slot");
+                snprintf(label, sizeof label, "%s", T("Saved"));
+        } else snprintf(label, sizeof label, "%s", T("Empty slot"));
         text_at(17, 64, label, WHITE, WIDTH - 15);
         break;
     }
@@ -2518,19 +2566,19 @@ static void draw_ui(void) {
     case EDIT:
         draw_game();
         rect(0, 55, WIDTH, 38, DARK);
-        text_at(12, 57, "Drag an overlay or choose an action.", WHITE, WIDTH - 10);
-        snprintf(label, sizeof label, "%s  %d px  %d%% opacity",
-                 button_label(edit_button, &buttons[edit_button]), buttons[edit_button].size, buttons[edit_button].opacity);
+        text_at(12, 57, T("Drag an overlay or choose an action."), WHITE, WIDTH - 10);
+        snprintf(label, sizeof label, F("%s  %d px  %d%% opacity"),
+                 T(button_label(edit_button, &buttons[edit_button])), buttons[edit_button].size, buttons[edit_button].opacity);
         text_at(12, 73, label, ACCENT, WIDTH - 10);
         break;
     case AUDIO:
         header("Audio", pending_action == AUDIO_GAME || pending_action == AUDIO_MUSIC
                        ? "Switching output..." : music_mode ? "Q2 music is selected" : "Game audio is selected");
-        snprintf(label, sizeof label, "Game volume: %d%%", local_volume);
+        snprintf(label, sizeof label, F("Game volume: %d%%"), local_volume);
         text_at(17, 194, label, WHITE, WIDTH - 16);
         break;
     case CONFIRM:
-        snprintf(label, sizeof label, confirm_action == SAVE ? "Overwrite slot %02d?" : "Load slot %02d?",
+        snprintf(label, sizeof label, confirm_action == SAVE ? F("Overwrite slot %02d?") : F("Load slot %02d?"),
                  slot + 1);
         header(label, confirm_action == SAVE ? "This replaces the saved state in that slot."
                                              : "Unsaved progress in this session will be lost.");
@@ -2548,7 +2596,7 @@ static void draw_ui(void) {
         int text_end = m->x + m->w - 6;
         if (screen == GET_GAMES && i >= 2 && i < 2 + ROWS &&
             itch_installed(&itch_games[itch_offset + i - 2])) {
-            text_at(276, m->y + (m->h - 17) / 2, "Installed", ACCENT, text_end);
+            text_at(276, m->y + (m->h - 17) / 2, T("Installed"), ACCENT, text_end);
             text_end = 269;
         }
         text_at(m->x + 11, m->y + (m->h - 17) / 2, m->label, m->enabled ? WHITE : GRAY, text_end);
@@ -3899,6 +3947,7 @@ static int app_main(int argc, char **argv) {
     }
     if (!prepare_dirs()) return 1;
     locate_app(argv[0]);
+    (void)q2l_init_app();   /* the language Q2 Pod is set to; English without one */
     if (!smoke) {
         log_launch();
         const char *bridge = getenv("Q2_BOY_AUDIO_BRIDGE");

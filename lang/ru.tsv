@@ -1,0 +1,217 @@
+# Русский
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  непрозрачность %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Экшен
+Adventure	Adventure	Приключения
+All	All	Все
+Apply	Apply	Применить
+Assign action	Assign action	Назначить действие
+Audio	Audio	Звук
+Back	Back	Назад
+Back to emulator menu	Back to emulator menu	Назад
+Browse	Browse	Обзор
+Cancel	Cancel	Отмена
+Centre	Centre	Центр
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Проверка itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Проверка itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Выберите действие кнопки
+Choose next overlay	Choose next overlay	Следующая кнопка
+Choose source console	Choose source console	Выберите консоль
+Choose the console to update.	Choose the console to update.	Выберите консоль
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Выберите кнопки для игры
+Clear	Clear	Очистить
+Clear filters	Clear filters	Очистить
+Close this game before deleting it	Close this game before deleting it	Сначала закройте эту игру
+Confirm deletion	Confirm deletion	Удалить ROM?
+Console: %s	Console: %s	Консоль: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Библиотека: Cover Flow
+Consoles: List view	Consoles: List view	Библиотека: Список
+Continue to confirmation	Continue to confirmation	Продолжить
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Скопируйте игры в: .emuhub/ROMs/
+Copy control layout	Copy control layout	Копировать управление
+Copy shared controls to %s.	Copy shared controls to %s.	Копировать управление: %s
+Could not delete the ROM	Could not delete the ROM	Не удалось удалить
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Звук недоступен
+Could not load slot %02d	Could not load slot %02d	Не удалось загрузить: слот %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Звук недоступен
+Could not open game audio	Could not open game audio	Звук недоступен
+Could not open this ROM	Could not open this ROM	Не удалось открыть игру
+Could not preserve the current game	Could not preserve the current game	Не удалось сохранить
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Нет соединения. Проверьте Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Что-то пошло не так. Повторите
+Could not read the staged download	Could not read the staged download	Загрузка не удалась
+Could not request Q2 audio	Could not request Q2 audio	Звук недоступен
+Could not restore game audio on the card	Could not restore game audio on the card	Звук недоступен
+Could not save Favorites	Could not save Favorites	Не удалось сохранить
+Could not save app settings	Could not save app settings	Не удалось сохранить
+Could not save control layout	Could not save control layout	Не удалось сохранить
+Could not save slot %02d	Could not save slot %02d	Не удалось сохранить: слот %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Не удалось записать на карту
+Could not set force-close shortcut	Could not set force-close shortcut	Не удалось сохранить
+Could not start the itch.io helper	Could not start the itch.io helper	Что-то пошло не так. Повторите
+Could not write in-game save	Could not write in-game save	Не удалось сохранить
+Could not write to the SD card	Could not write to the SD card	Не удалось записать на карту
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Что-то пошло не так. Повторите
+Cover added to your existing ROM	Cover added to your existing ROM	Добавлено в библиотеку
+Crop to fill	Crop to fill	Обрезать
+Default controls restored	Default controls restored	Управление сброшено
+Delete ROM	Delete ROM	Удалить ROM
+Delete ROM and save data	Delete ROM and save data	Удалить ROM + сохранённые состояния
+Delete ROM only	Delete ROM only	Удалить ROM
+Delete ROM?	Delete ROM?	Удалить ROM?
+Display and controls	Display and controls	Экран и управление
+Done	Done	Готово
+Down	Down	Вниз
+Download ROM	Download ROM	Скачать
+Download incomplete or too large	Download incomplete or too large	Загрузка не удалась
+Downloading ROM and cover...	Downloading ROM and cover...	Загрузка...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Перетащите кнопку или выберите
+Empty slot	Empty slot	Пустой слот
+Emulator Menu	Emulator Menu	Меню
+Enter a title or creator	Enter a title or creator	Название или автор
+Erase	Erase	Стереть
+Exit	Exit	Выйти
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Закройте и откройте приложение
+Exit to Q2-Pod	Exit to Q2-Pod	Выйти в Q2 Pod
+Fade +	Fade +	Непрозр. +
+Fade -	Fade -	Непрозр. -
+Fast-forward: Off	Fast-forward: Off	Ускорение: Выкл.
+Fast-forward: On	Fast-forward: On	Ускорение: Вкл.
+Favorites	Favorites	Избранное
+File exceeds its size limit	File exceeds its size limit	Файл слишком велик для Q2
+Filter: Nearest	Filter: Nearest	Фильтр: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Фильтр: Чётко
+Filters	Filters	Фильтры
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Принудительно закрыть: Держать Назад + Центр
+Force close: Off	Force close: Off	Принудительно закрыть: Выкл.
+Free	Free	Бесплатно
+Game audio	Game audio	Звук игры
+Game audio (on)	Game audio (on)	Звук игры (вкл.)
+Game audio is selected	Game audio is selected	Звук игры
+Game volume +	Game volume +	Звук игры +
+Game volume -	Game volume -	Звук игры -
+Game volume: %d%%	Game volume: %d%%	Звук игры: %d%%
+Genre: %s	Genre: %s	Жанр: %s
+Get Games	Get Games	Скачать игры
+Installed	Installed	Установлено
+Integer Scale	Integer Scale	Целый масштаб
+Last played	Last played	Недавние
+Launch: Resume latest save state	Launch: Resume latest save state	С последнего сохранения
+Launch: Start normally	Launch: Start normally	Обычный запуск
+Left	Left	Левый
+Library options	Library options	Библиотека
+Library settings and games	Library settings and games	Настройки
+Load	Load	Загрузить состояние
+Load slot %02d?	Load slot %02d?	Загрузить состояние: %02d?
+Load state	Load state	Загрузить состояние
+Loaded slot %02d	Loaded slot %02d	Загружено: слот %02d
+Loading...	Loading...	Загрузка...
+Menu	Menu	Меню
+Move, resize, or fade buttons	Move, resize, or fade buttons	Переместить кнопки
+Newest	Newest	Новые
+Next	Next	Далее
+Next page	Next page	Далее
+Next slot	Next slot	Слот +
+No favorites yet	No favorites yet	Пока нет избранного
+No recently played games	No recently played games	Нет недавних игр
+No supported ROM in the free files	No supported ROM in the free files	Нет подходящих игр
+Not enough memory to add Favorite	Not enough memory to add Favorite	Не хватает памяти
+Not enough memory to load Favorites	Not enough memory to load Favorites	Не хватает памяти
+Not enough memory to load play history	Not enough memory to load play history	Не хватает памяти
+Not enough memory to record play history	Not enough memory to record play history	Не хватает памяти
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Не хватает памяти
+Not enough memory to save play history	Not enough memory to save play history	Не хватает памяти
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Не хватает памяти: %ld MB / %ld MB
+Off	Off	Выкл.
+On	On	Вкл.
+Open itch.io on your phone	Open itch.io on your phone	Откройте itch.io на телефоне
+Open the itch.io page for this download	Open the itch.io page for this download	Откройте itch.io на телефоне
+Original aspect	Original aspect	Исходный размер
+Overwrite	Overwrite	Перезаписать
+Overwrite slot %02d?	Overwrite slot %02d?	Перезаписать: слот %02d?
+Paid	Paid	Платно
+Physical buttons	Physical buttons	Кнопки
+Picture: %s	Picture: %s	Картинка: %s
+Platformer	Platformer	Платформер
+Play	Play	Играть
+Play/Pause	Play/Pause	Play/Pause
+Popular	Popular	Популярные
+Previous	Previous	Назад
+Previous game restarted after ROM error	Previous game restarted after ROM error	Не удалось открыть игру
+Previous page	Previous page	Назад
+Previous slot	Previous slot	Слот -
+Price: %s	Price: %s	Цена: %s
+Puzzle	Puzzle	Головоломка
+Q2 Now Playing	Q2 Now Playing	Сейчас играет
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Звук недоступен
+Q2 audio request timed out	Q2 audio request timed out	Звук недоступен
+Q2 music	Q2 music	Музыка Q2
+Q2 music (on)	Q2 music (on)	Музыка Q2 (вкл.)
+Q2 music is selected	Q2 music is selected	Музыка Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Добавлено в библиотеку
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Уже есть в библиотеке
+ROM and cover added to your library	ROM and cover added to your library	Добавлено в библиотеку
+ROM and save data deleted	ROM and save data deleted	ROM удалён
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM удалён
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM удалён
+ROM library	ROM library	Библиотека
+Recent	Recent	Недавние
+Refresh ROMs and covers	Refresh ROMs and covers	Обновить библиотеку
+Reset controls	Reset controls	Сбросить управление
+Resume	Resume	Продолжить
+Retry	Retry	Повторить
+Return	Return	Назад
+Right	Right	Правый
+Save	Save	Сохранить
+Save data will be kept.	Save data will be kept.	Сохранения останутся
+Save state	Save state	Сохранить состояние
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Не удалось загрузить
+Save states	Save states	Сохранённые состояния
+Saved	Saved	Сохранено
+Saved to slot %02d	Saved to slot %02d	Сохранено: слот %02d
+Scan with your phone	Scan with your phone	Отсканируйте телефоном
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Колесо и Центр или касание
+Search	Search	Поиск
+Search games	Search games	Поиск
+Select	Select	Выбрать
+Shared controls copied	Shared controls copied	Копировать управление
+Shooter	Shooter	Шутер
+Simulation	Simulation	Симулятор
+Size +	Size +	Размер +
+Size -	Size -	Размер -
+Slot %02d of %d	Slot %02d of %d	Слот %02d / %d
+Sort by: %s	Sort by: %s	Сортировка: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Пробел
+Speed: %dx	Speed: %dx	Скорость: %dx
+Strategy	Strategy	Стратегия
+Stretch to fill	Stretch to fill	Растянуть
+Swipe down to browse your games.	Swipe down to browse your games.	Проведите вниз, чтобы увидеть игры
+Switching output...	Switching output...	Переключение...
+System	System	Система
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Коснитесь сердца игры
+Tap an option to cycle through choices	Tap an option to cycle through choices	Коснитесь, чтобы изменить
+This ROM is already in your library	This ROM is already in your library	Уже есть в библиотеке
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Сохранения тоже будут удалены
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Файл слишком велик для Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Файл слишком велик для Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Состояние будет заменено
+This slot is empty	This slot is empty	Пустой слот
+Title (A-Z)	Title (A-Z)	Название (A-Z)
+Title or creator	Title or creator	Название или автор
+Top Rated	Top Rated	Лучшие
+Touch button	Touch button	Сенсорные кнопки
+Touch buttons	Touch buttons	Сенсорные кнопки
+Unassigned	Unassigned	Не назначено
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Несохранённое будет потеряно
+Up	Up	Вверх
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Колесо и Центр или касание
+View / support on itch.io	View / support on itch.io	Открыть на itch.io
+View on itch.io	View on itch.io	Открыть на itch.io
+Wait for the current download to finish	Wait for the current download to finish	Дождитесь окончания загрузки
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Переключение...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Удалить и сохранения
+[x] Also delete save data	[x] Also delete save data	[x] Удалить и сохранения
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io занят. Попробуйте позже
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io занят. Попробуйте позже

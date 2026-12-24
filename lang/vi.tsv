@@ -1,0 +1,217 @@
+# Tiếng Việt
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  độ mờ %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Hành động
+Adventure	Adventure	Phiêu lưu
+All	All	Tất cả
+Apply	Apply	Áp dụng
+Assign action	Assign action	Gán chức năng
+Audio	Audio	Âm thanh
+Back	Back	Quay lại
+Back to emulator menu	Back to emulator menu	Quay lại
+Browse	Browse	Duyệt
+Cancel	Cancel	Hủy
+Centre	Centre	Nút giữa
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Đang kiểm tra itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Đang kiểm tra itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Chọn chức năng của nút
+Choose next overlay	Choose next overlay	Nút tiếp theo
+Choose source console	Choose source console	Chọn máy
+Choose the console to update.	Choose the console to update.	Chọn máy
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Chọn các nút hiện khi chơi
+Clear	Clear	Xóa hết
+Clear filters	Clear filters	Xóa hết
+Close this game before deleting it	Close this game before deleting it	Hãy đóng game này trước
+Confirm deletion	Confirm deletion	Xóa ROM?
+Console: %s	Console: %s	Máy: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Thư viện: Cover Flow
+Consoles: List view	Consoles: List view	Thư viện: Danh sách
+Continue to confirmation	Continue to confirmation	Tiếp tục
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Chép game vào: .emuhub/ROMs/
+Copy control layout	Copy control layout	Sao chép điều khiển
+Copy shared controls to %s.	Copy shared controls to %s.	Sao chép điều khiển: %s
+Could not delete the ROM	Could not delete the ROM	Không xóa được
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Không dùng được âm thanh
+Could not load slot %02d	Could not load slot %02d	Không tải được: ô %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Không dùng được âm thanh
+Could not open game audio	Could not open game audio	Không dùng được âm thanh
+Could not open this ROM	Could not open this ROM	Không mở được game này
+Could not preserve the current game	Could not preserve the current game	Không lưu được
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Không có mạng. Kiểm tra Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Có lỗi xảy ra. Hãy thử lại
+Could not read the staged download	Could not read the staged download	Tải về thất bại
+Could not request Q2 audio	Could not request Q2 audio	Không dùng được âm thanh
+Could not restore game audio on the card	Could not restore game audio on the card	Không dùng được âm thanh
+Could not save Favorites	Could not save Favorites	Không lưu được
+Could not save app settings	Could not save app settings	Không lưu được
+Could not save control layout	Could not save control layout	Không lưu được
+Could not save slot %02d	Could not save slot %02d	Không lưu được: ô %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Không ghi được vào thẻ
+Could not set force-close shortcut	Could not set force-close shortcut	Không lưu được
+Could not start the itch.io helper	Could not start the itch.io helper	Có lỗi xảy ra. Hãy thử lại
+Could not write in-game save	Could not write in-game save	Không lưu được
+Could not write to the SD card	Could not write to the SD card	Không ghi được vào thẻ
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Có lỗi xảy ra. Hãy thử lại
+Cover added to your existing ROM	Cover added to your existing ROM	Đã thêm vào thư viện
+Crop to fill	Crop to fill	Cắt cho đầy
+Default controls restored	Default controls restored	Đã đặt lại điều khiển
+Delete ROM	Delete ROM	Xóa ROM
+Delete ROM and save data	Delete ROM and save data	Xóa ROM + bản lưu trạng thái
+Delete ROM only	Delete ROM only	Xóa ROM
+Delete ROM?	Delete ROM?	Xóa ROM?
+Display and controls	Display and controls	Hiển thị và điều khiển
+Done	Done	Xong
+Down	Down	Xuống
+Download ROM	Download ROM	Tải về
+Download incomplete or too large	Download incomplete or too large	Tải về thất bại
+Downloading ROM and cover...	Downloading ROM and cover...	Đang tải xuống...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Kéo một nút hoặc chọn mục
+Empty slot	Empty slot	Ô trống
+Emulator Menu	Emulator Menu	Menu
+Enter a title or creator	Enter a title or creator	Tên game hoặc tác giả
+Erase	Erase	Xóa
+Exit	Exit	Thoát
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Đóng rồi mở lại ứng dụng
+Exit to Q2-Pod	Exit to Q2-Pod	Thoát về Q2 Pod
+Fade +	Fade +	Độ mờ +
+Fade -	Fade -	Độ mờ -
+Fast-forward: Off	Fast-forward: Off	Tua nhanh: Tắt
+Fast-forward: On	Fast-forward: On	Tua nhanh: Bật
+Favorites	Favorites	Yêu thích
+File exceeds its size limit	File exceeds its size limit	Tệp quá lớn với Q2
+Filter: Nearest	Filter: Nearest	Bộ lọc: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Bộ lọc: Sắc nét
+Filters	Filters	Bộ lọc
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Buộc đóng: Giữ Quay lại + Nút giữa
+Force close: Off	Force close: Off	Buộc đóng: Tắt
+Free	Free	Miễn phí
+Game audio	Game audio	Âm thanh game
+Game audio (on)	Game audio (on)	Âm thanh game (bật)
+Game audio is selected	Game audio is selected	Âm thanh game
+Game volume +	Game volume +	Âm thanh game +
+Game volume -	Game volume -	Âm thanh game -
+Game volume: %d%%	Game volume: %d%%	Âm thanh game: %d%%
+Genre: %s	Genre: %s	Thể loại: %s
+Get Games	Get Games	Tải game
+Installed	Installed	Đã cài
+Integer Scale	Integer Scale	Tỷ lệ nguyên
+Last played	Last played	Chơi gần đây
+Launch: Resume latest save state	Launch: Resume latest save state	Tiếp tục bản lưu cuối
+Launch: Start normally	Launch: Start normally	Mở bình thường
+Left	Left	Trái
+Library options	Library options	Thư viện
+Library settings and games	Library settings and games	Cài đặt
+Load	Load	Tải trạng thái
+Load slot %02d?	Load slot %02d?	Tải trạng thái: %02d?
+Load state	Load state	Tải trạng thái
+Loaded slot %02d	Loaded slot %02d	Đã tải: ô %02d
+Loading...	Loading...	Đang tải...
+Menu	Menu	Menu
+Move, resize, or fade buttons	Move, resize, or fade buttons	Di chuyển, đổi cỡ nút
+Newest	Newest	Mới nhất
+Next	Next	Tiếp
+Next page	Next page	Tiếp
+Next slot	Next slot	Ô +
+No favorites yet	No favorites yet	Chưa có game yêu thích
+No recently played games	No recently played games	Chưa có game gần đây
+No supported ROM in the free files	No supported ROM in the free files	Không có game phù hợp
+Not enough memory to add Favorite	Not enough memory to add Favorite	Không đủ bộ nhớ
+Not enough memory to load Favorites	Not enough memory to load Favorites	Không đủ bộ nhớ
+Not enough memory to load play history	Not enough memory to load play history	Không đủ bộ nhớ
+Not enough memory to record play history	Not enough memory to record play history	Không đủ bộ nhớ
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Không đủ bộ nhớ
+Not enough memory to save play history	Not enough memory to save play history	Không đủ bộ nhớ
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Không đủ bộ nhớ: %ld MB / %ld MB
+Off	Off	Tắt
+On	On	Bật
+Open itch.io on your phone	Open itch.io on your phone	Mở itch.io trên điện thoại
+Open the itch.io page for this download	Open the itch.io page for this download	Mở itch.io trên điện thoại
+Original aspect	Original aspect	Tỷ lệ gốc
+Overwrite	Overwrite	Ghi đè
+Overwrite slot %02d?	Overwrite slot %02d?	Ghi đè: ô %02d?
+Paid	Paid	Trả phí
+Physical buttons	Physical buttons	Nút bấm
+Picture: %s	Picture: %s	Hình ảnh: %s
+Platformer	Platformer	Đi cảnh
+Play	Play	Chơi
+Play/Pause	Play/Pause	Phát/Tạm dừng
+Popular	Popular	Phổ biến
+Previous	Previous	Trước
+Previous game restarted after ROM error	Previous game restarted after ROM error	Không mở được game này
+Previous page	Previous page	Trước
+Previous slot	Previous slot	Ô -
+Price: %s	Price: %s	Giá: %s
+Puzzle	Puzzle	Giải đố
+Q2 Now Playing	Q2 Now Playing	Đang phát
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Không dùng được âm thanh
+Q2 audio request timed out	Q2 audio request timed out	Không dùng được âm thanh
+Q2 music	Q2 music	Nhạc Q2
+Q2 music (on)	Q2 music (on)	Nhạc Q2 (bật)
+Q2 music is selected	Q2 music is selected	Nhạc Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Đã thêm vào thư viện
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Đã có trong thư viện
+ROM and cover added to your library	ROM and cover added to your library	Đã thêm vào thư viện
+ROM and save data deleted	ROM and save data deleted	Đã xóa ROM
+ROM deleted. Saves kept	ROM deleted. Saves kept	Đã xóa ROM
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	Đã xóa ROM
+ROM library	ROM library	Thư viện
+Recent	Recent	Gần đây
+Refresh ROMs and covers	Refresh ROMs and covers	Làm mới thư viện
+Reset controls	Reset controls	Đặt lại điều khiển
+Resume	Resume	Tiếp tục
+Retry	Retry	Thử lại
+Return	Return	Nút Quay lại
+Right	Right	Phải
+Save	Save	Lưu
+Save data will be kept.	Save data will be kept.	Bản lưu sẽ được giữ lại
+Save state	Save state	Lưu trạng thái
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Không tải được
+Save states	Save states	Bản lưu trạng thái
+Saved	Saved	Đã lưu
+Saved to slot %02d	Saved to slot %02d	Đã lưu: ô %02d
+Scan with your phone	Scan with your phone	Quét bằng điện thoại
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Dùng vòng xoay và Nút giữa, hoặc chạm
+Search	Search	Tìm kiếm
+Search games	Search games	Tìm kiếm
+Select	Select	Chọn
+Shared controls copied	Shared controls copied	Sao chép điều khiển
+Shooter	Shooter	Bắn súng
+Simulation	Simulation	Mô phỏng
+Size +	Size +	Cỡ +
+Size -	Size -	Cỡ -
+Slot %02d of %d	Slot %02d of %d	Ô %02d / %d
+Sort by: %s	Sort by: %s	Sắp xếp: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Dấu cách
+Speed: %dx	Speed: %dx	Tốc độ: %dx
+Strategy	Strategy	Chiến thuật
+Stretch to fill	Stretch to fill	Kéo cho đầy
+Swipe down to browse your games.	Swipe down to browse your games.	Vuốt xuống để xem game của bạn
+Switching output...	Switching output...	Đang chuyển...
+System	System	Hệ thống
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Chạm vào trái tim của game để thêm
+Tap an option to cycle through choices	Tap an option to cycle through choices	Chạm vào mục để thay đổi
+This ROM is already in your library	This ROM is already in your library	Đã có trong thư viện
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Bản lưu cũng sẽ bị xóa
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Tệp quá lớn với Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Tệp quá lớn với Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Bản lưu cũ sẽ bị thay thế
+This slot is empty	This slot is empty	Ô trống
+Title (A-Z)	Title (A-Z)	Tên (A-Z)
+Title or creator	Title or creator	Tên game hoặc tác giả
+Top Rated	Top Rated	Đánh giá cao
+Touch button	Touch button	Nút cảm ứng
+Touch buttons	Touch buttons	Nút cảm ứng
+Unassigned	Unassigned	Chưa gán
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Tiến trình chưa lưu sẽ mất
+Up	Up	Lên
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Dùng vòng xoay và Nút giữa, hoặc chạm
+View / support on itch.io	View / support on itch.io	Xem trên itch.io
+View on itch.io	View on itch.io	Xem trên itch.io
+Wait for the current download to finish	Wait for the current download to finish	Chờ tải xong đã
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Đang chuyển...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Xóa cả bản lưu
+[x] Also delete save data	[x] Also delete save data	[x] Xóa cả bản lưu
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io đang bận. Thử lại sau
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io đang bận. Thử lại sau

@@ -1,0 +1,217 @@
+# Беларуская
+  (current)	  (current)	  (*)
+%s  %d px  %d%% opacity	%s  %d px  %d%% opacity	%s  %d px  непразрыстасць %d%%
+%s: %s	%s: %s	%s: %s
+Action	Action	Экшн
+Adventure	Adventure	Прыгоды
+All	All	Усе
+Apply	Apply	Ужыць
+Assign action	Assign action	Прызначыць дзеянне
+Audio	Audio	Гук
+Back	Back	Назад
+Back to emulator menu	Back to emulator menu	Назад
+Browse	Browse	Агляд
+Cancel	Cancel	Скасаваць
+Centre	Centre	Цэнтр
+Checking itch.io page %d for ROMs...	Checking itch.io page %d for ROMs...	Праверка itch.io... (%d)
+Checking itch.io...	Checking itch.io...	Праверка itch.io...
+Choose a button to change its gameplay action.	Choose a button to change its gameplay action.	Выберыце дзеянне кнопкі
+Choose next overlay	Choose next overlay	Наступная кнопка
+Choose source console	Choose source console	Выберыце кансоль
+Choose the console to update.	Choose the console to update.	Выберыце кансоль
+Choose which overlays appear during gameplay.	Choose which overlays appear during gameplay.	Выберыце кнопкі для гульні
+Clear	Clear	Ачысціць
+Clear filters	Clear filters	Ачысціць
+Close this game before deleting it	Close this game before deleting it	Спачатку закрыйце гульню
+Confirm deletion	Confirm deletion	Выдаліць ROM?
+Console: %s	Console: %s	Кансоль: %s
+Consoles: Cover Flow	Consoles: Cover Flow	Медыятэка: Cover Flow
+Consoles: List view	Consoles: List view	Медыятэка: Спіс
+Continue to confirmation	Continue to confirmation	Працягнуць
+Copy ROMs to .emuhub/ROMs/<system>.	Copy ROMs to .emuhub/ROMs/<system>.	Скапіюйце гульні ў: .emuhub/ROMs/
+Copy control layout	Copy control layout	Капіяваць кіраванне
+Copy shared controls to %s.	Copy shared controls to %s.	Капіяваць кіраванне: %s
+Could not delete the ROM	Could not delete the ROM	Не выдалена
+Could not enable Q2 music on the card	Could not enable Q2 music on the card	Гук недаступны
+Could not load slot %02d	Could not load slot %02d	Не загружана: слот %02d
+Could not open Q2 Now Playing	Could not open Q2 Now Playing	Гук недаступны
+Could not open game audio	Could not open game audio	Гук недаступны
+Could not open this ROM	Could not open this ROM	Не ўдалося адкрыць гульню
+Could not preserve the current game	Could not preserve the current game	Не захавана
+Could not reach itch.io. Check Q2 Wi-Fi	Could not reach itch.io. Check Q2 Wi-Fi	Няма злучэння. Праверце Wi-Fi
+Could not read the itch.io catalog	Could not read the itch.io catalog	Нешта пайшло не так. Паўтарыце
+Could not read the staged download	Could not read the staged download	Спампоўка не ўдалася
+Could not request Q2 audio	Could not request Q2 audio	Гук недаступны
+Could not restore game audio on the card	Could not restore game audio on the card	Гук недаступны
+Could not save Favorites	Could not save Favorites	Не захавана
+Could not save app settings	Could not save app settings	Не захавана
+Could not save control layout	Could not save control layout	Не захавана
+Could not save slot %02d	Could not save slot %02d	Не захавана: слот %02d
+Could not save the ROM to the SD card	Could not save the ROM to the SD card	Не ўдалося запісаць на карту
+Could not set force-close shortcut	Could not set force-close shortcut	Не захавана
+Could not start the itch.io helper	Could not start the itch.io helper	Нешта пайшло не так. Паўтарыце
+Could not write in-game save	Could not write in-game save	Не захавана
+Could not write to the SD card	Could not write to the SD card	Не ўдалося запісаць на карту
+Couldn't verify this page. Retry to check the ROMs	Couldn't verify this page. Retry to check the ROMs	Нешта пайшло не так. Паўтарыце
+Cover added to your existing ROM	Cover added to your existing ROM	Дададзена ў бібліятэку
+Crop to fill	Crop to fill	Абрэзаць
+Default controls restored	Default controls restored	Кіраванне скінута
+Delete ROM	Delete ROM	Выдаліць ROM
+Delete ROM and save data	Delete ROM and save data	Выдаліць ROM + захаваныя станы
+Delete ROM only	Delete ROM only	Выдаліць ROM
+Delete ROM?	Delete ROM?	Выдаліць ROM?
+Display and controls	Display and controls	Экран і кіраванне
+Done	Done	Гатова
+Down	Down	Уніз
+Download ROM	Download ROM	Спампаваць
+Download incomplete or too large	Download incomplete or too large	Спампоўка не ўдалася
+Downloading ROM and cover...	Downloading ROM and cover...	Спампоўванне...
+Drag an overlay or choose an action.	Drag an overlay or choose an action.	Перацягніце кнопку або выберыце
+Empty slot	Empty slot	Пусты слот
+Emulator Menu	Emulator Menu	Меню
+Enter a title or creator	Enter a title or creator	Назва або аўтар
+Erase	Erase	Сцерці
+Exit	Exit	Выйсці
+Exit Pocket Boy, back out of Games, then reopen it	Exit Pocket Boy, back out of Games, then reopen it	Закрыйце і адкрыйце праграму
+Exit to Q2-Pod	Exit to Q2-Pod	Выйсці ў Q2 Pod
+Fade +	Fade +	Непразр. +
+Fade -	Fade -	Непразр. -
+Fast-forward: Off	Fast-forward: Off	Паскарэнне: Выкл.
+Fast-forward: On	Fast-forward: On	Паскарэнне: Укл.
+Favorites	Favorites	Абранае
+File exceeds its size limit	File exceeds its size limit	Файл завялікі для Q2
+Filter: Nearest	Filter: Nearest	Фільтр: Nearest
+Filter: Sharp Bilinear	Filter: Sharp Bilinear	Фільтр: Рэзка
+Filters	Filters	Фільтры
+Force close: Hold Return + Centre	Force close: Hold Return + Centre	Прымусова закрыць: Трымаць Назад + Цэнтр
+Force close: Off	Force close: Off	Прымусова закрыць: Выкл.
+Free	Free	Бясплатна
+Game audio	Game audio	Гук гульні
+Game audio (on)	Game audio (on)	Гук гульні (укл.)
+Game audio is selected	Game audio is selected	Гук гульні
+Game volume +	Game volume +	Гук гульні +
+Game volume -	Game volume -	Гук гульні -
+Game volume: %d%%	Game volume: %d%%	Гук гульні: %d%%
+Genre: %s	Genre: %s	Жанр: %s
+Get Games	Get Games	Спампаваць гульні
+Installed	Installed	Усталявана
+Integer Scale	Integer Scale	Цэлы маштаб
+Last played	Last played	Нядаўнія
+Launch: Resume latest save state	Launch: Resume latest save state	З апошняга захавання
+Launch: Start normally	Launch: Start normally	Звычайны запуск
+Left	Left	Левы
+Library options	Library options	Медыятэка
+Library settings and games	Library settings and games	Налады
+Load	Load	Загрузіць стан
+Load slot %02d?	Load slot %02d?	Загрузіць стан: %02d?
+Load state	Load state	Загрузіць стан
+Loaded slot %02d	Loaded slot %02d	Загружана: слот %02d
+Loading...	Loading...	Загрузка...
+Menu	Menu	Меню
+Move, resize, or fade buttons	Move, resize, or fade buttons	Перамясціць кнопкі
+Newest	Newest	Новыя
+Next	Next	Далей
+Next page	Next page	Далей
+Next slot	Next slot	Слот +
+No favorites yet	No favorites yet	Пакуль няма абраных
+No recently played games	No recently played games	Няма нядаўніх гульняў
+No supported ROM in the free files	No supported ROM in the free files	Няма адпаведных гульняў
+Not enough memory to add Favorite	Not enough memory to add Favorite	Не хапае памяці
+Not enough memory to load Favorites	Not enough memory to load Favorites	Не хапае памяці
+Not enough memory to load play history	Not enough memory to load play history	Не хапае памяці
+Not enough memory to record play history	Not enough memory to record play history	Не хапае памяці
+Not enough memory to refresh ROM library	Not enough memory to refresh ROM library	Не хапае памяці
+Not enough memory to save play history	Not enough memory to save play history	Не хапае памяці
+Not enough memory: needs %ld MB, %ld MB free	Not enough memory: needs %ld MB, %ld MB free	Не хапае памяці: %ld MB / %ld MB
+Off	Off	Выкл.
+On	On	Укл.
+Open itch.io on your phone	Open itch.io on your phone	Адкрыйце itch.io на тэлефоне
+Open the itch.io page for this download	Open the itch.io page for this download	Адкрыйце itch.io на тэлефоне
+Original aspect	Original aspect	Арыгінальны памер
+Overwrite	Overwrite	Перазапісаць
+Overwrite slot %02d?	Overwrite slot %02d?	Перазапісаць: слот %02d?
+Paid	Paid	Платна
+Physical buttons	Physical buttons	Кнопкі
+Picture: %s	Picture: %s	Выява: %s
+Platformer	Platformer	Платформер
+Play	Play	Гуляць
+Play/Pause	Play/Pause	Play/Pause
+Popular	Popular	Папулярныя
+Previous	Previous	Папярэдняя
+Previous game restarted after ROM error	Previous game restarted after ROM error	Не ўдалося адкрыць гульню
+Previous page	Previous page	Папярэдняя
+Previous slot	Previous slot	Слот -
+Price: %s	Price: %s	Цана: %s
+Puzzle	Puzzle	Галаваломка
+Q2 Now Playing	Q2 Now Playing	Зараз іграе
+Q2 audio controls are unavailable	Q2 audio controls are unavailable	Гук недаступны
+Q2 audio request timed out	Q2 audio request timed out	Гук недаступны
+Q2 music	Q2 music	Музыка Q2
+Q2 music (on)	Q2 music (on)	Музыка Q2 (укл.)
+Q2 music is selected	Q2 music is selected	Музыка Q2
+ROM added. Cover art was unavailable	ROM added. Cover art was unavailable	Дададзена ў бібліятэку
+ROM already installed. Cover art was unavailable	ROM already installed. Cover art was unavailable	Ужо ў бібліятэцы
+ROM and cover added to your library	ROM and cover added to your library	Дададзена ў бібліятэку
+ROM and save data deleted	ROM and save data deleted	ROM выдалены
+ROM deleted. Saves kept	ROM deleted. Saves kept	ROM выдалены
+ROM deleted. Some related files were kept	ROM deleted. Some related files were kept	ROM выдалены
+ROM library	ROM library	Медыятэка
+Recent	Recent	Нядаўнія
+Refresh ROMs and covers	Refresh ROMs and covers	Абнавіць бібліятэку
+Reset controls	Reset controls	Скінуць кіраванне
+Resume	Resume	Працягнуць
+Retry	Retry	Паўтарыць
+Return	Return	Назад
+Right	Right	Правы
+Save	Save	Захаваць
+Save data will be kept.	Save data will be kept.	Захаванні застануцца
+Save state	Save state	Захаваць стан
+Save state unreadable. Started normally.	Save state unreadable. Started normally.	Не загружана
+Save states	Save states	Захаваныя станы
+Saved	Saved	Захавана
+Saved to slot %02d	Saved to slot %02d	Захавана: слот %02d
+Scan with your phone	Scan with your phone	Скануйце тэлефонам
+Scroll to highlight. Press Centre to select.	Scroll to highlight. Press Centre to select.	Круціце кола і Цэнтр або дакраніцеся
+Search	Search	Пошук
+Search games	Search games	Пошук
+Select	Select	Выбраць
+Shared controls copied	Shared controls copied	Капіяваць кіраванне
+Shooter	Shooter	Шутэр
+Simulation	Simulation	Сімулятар
+Size +	Size +	Памер +
+Size -	Size -	Памер -
+Slot %02d of %d	Slot %02d of %d	Слот %02d / %d
+Sort by: %s	Sort by: %s	Сартаваць: %s
+Sort: %s	Sort: %s	%s
+Space	Space	Прабел
+Speed: %dx	Speed: %dx	Хуткасць: %dx
+Strategy	Strategy	Стратэгія
+Stretch to fill	Stretch to fill	Расцягнуць
+Swipe down to browse your games.	Swipe down to browse your games.	Правядзіце ўніз, каб убачыць гульні
+Switching output...	Switching output...	Пераключэнне...
+System	System	Сістэма
+Tap a game's heart to add it here.	Tap a game's heart to add it here.	Дакраніцеся да сэрца гульні
+Tap an option to cycle through choices	Tap an option to cycle through choices	Дакраніцеся, каб змяніць
+This ROM is already in your library	This ROM is already in your library	Ужо ў бібліятэцы
+This also removes save RAM, RTC and states.	This also removes save RAM, RTC and states.	Захаванні таксама будуць выдалены
+This download is too large for Pocket Boy	This download is too large for Pocket Boy	Файл завялікі для Q2
+This file is too large for Pocket Boy	This file is too large for Pocket Boy	Файл завялікі для Q2
+This replaces the saved state in that slot.	This replaces the saved state in that slot.	Захаваны стан будзе заменены
+This slot is empty	This slot is empty	Пусты слот
+Title (A-Z)	Title (A-Z)	Назва (A-Z)
+Title or creator	Title or creator	Назва або аўтар
+Top Rated	Top Rated	Лепшыя
+Touch button	Touch button	Сэнсарныя кнопкі
+Touch buttons	Touch buttons	Сэнсарныя кнопкі
+Unassigned	Unassigned	Не прызначана
+Unsaved progress in this session will be lost.	Unsaved progress in this session will be lost.	Незахаванае будзе страчана
+Up	Up	Уверх
+Use the wheel and Centre, or tap an option.	Use the wheel and Centre, or tap an option.	Круціце кола і Цэнтр або дакраніцеся
+View / support on itch.io	View / support on itch.io	Глядзець на itch.io
+View on itch.io	View on itch.io	Глядзець на itch.io
+Wait for the current download to finish	Wait for the current download to finish	Пачакайце канца спампоўкі
+Waiting for Q2 audio. You can exit if it does not respond.	Waiting for Q2 audio. You can exit if it does not respond.	Пераключэнне...
+[ ] Also delete save data	[ ] Also delete save data	[ ] Выдаліць і захаванні
+[x] Also delete save data	[x] Also delete save data	[x] Выдаліць і захаванні
+itch.io is busy. Try again later	itch.io is busy. Try again later	itch.io заняты. Паспрабуйце пазней
+itch.io timed out. Try again	itch.io timed out. Try again	itch.io заняты. Паспрабуйце пазней
