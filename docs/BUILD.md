@@ -54,7 +54,7 @@ FCEUMM="$PWD/deps/fceumm" SNES9X2005="$PWD/deps/snes9x2005" \
 For an SD release, zip the contents of `dist` at the archive root,
 including the hidden `.boy` directory.
 
-Build the itch.io helper with Go 1.23 or later and Python 3. The Go packages
+Build the itch.io helper with Go 1.24 or later and Python 3. The Go packages
 are vendored in `src/itch-helper`.
 
 ```sh
